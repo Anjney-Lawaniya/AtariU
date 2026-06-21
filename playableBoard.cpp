@@ -46,10 +46,11 @@ int freedomCountAndTraverse(int row, int col, bool removeAllVisited){
 
     int freedom = 0;
 
-    stack<int> stack;
-    stack.push(row * BOARD_SIZE + col);
-    while(stack.size()){
-        int index = stack.top(); stack.pop();
+    int stack[BOARD_SIZE * BOARD_SIZE * 4];
+    int stackTop = -1;
+    stack[++stackTop] = row * BOARD_SIZE + col;
+    while(stackTop != -1){
+        int index = stack[stackTop]; stackTop--;
         if(vis[index])continue;
         vis[index] = 1;
         int r = index/BOARD_SIZE, c = index%BOARD_SIZE;
@@ -61,7 +62,7 @@ int freedomCountAndTraverse(int row, int col, bool removeAllVisited){
             // if zero, count as freedom and move on
             if(board[ind] == 0 && freedomCnt[ind] == 0){freedom++; freedomCnt[ind] = 1;}
             // if same color push
-            if(board[ind] == board[index]){stack.push(newRow*BOARD_SIZE + newCol); continue;}
+            if(board[ind] == board[index]){stack[++stackTop] = newRow*BOARD_SIZE + newCol; continue;}
             // if different color, ignore
         }
         // freedomCnt.clear();
@@ -94,10 +95,11 @@ bool KORuleFault(int row, int col, bool flag){     // check for fault, if fault 
 
             int freedom = 0;
 
-            stack<int> stack;
-            stack.push(newRow * BOARD_SIZE + newCol);
-            while(stack.size()){
-                int index = stack.top(); stack.pop();
+            int stack[BOARD_SIZE * BOARD_SIZE * 4];
+            int stackTop = -1;
+            stack[++stackTop] = newRow * BOARD_SIZE + newCol;
+            while(stackTop != -1){
+                int index = stack[stackTop]; stackTop--;
                 if(vis[index])continue;
                 vis[index] = 1;
                 int r = index / BOARD_SIZE, c = index % BOARD_SIZE;
@@ -109,7 +111,7 @@ bool KORuleFault(int row, int col, bool flag){     // check for fault, if fault 
                     // if zero, count as freedom and move on
                     if(tmp[ind] == 0 && freedomCnt[ind] == 0){freedom++; freedomCnt[ind] = 1;}
                     // if same color push
-                    if(tmp[ind] == tmp[index]){stack.push(nr * BOARD_SIZE + nc); continue;}
+                    if(tmp[ind] == tmp[index]){stack[++stackTop] = nr * BOARD_SIZE + nc; continue;}
                     // if different color, ignore
                 }
                 // freedomCnt.clear();
@@ -197,12 +199,12 @@ int main(){
             // if(!makeMove){
             //     cout<<"Invalid Move. Try again\n";
             // }
-            runMCTS();
+            runMCTS(1);
             bool makeMove = placeStone(moveAI.first, moveAI.second, flag);
             printf("Bot1 played at (%d, %d)\n", moveAI.first + 1 , moveAI.second + 1);
         }
         else{
-            runMCTS();
+            runMCTS(2);
             bool makeMove = placeStone(moveAI.first, moveAI.second, flag);
             printf("Bot2 played at (%d, %d)\n", moveAI.first + 1 , moveAI.second + 1);
 

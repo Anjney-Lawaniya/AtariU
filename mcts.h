@@ -58,10 +58,11 @@ bool KORuleFaultTmp(int row, int col, bool flag){     // check for fault, if fau
 
             int freedom = 0;
 
-            stack<int> stack;
-            stack.push(newRow*BOARD_SIZE + newCol);
-            while(stack.size()){
-                int index = stack.top(); stack.pop();
+            int stack[BOARD_SIZE * BOARD_SIZE * 4];
+            int stackTop = -1;
+            stack[++stackTop] = newRow*BOARD_SIZE + newCol;
+            while(stackTop != -1){
+                int index = stack[stackTop]; stackTop--;
                 if(vis[index])continue;
                 vis[index] = 1;
                 int r = index / BOARD_SIZE, c = index % BOARD_SIZE;
@@ -73,7 +74,7 @@ bool KORuleFaultTmp(int row, int col, bool flag){     // check for fault, if fau
                     // if zero, count as freedom and move on
                     if(tmp[ind] == 0 && freedomCnt[ind] == 0){freedom++; freedomCnt[ind] = 1;}
                     // if same color push
-                    if(tmp[ind] == tmp[index]){stack.push(nr * BOARD_SIZE + nc); continue;}
+                    if(tmp[ind] == tmp[index]){stack[++stackTop] = nr * BOARD_SIZE + nc; continue;}
                     // if different color, ignore
                 }
                 // freedomCnt.clear();
@@ -100,10 +101,11 @@ int freedomCountAndTraverseTmp(int row, int col, bool removeAllVisited){
 
     int freedom = 0;
 
-    stack<int> stack;
-    stack.push(row * BOARD_SIZE + col);
-    while(stack.size()){
-        int index = stack.top(); stack.pop();
+    int stack[BOARD_SIZE * BOARD_SIZE * 4];
+    int stackTop = -1;
+    stack[++stackTop] = row * BOARD_SIZE + col;
+    while(stackTop != -1){
+        int index = stack[stackTop]; stackTop--;
         if(vis[index])continue;
         vis[index] = 1;
         int r = index / BOARD_SIZE, c = index % BOARD_SIZE;
@@ -115,7 +117,7 @@ int freedomCountAndTraverseTmp(int row, int col, bool removeAllVisited){
             // if zero, count as freedom and move on
             if(boardTmp[ind] == 0 && freedomCnt[ind] == 0){freedom++; freedomCnt[ind] = 1;}
             // if same color push
-            if(boardTmp[ind] == boardTmp[index]){stack.push(newRow * BOARD_SIZE + newCol); continue;}
+            if(boardTmp[ind] == boardTmp[index]){stack[++stackTop] = newRow * BOARD_SIZE + newCol; continue;}
             // if different color, ignore
         }
         // freedomCnt.clear();
@@ -154,9 +156,7 @@ bool placeStoneTmp(int row, int col, bool flag, bool placeActually){
     // Already Stone Present
     if(boardTmp[ind] != 0){return false;}
 
-    // Then check for KO - rule
-    if(KORuleFaultTmp(row, col, flag)){return false;}
-
+    
     // Freedom Check
     boardTmp[ind] = (flag ? 1 : 2);
     int freedom = freedomCountAndTraverseTmp(row, col, false);
@@ -165,6 +165,9 @@ bool placeStoneTmp(int row, int col, bool flag, bool placeActually){
         boardTmp[ind] = 0;
         return false;
     }
+
+    // Then check for KO - rule
+    if(KORuleFaultTmp(row, col, flag)){boardTmp[ind] = 0; return false;}
 
     if(!placeActually){
         boardTmp[ind] = 0;
@@ -235,7 +238,7 @@ int simulateRollout(int color){
 
         if(legalMovesIndex == 0)break;
 
-        int random_ind = rand()%(legalMovesIndex-1);
+        int random_ind = rand()%legalMovesIndex;
         int legalIndex = legalMoves[random_ind];
         int row = legalIndex/BOARD_SIZE, col = legalIndex%BOARD_SIZE;
         bool tmp = placeStoneTmp(row, col, currFlag, true);
@@ -249,8 +252,8 @@ int simulateRollout(int color){
 
 }
 
-void runMCTS(){
-    Node* root = new Node(NULL, 2);     // our AI always play White for now
+void runMCTS(int color){
+    Node* root = new Node(NULL, color);     // our AI always play White for now
 
     cout<<"\nBOT THINKING......\n";
     for(int i = 0; i<ITERATIONS; i++){
@@ -267,7 +270,8 @@ void runMCTS(){
                 if(childScore > mx){mx = childScore; next = child;}
             }
             currNode = next;
-            applyMove(next->moveCoordiantes, next->color);
+            int parentColor = (next->color == 1 ? 2 : 1);
+            applyMove(next->moveCoordiantes, parentColor);
         }
 
         // Step 2: Exploration
@@ -285,17 +289,11 @@ void runMCTS(){
         }
     }
     // now among all the children of the root, return the largest one
-    int mx = 0;
+    int mx = -1;
     int r, c;
     for(auto it: root->children){
-        if(it->visits == 0){
-            r = it->moveCoordiantes.first;
-            c = it->moveCoordiantes.second;
-            break;
-        }
-        float childScore = getScore(it, root->visits);
-        if(childScore > mx){
-            mx = childScore;
+        if(it->visits > mx){
+            mx = it->visits;
             r = it->moveCoordiantes.first;
             c = it->moveCoordiantes.second;
         }
