@@ -3,7 +3,7 @@
 using namespace std;
 typedef uint8_t int8;
 typedef uint16_t int16;
-const int8 BOARD_SIZE = 9;
+const int8 BOARD_SIZE = 19;
 extern int8 board[BOARD_SIZE * BOARD_SIZE];
 extern int8 lastLastBoard[BOARD_SIZE * BOARD_SIZE];
 extern const pair<int, int> dirs[4];
@@ -278,7 +278,6 @@ void runMCTS(int color){
         currNode = spawnLegalChildren(currNode);
 
         // Step 3: Simulation (Rollout)
-        if(currNode->children.size() == 0){cout<<"No more legal moves.\n"; break;}
         int winner = simulateRollout(currNode->color);
         
         // Step 4: Backpropagation
@@ -291,6 +290,11 @@ void runMCTS(int color){
     // now among all the children of the root, return the largest one
     int mx = -1;
     int r, c;
+    if(!root->children.size()){
+        moveAI = make_pair(-1, -1);
+        freeTheTree(root);
+        return ;
+    }
     for(auto it: root->children){
         if(it->visits > mx){
             mx = it->visits;

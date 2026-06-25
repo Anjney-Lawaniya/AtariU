@@ -176,12 +176,34 @@ bool placeStone(int row, int col, bool& flag){
         }
     }
 
-
+    if(wasCaptured){cout<<(flag ? "White" : "Black")<<" stone(s) were captured by "<<(!flag ? "White" : "Black")<<endl;}
     // If all check pass, place the stone
     board[ind] = (flag ? 1 : 2);
     updateLastBoardAsCurrent();
     flag = abs(1-flag);
     return true;
+}
+
+bool allowHuman(bool isHuman, bool& flag){
+    /**This is the function to switch between Human and AI moves */
+    if(isHuman){
+        printf("Enter coordinates of the move (spaced)\n Coordinates: ");
+        int row, col; cin>>row>>col;
+        bool makeMove = placeStone(row-1, col-1, flag);
+        if(!makeMove){
+            cout<<"Invalid Move. Try again\n";
+        }
+
+        return true;
+    }
+
+    runMCTS(flag ? 1 : 2);
+    if(moveAI.first == -1){cout<<"No more legal moves\n"; return false;}
+    bool makeMove = placeStone(moveAI.first, moveAI.second, flag);
+    printf("Bot1 played at (%d, %d)\n", moveAI.first + 1 , moveAI.second + 1);
+
+    return true;
+
 }
 
 int main(){
@@ -193,21 +215,15 @@ int main(){
         cout<<(flag ? "Black" : "White")<<" to move.\n";
 
         if(flag){       // let user be always black for now
-            // printf("Enter coordinates of the move (spaced)\n Coordinates: ");
-            // int row, col; cin>>row>>col;
-            // bool makeMove = placeStone(row-1, col-1, flag);
-            // if(!makeMove){
-            //     cout<<"Invalid Move. Try again\n";
-            // }
-            runMCTS(1);
-            bool makeMove = placeStone(moveAI.first, moveAI.second, flag);
-            printf("Bot1 played at (%d, %d)\n", moveAI.first + 1 , moveAI.second + 1);
+            bool play = allowHuman(false, flag);
+            if(!play){break;}
         }
         else{
-            runMCTS(2);
-            bool makeMove = placeStone(moveAI.first, moveAI.second, flag);
-            printf("Bot2 played at (%d, %d)\n", moveAI.first + 1 , moveAI.second + 1);
-
+            bool play = allowHuman(false, flag);
+            if(!play){break;}
         }
     }
+
+    int winner = calculateWinner();
+    cout<<(winner == 1 ? "BLACK" : "WHITE")<<" won !\n";
 }
