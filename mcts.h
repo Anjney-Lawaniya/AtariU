@@ -3,7 +3,8 @@
 using namespace std;
 typedef uint8_t int8;
 typedef uint16_t int16;
-const int8 BOARD_SIZE = 19;
+const int8 BOARD_SIZE = 9;
+float KOMI = 7.5;
 extern int8 board[BOARD_SIZE * BOARD_SIZE];
 extern int8 lastLastBoard[BOARD_SIZE * BOARD_SIZE];
 extern const pair<int, int> dirs[4];
@@ -181,7 +182,7 @@ Node* spawnLegalChildren(Node* node){
     for(int row = 0; row < BOARD_SIZE; row++){
         for(int col = 0; col < BOARD_SIZE; col++){
             bool makeMoveTmp = placeStoneTmp(row, col, (node->color == 1 ? true : false), false);     // here don't place, just check if you can place or not.
-
+            
             if(makeMoveTmp){
                 int color = (node->color == 1 ? 2 : 1);
                 Node* newnode = new Node(node, color);
@@ -190,6 +191,10 @@ Node* spawnLegalChildren(Node* node){
             }
         }
     }
+    int color = (node->color == 1 ? 2 : 1);
+    Node* newnode = new Node(node, color);
+    newnode->moveCoordiantes = make_pair(-1, -1);
+    node->children.push_back(newnode);
     return node;
 }
 
@@ -206,14 +211,41 @@ void applyMove(pair<int, int> p, int color){
     bool tmp = placeStoneTmp(row, col, color == 1 ? true: false, true);
 }
 
-int calculateWinner(){
-    int black = 0, white = 0;
-    for(auto y: boardTmp){
-        if(y == 1)black++;
-        if(y == 2)white++;
+int calculateWinnerTmp(){
+    float black = 0, white = KOMI;
+    // steps
+    // find an empty spot
+    // apply breadth first search, just keep track of how many nodes in the block before the search ends
+    // keep two variables to see if black has been hit and same for white
+    // if both variables are hit, give point to none, else give to deserved. That's it
+    int vis[BOARD_SIZE*BOARD_SIZE]; memset(vis, 0, sizeof(vis));
+    for(int i = 0; i<BOARD_SIZE*BOARD_SIZE; i++){
+        if(!(!vis[i] && boardTmp[i] == 0)){continue;}
+        // apply BFS
+        bool whiteTouch = false, blackTouch = false;
+        queue<int> q;
+        q.push(i);
+        float terrritorySize = 0;
+        while(q.size()){
+            int trg = q.front(); q.pop();
+            if(vis[trg])continue;
+            vis[trg] = 1; terrritorySize++;
+            int r = trg/BOARD_SIZE, c = trg%BOARD_SIZE;
+            for(auto d: dirs){
+                int newRow = r + d.first, newCol = c + d.second;
+                if(newRow < 0 || newRow >= BOARD_SIZE || newCol < 0 || newCol >= BOARD_SIZE)continue;
+                int ind = newRow*BOARD_SIZE + newCol;
+                if(boardTmp[ind] == 1){blackTouch = true; continue;}
+                if(boardTmp[ind] == 2){whiteTouch = true; continue;}
+                q.push(ind);
+            }
+        }
+        if(blackTouch && whiteTouch)continue;
+        if(blackTouch){black += terrritorySize; continue;}
+        if(whiteTouch){white += terrritorySize; continue;}
     }
 
-    if(black > white)return 1;
+    if(black > white){return 1;}
     else{return 2;}
 }
 
@@ -246,7 +278,7 @@ int simulateRollout(int color){
         moveCounter++;
     }
     
-    int winner = calculateWinner();
+    int winner = calculateWinnerTmp();
 
     return winner;
 
@@ -271,14 +303,22 @@ void runMCTS(int color){
             }
             currNode = next;
             int parentColor = (next->color == 1 ? 2 : 1);
+            if(next->moveCoordiantes == make_pair(-1, -1))continue;
             applyMove(next->moveCoordiantes, parentColor);
         }
+        bool isATwoPass = false;
+        if(currNode->moveCoordiantes == make_pair(-1, -1) && currNode->parent && currNode->parent->moveCoordiantes == make_pair(-1, -1))isATwoPass=true;
 
-        // Step 2: Exploration
-        currNode = spawnLegalChildren(currNode);
+        int winner;
+        if(!isATwoPass){
+            // Step 2: Exploration
+            currNode = spawnLegalChildren(currNode);
+        }
+        else{
+            // Step 3: Simulation (Rollout)
+            winner = simulateRollout(currNode->color);
+        }
 
-        // Step 3: Simulation (Rollout)
-        int winner = simulateRollout(currNode->color);
         
         // Step 4: Backpropagation
         while(currNode){

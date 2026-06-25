@@ -10,3 +10,8 @@
 
 # 22-06-2026 => 01:10
 ## *1.20 seconds* Note that the MCTS running is still intact, only the final evaluation parameter has been updated to *number of visits* solely, otherwise the UCB1 formula still holds it's existence.
+
+# 25-06-2026 => 20:00
+## * Bots have become blazing fast for all three sizes of boards. I can't even track the time manually now. Introduction of better winner    calculation formulae has made a difference in the behavior. Now the bots understand the importance of empty squares. But when it's their move, they have no choice other than to play until there are no legal moves left.
+## * So I introduced the *PASS*. This has made the bots ruthless, even when they are clearly winning. They still continue to play until no legal moves are left, even when the other bot is *passing* on every move. I let all that be handled by neural networks. Any more rule enforcement will be hardcoding, not machine learning.
+<img src="progress/Screenshot 2026-06-25 195932.png"/>

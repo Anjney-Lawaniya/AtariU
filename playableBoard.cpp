@@ -184,43 +184,101 @@ bool placeStone(int row, int col, bool& flag){
     return true;
 }
 
-bool allowHuman(bool isHuman, bool& flag){
+int allowHuman(bool isHuman, bool& flag, int& passFlag){
     /**This is the function to switch between Human and AI moves */
     if(isHuman){
         printf("Enter coordinates of the move (spaced)\n Coordinates: ");
         int row, col; cin>>row>>col;
+        if(row == -1 && col == -1){
+            flag = 1-flag;
+            passFlag = 1;
+            return 1;
+        }
         bool makeMove = placeStone(row-1, col-1, flag);
         if(!makeMove){
             cout<<"Invalid Move. Try again\n";
         }
-
-        return true;
+        passFlag = 0;
+        return 1;
     }
 
     runMCTS(flag ? 1 : 2);
-    if(moveAI.first == -1){cout<<"No more legal moves\n"; return false;}
+    if(moveAI.first == -1){flag = 1 - flag; passFlag = 1; return 1;}
     bool makeMove = placeStone(moveAI.first, moveAI.second, flag);
     printf("Bot1 played at (%d, %d)\n", moveAI.first + 1 , moveAI.second + 1);
 
-    return true;
+    passFlag = 0;
+    return 1;
 
+}
+
+int calculateWinner(){
+    float black = 0, white = KOMI;
+    // find an empty spot
+    // apply breadth first search, just keep track of how many nodes in the block before the search ends
+    // keep two variables to see if black has been hit and same for white
+    // if both variables are hit, give point to none, else give to deserved. That's it
+    int vis[BOARD_SIZE*BOARD_SIZE]; memset(vis, 0, sizeof(vis));
+    for(int i = 0; i<BOARD_SIZE*BOARD_SIZE; i++){
+        if(!(!vis[i] && board[i] == 0)){continue;}
+        // apply BFS
+        bool whiteTouch = false, blackTouch = false;
+        queue<int> q;
+        q.push(i);
+        float terrritorySize = 0;
+        while(q.size()){
+            int trg = q.front(); q.pop();
+            if(vis[trg])continue;
+            vis[trg] = 1; terrritorySize++;
+            int r = trg/BOARD_SIZE, c = trg%BOARD_SIZE;
+            for(auto d: dirs){
+                int newRow = r + d.first, newCol = c + d.second;
+                if(newRow < 0 || newRow >= BOARD_SIZE || newCol < 0 || newCol >= BOARD_SIZE)continue;
+                int ind = newRow*BOARD_SIZE + newCol;
+                if(board[ind] == 1){blackTouch = true; continue;}
+                if(board[ind] == 2){whiteTouch = true; continue;}
+                q.push(ind);
+            }
+        }
+        if(blackTouch && whiteTouch)continue;
+        if(blackTouch){black += terrritorySize; continue;}
+        if(whiteTouch){white += terrritorySize; continue;}
+    }
+
+    cout<<"Black: "<<black<<" | "<<"White: "<<white - 6.5<<" + "<<KOMI<<endl;
+    if(black > white){return 1;}
+    else{return 2;}
 }
 
 int main(){
     memset(board, 0, sizeof(board));
     bool flag = true;          // flag = true, black moves, flag = false, white moves;
-
+    int passFlag = 0;
+    int play = 1;
+    int prevPass = 0;
     while(1){
         print_board_state();
         cout<<(flag ? "Black" : "White")<<" to move.\n";
 
         if(flag){       // let user be always black for now
-            bool play = allowHuman(false, flag);
-            if(!play){break;}
+            play = allowHuman(false, flag, passFlag);
+            if(passFlag){
+                cout<<"Black passes\n";
+
+                if(prevPass){break;}
+                else{prevPass = passFlag;}
+            }
+            else{prevPass = 0;}
         }
         else{
-            bool play = allowHuman(false, flag);
-            if(!play){break;}
+            play = allowHuman(false, flag, passFlag);
+            if(passFlag){
+                cout<<"White passes\n";
+
+                if(prevPass){break;}
+                else{prevPass = passFlag;}
+            }
+            else{prevPass = 0;}
         }
     }
 
