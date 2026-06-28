@@ -15,3 +15,25 @@
 ## * Bots have become blazing fast for all three sizes of boards. I can't even track the time manually now. Introduction of better winner    calculation formulae has made a difference in the behavior. Now the bots understand the importance of empty squares. But when it's their move, they have no choice other than to play until there are no legal moves left.
 ## * So I introduced the *PASS*. This has made the bots ruthless, even when they are clearly winning. They still continue to play until no legal moves are left, even when the other bot is *passing* on every move. I let all that be handled by neural networks. Any more rule enforcement will be hardcoding, not machine learning.
 <img src="progress/Screenshot 2026-06-25 195932.png"/>
+
+# 26-06-2026 => 18:59
+## * So next thing is feature engineering. What does an NN actually need to spit out something ? Also how many NNs ? I say there are two NNs one for value and other for policy, each takes a different thing. Lets focus on value first. Given a move the value function spits out a single value, the probability of the current color winning. Ideal values are 0 and 1, but we use probabilities. So goal 1 kinda looks clear. We need a tensor that has an entire sequence of moves and the winner of the match. We don't need score since or bot's only motto is to win and not the point margin.
+## *  Next thing is the tensor input. What shape ? Simple board and player. That goes to NN. But what about the CNN ? Single channel. We need predictions per move, so each game must be split into moves and each move must be passed seperately into the NN with a label 1 if it's the winning player and label 0 if it's a losing player, given the results.
+## * So our input has 1 channel that takes a 9x9 tensor, simple. Spits out the prob of winning and we compare with the label for loss.
+So our input tensor can look as follows: <br>
+(assume black wins) <br>
+move1: 1 <br>
+move2: 0 <br>
+move3: 1 <br>
+move4: 0... and so on. The winner is not decided in the initial moves, so they can be set to 0.5 initially. But in smaller boards, first moves matter too.
+
+# 26-06-2026 => 23:12
+## **The Architecture** <br>
+### **The Input** -> each game will be made into a matrix of (numberOfMoves x 4). Each row will store the row, col, value-label, 1/0 and the policy-label, 1/0. train_tensor is a collection of all such tensors, hence giving it the shape = (numberOfGames x numberOfMoves x 4). Now focussing on each game, which is just a 2D matrix, we look at the first move and update the board, pass through NN and calculate whatever, then we look at second move (second row), update the board and pass through NN. NN takes board orientation and spits out value-label and policy label. Once this is done, loss is calculated and weights are optimized. This is one iteration. Then we move on to next game. This can be made into batches too.
+
+
+# 27-06-2026 => 02:32
+## Turns out above discussed architecture isn't really great, because it is move specific, the novelty-generation factor is doubtful, atleast to me. So we let the NN decide the move given a board state and tell it later if that was good. So we just pass the board and whose turn it is, which boils to (BOARD_SIZE\*BOARD_SIZE + 1 for turn) input features. And output of a policy vector and value node, which is also (BOARD_SIZE\*BOARD_SIZE + 1). But those tensor and turn scalar can't be fed in the NN, it has to be done cleverly. We make a board split into 3 channels. Look at it now as if there were 3 boards. First board contains all the stones of the current player, second board has all of opponent's stones and third board has all the indices filled with the color of current player, i.e. 1 for black and 0 for white or whatever.
+
+# 27-06-2026 => 14:10
+## One insteresting feature to be noted from DeepMind's AlphaGo Zero regarding the input tensor is that it uses the same logic as ours (or we use their logic), but in a more extensive manner. The 3 channels split in our tensor to track current player, opponent and the turn indicator has been scaled to 17 channels. This is done because of one very specific realisation that for the sake of better learning, the NN must know the historical trajectory that led the board to this state. Hence, out of 17, eight represent the stone states of current player from last eight moves, similar happens for the opponent. Trivially, the 17th channel represensts the turn.
