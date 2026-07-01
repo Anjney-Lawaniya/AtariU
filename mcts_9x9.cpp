@@ -13,14 +13,9 @@ namespace py = pybind11;
 using namespace std;
 typedef uint8_t int8;
 typedef uint16_t int16;
-// int8 9 = 9;
-// float KOMI = 7.5;
-// extern int8 board[9 * 9];
-// extern int8 lastLastBoard[9 * 9];
-const pair<int, int> dirs[4];
+const pair<int, int> dirs[] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 const int ITERATIONS = 1000;
 const float Cpuct = 2.0;
-// int8_t boardTmp[9*9];
 
 
 struct Node{
