@@ -1,0 +1,8 @@
+The following command converts a .cpp file into a .pyd file for importing.
+
+Open x64 Command Terminal (it comes with Visual Studio)
+
+Run the following command:
+cl.exe /O2 /EHsc /std:c++17 /LD /I"C:\Users\Anjney Lawaniya\AppData\Local\Programs\Python\Python311\Include" /I"C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU&EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\pybind11\include" mcts_9x9.cpp /Fe:mcts_9x9.pyd /link /LIBPATH:"C:\Users\Anjney Lawaniya\AppData\Local\Programs\Python\Python311\libs" python311.lib
+
+Make sure to change file names in the command accordingly

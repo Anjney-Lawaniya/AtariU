@@ -5,7 +5,7 @@
 // flag = true: for black
 // flag = false: for white
 #include <bits/stdc++.h>
-# include "mcts.h"
+# include "old_mcts.h"
 using namespace std;
 typedef uint8_t int8;
 typedef uint16_t int16;

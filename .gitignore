@@ -5,3 +5,8 @@ BRAIN/.venv
 BRAIN/*.pt
 BRAIN/data_tensors_9x9/
 BRAIN/__pycache__
+*.exp
+*.lib
+*.obj
+.vs
+.vscode
