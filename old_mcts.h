@@ -10,7 +10,7 @@ extern int8 lastLastBoard[BOARD_SIZE * BOARD_SIZE];
 extern const pair<int, int> dirs[4];
 const int ITERATIONS = 1000;
 const float C = 2;
-int8_t boardTmp[BOARD_SIZE*BOARD_SIZE];
+int8_t boardTmp[BOARD_SIZE*BOARD_SIZE];       // a temp playground that will be used for rollouts
 pair<int, int> moveAI = {-1, -1};
 
 struct Node{
@@ -18,7 +18,7 @@ struct Node{
     int visits;
     Node* parent = NULL;
     vector<Node*> children;
-    pair<int, int> moveCoordiantes;
+    pair<int, int> moveCoordiantes;     // move played to land at this node
     int color;                  // 1 for black, 2 for white
     Node(Node* pr, int c){
         score = 0;
@@ -193,7 +193,7 @@ Node* spawnLegalChildren(Node* node){
     }
     int color = (node->color == 1 ? 2 : 1);
     Node* newnode = new Node(node, color);
-    newnode->moveCoordiantes = make_pair(-1, -1);
+    newnode->moveCoordiantes = make_pair(-1, -1);           // a 'pass' move is always legal
     node->children.push_back(newnode);
     return node;
 }
@@ -285,7 +285,7 @@ int simulateRollout(int color){
 }
 
 void runMCTS(int color){
-    Node* root = new Node(NULL, color);     // our AI always play White for now
+    Node* root = new Node(NULL, color);     // our AI always plays White for now
 
     cout<<"\nBOT THINKING......\n";
     for(int i = 0; i<ITERATIONS; i++){

@@ -148,7 +148,7 @@ def train_step(model: torch.nn.Module,
             
             policy_true_tensor = torch.zeros(size=(BOARD_SIZE*BOARD_SIZE + 1,))
             if move_row == -1 and move_col == -1:
-                policy_true_tensor[81] = 1
+                policy_true_tensor[BOARD_SIZE*BOARD_SIZE] = 1
             else:
                 policy_true_tensor[move_row.long()*BOARD_SIZE + move_col.long()] = 1
             value_true_tensor = torch.tensor([value], dtype=torch.float32)

@@ -1,9 +1,7 @@
 import torch
 import sgfmill
 from sgfmill import boards, ascii_boards
-import sys
-sys.path.append('../') 
-# from mcts_9x9 import runMCTS_9x9
+from mcts_9x9 import runMCTS_9x9
 from atariU_architectures import AtariU_9x9_V0
 
 model_9x9 = AtariU_9x9_V0(input_shape=17)
@@ -16,29 +14,22 @@ KOMI = float(input())
 BOARD = boards.Board(BOARD_SIZE)
 lastBOARD = boards.Board(BOARD_SIZE)
 lastLastBOARD = boards.Board(BOARD_SIZE)
-historical_queue = []
-for _ in range(8):
-    historical_queue.append(BOARD.copy())
+historical_moves = []       # Stores moves and color in order (0 - indexed). Latest move at the end.
 
-def split_and_append(single_list: sgfmill.boards,      # Split single_list and append into input_list
-                    input_list: list,
-                    color: int):
-    X = [[0 for _ in range(BOARD_SIZE)] for _ in range(BOARD_SIZE)]
-    Y = [[0 for _ in range(BOARD_SIZE)] for _ in range(BOARD_SIZE)]
+def board_to_list(board: sgfmill.boards) -> list:
+    """Takes a board in sgf format and returns a list format of the board"""
+    list = []
     for row in range(BOARD_SIZE):
-        for col in range(BOARD_SIZE):
-            actual_item = single_list.get(row, col)
-            if actual_item is None:
-                continue
-            if (actual_item == 'b' and color == 1) or (actual_item == 'w' and color == 2):
-                X[row][col] = 1
-            else:
-                Y[row][col] = 1
+            for col in range(BOARD_SIZE):
+                actual_item = board.get(row, col)
+                if actual_item is None:
+                    list.append(0)
+                elif actual_item == 'w':
+                    list.append(2)
+                else:
+                    list.append(1)
 
-    input_list.append(torch.tensor(X, dtype=torch.float32))
-    input_list.append(torch.tensor(Y, dtype=torch.float32))
-
-    return 
+    return list
 
 def equality_check_for_KO():
     global BOARD, lastLastBOARD
@@ -50,7 +41,9 @@ def equality_check_for_KO():
                 return False
     return True
 
+
 def play_human(color: int):
+        """Takes input from the user, plays the move and updates the historical_queue"""
         row = int(input())
         col = int(input())
         if row == -1 and col == -1:
@@ -58,6 +51,7 @@ def play_human(color: int):
         play_color = 'b' if color == 1 else 'w'
         try:
             move = BOARD.play(row-1, col-1, play_color)
+            historical_moves.append({row-1, col-1, color})
         except:
             print(f"Invalid Move\n")
             return 0
@@ -65,37 +59,38 @@ def play_human(color: int):
         # Implement KO
         if equality_check_for_KO():
             move = BOARD.play(row-1, col-1, None)
+            return -1   # indicates KO was played
         return 1
 
-def play_AI(
-        historical_queue_local: list,
-        color: int):
-    # Convert the board queue into tensors  -> Remember that the queue is reversed, latest board is in the end;
-    # 17 x BOARD_SIZE x BOARD_SIZE
-    # input tensor = 16 history tensors + 1 turn tensor
+def play_AI(color: int):
+    """Takes the color, converts the historical queue into a 17x9x9 tensor and passes it into the NN"""
+    historical_tensor = []
+    base_move = max(0, len(historical_moves) - 8)
+    X = torch.zeros(size=(BOARD_SIZE, BOARD_SIZE))
+    Y = torch.zeros(size=(BOARD_SIZE, BOARD_SIZE))
+    for curr_move in range(0, len(historical_moves), 1):
+        move_row, move_col, color_ind = historical_moves[curr_move]
+        if(color_ind == color):
+            X[move_row][move_col] = 1
+        else:
+            Y[move_row][move_col] = 1
+        historical_tensor.append(Y)
+        historical_tensor.append(X)
+    empty_tensor = torch.zeros(size=(BOARD_SIZE, BOARD_SIZE))
+    historical_tensor.reverse()
+    input_tensor = historical_tensor + [empty_tensor]*(16 - len(historical_tensor)) + [torch.full(size=(BOARD_SIZE, BOARD_SIZE), fill_value=color)]
 
-    input_list = []
-    for single_list in historical_queue_local:
-        split_and_append(single_list=single_list,
-                        input_list=input_list,
-                        color=color)
-        
-    input_list.reverse()
-    play_color = 'b' if color == 1 else 'w'
-    input_list = input_list + [torch.full(size=(BOARD_SIZE, BOARD_SIZE), fill_value=color)]
-
-    input_tensor = torch.stack(input_list)
-
-    """
-        First, we gotta define the function that takes this input_tensor
-        Now we just gotta call MCTS and accept the move it throws out
-    """
+    # Call function here
+    
 
 
-def update_the_queue():
-    global historical_queue, lastLastBOARD, lastBOARD
-    historical_queue.pop(0)
-    historical_queue.append(BOARD)
+    # Call ends here
+
+    historical_moves.append({move_row, move_col, color})
+    return 1
+
+def update_the_boards():
+    global lastLastBOARD, lastBOARD
 
     lastLastBOARD = lastBOARD.copy()
     lastBOARD = BOARD.copy()
@@ -119,21 +114,21 @@ while(1):
     if(flag):
         # Play human
         print(f"Play AI 1: \n")
-        move, valid = play_AI(historical_queue, color)
+        move, valid = play_AI(color)
         if valid:
             flag = 1 - flag
             print(f"AI 1 move: {move}")
-            update_the_queue()
+            update_the_boards()
         else:
             continue
     else:
         # play AI
         print(f"Play AI 2: \n")
-        move, valid = play_AI(historical_queue, color)
+        move, valid = play_AI(color)
         if valid:
             flag = 1 - flag
             print(f"AI 2 move: {move}")
-            update_the_queue()
+            update_the_boards()
         else:
             continue
 

@@ -5,6 +5,7 @@
 #include <cstring>
 #include <cstdint>
 #include <functional>
+
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h> 
 #include <pybind11/functional.h>
@@ -15,7 +16,7 @@ typedef uint8_t int8;
 typedef uint16_t int16;
 const pair<int, int> dirs[] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 const int ITERATIONS = 1000;
-const float Cpuct = 2.0;
+const float Cpuct = 2.0;    // Predictor + Upper Confidence Bound for a Tree
 
 
 struct Node{
@@ -39,7 +40,7 @@ struct Node{
         moveCoordinates = move;
     }
 
-    ~Node() {
+    ~Node(){
         for (Node* child : children) {
             delete child;
         }
@@ -306,7 +307,8 @@ pair<int, int> runMCTS(
 }
 
 PYBIND11_MODULE(mcts_9x9, m, py::mod_gil_not_used()) {
-    m.doc() = "pybind11 example plugin"; // optional module docstring
+    m.doc() = "pybind11 mctc_9x9 plugin"; // optional module docstring
 
-    m.def("runMCTS_9x9", &runMCTS, "A function build a tree using PUCT formula to spit most optimal move");
+    m.def("runMCTS_9x9", &runMCTS, "A function build a tree using PUCT formula to spit most optimal move",
+    py::arg("board"), py::arg("AI_Color"), py::arg("lastLastBoard"), py::arg("predictor_function"));
 }
