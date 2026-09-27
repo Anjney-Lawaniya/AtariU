@@ -8,6 +8,9 @@ import glob
 import os
 import matplotlib.pyplot as plt
 
+model_9x9 = AtariU_9x9_V0(input_shape=17)
+from atariU_architectures import AtariU_9x9_V0
+
 # 1 for black
 # 2 for white
 # 0 implies empty
@@ -288,3 +291,11 @@ def plot_loss_and_acc_curves(train_loss_list: list,
     plt.plot(range(epochs), test_acc_list, label="Test Acc")
     plt.title = "Accuracy"
     plt.legend()
+
+
+def network_predictor(X_input: torch.tensor,
+                    BOARD_SIZE: int) -> torch.tensor:
+
+    if BOARD_SIZE == 3:
+        return model_9x9(X_input)
+    return torch.zeros(size=(BOARD_SIZE * BOARD_SIZE))

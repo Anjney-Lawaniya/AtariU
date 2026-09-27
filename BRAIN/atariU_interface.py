@@ -2,9 +2,7 @@ import torch
 import sgfmill
 from sgfmill import boards, ascii_boards
 from mcts_9x9 import runMCTS_9x9
-from atariU_architectures import AtariU_9x9_V0
-
-model_9x9 = AtariU_9x9_V0(input_shape=17)
+from helper_functions import network_predictor
 
 print(f"Board Size: \n")
 BOARD_SIZE = int(input())
@@ -80,11 +78,17 @@ def play_AI(color: int):
     historical_tensor.reverse()
     input_tensor = historical_tensor + [empty_tensor]*(16 - len(historical_tensor)) + [torch.full(size=(BOARD_SIZE, BOARD_SIZE), fill_value=color)]
 
-    # Call function here
-    
+    # ------Call function here----
+    move_row, move_col = runMCTS_9x9(board=board_to_list(BOARD),
+                                    AI_Color = color,
+                                    lastLastBoard = lastLastBOARD,
+                                    historical_moves = historical_moves,
+                                    predictor_function = network_predictor)
 
-
-    # Call ends here
+    # assuming the move spat is correct and no error boundaries are to be handled
+    play_color = 'b' if color == 1 else 'w'
+    response = BOARD.play(move_row, move_col, play_color)
+    # -------Call ends here-------
 
     historical_moves.append({move_row, move_col, color})
     return 1

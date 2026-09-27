@@ -17,6 +17,7 @@ typedef uint16_t int16;
 const pair<int, int> dirs[] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 const int ITERATIONS = 1000;
 const float Cpuct = 2.0;    // Predictor + Upper Confidence Bound for a Tree
+const int BOARD_SIZE = 9;
 
 
 struct Node{
@@ -47,8 +48,12 @@ struct Node{
     }
 };
 
-void refreshTheBoard(vector<int8>& boardTmp, vector<int8>& board){
+void refreshTheBoards(vector<int8>& boardTmp,
+                        vector<int8>& board,
+                        vector<int8>& lastLastBoardTmp,
+                        const vector<int8>& lastLastBoard){
     boardTmp = board;
+    lastLastBoardTmp = lastLastBoard;
 }
 
 float getScore(Node* child, int N_parent){
@@ -234,21 +239,89 @@ void applyMove(const vector<int8>& lastLastBoard, vector<int8>& boardTmp, pair<i
     bool tmp = placeStoneTmp(lastLastBoard, boardTmp, row, col, color == 1 ? true: false, true);
 }
 
+void split_and_append(vector<int8>& board_local,
+                        vector<int8>& return_vector,
+                        int curr_color,
+                        int index){
+    // index*BOARD_SIZE*BOARD_SIZE + row*BOARD_SIZE + col;
+    // X -> 2 * index
+    // Y -> 2 * index + 1
+    for(int i = 0; i<BOARD_SIZE; i++){
+        for(int j = 0; j<BOARD_SIZE; j++){
+            if(board_local[i * BOARD_SIZE + j] == 0)continue;
+            if(board_local[i * BOARD_SIZE + j] == curr_color){
+                return_vector[(2 * index) * BOARD_SIZE * BOARD_SIZE + i * BOARD_SIZE + j] = 1;
+            }
+            else{
+                return_vector[(2 * index + 1) * BOARD_SIZE * BOARD_SIZE + i * BOARD_SIZE + j] = 1;
+            }
+        }
+    }
+}
+
+vector<int8> build_historical_vector(Node* currNode,
+                                    vector<vector<int8>>& historical_moves_actual){
+    // If at a node, this function builds the classic 17-board vector so that it can be passed into the NN
+    vector<int8> return_vector(BOARD_SIZE*BOARD_SIZE*17, 0);
+    vector<vector<int8>> moves;
+    int curr_color = currNode->color;
+
+    while(currNode){
+        int8 move_row = currNode->moveCoordinates.first,
+            move_col = currNode->moveCoordinates.second,
+            color = currNode->color;
+        moves.push_back({move_row, move_col, color});
+        currNode = currNode->parent;
+    }
+
+    int ind_historical_moves_actual = historical_moves_actual.size() - 1;
+    while(ind_historical_moves_actual >= 0){
+        moves.push_back(historical_moves_actual[ind_historical_moves_actual]);
+        ind_historical_moves_actual--;
+    }
+
+    vector<int8> board_local(81, 0), lastLastBoard_local(81, 0);
+    while(moves.size()){
+        int move_row = moves.back()[0],
+            move_col = moves.back()[1],
+            color = moves.back()[2];
+        vector<int8> lastBoard = board_local;
+        applyMove(lastLastBoard_local, board_local, {move_row, move_col}, color);
+        lastLastBoard_local = lastBoard;
+
+        if(moves.size() <= 8){
+            split_and_append(board_local, return_vector, curr_color, moves.size() - 1);
+        }
+
+        moves.pop_back();
+    }
+    for(int i = 0; i<BOARD_SIZE; i++){
+        for(int j = 0; j<BOARD_SIZE; j++){
+            return_vector[16 * BOARD_SIZE * BOARD_SIZE + i * BOARD_SIZE + j] = curr_color;
+        }
+    }
+
+    return return_vector;
+}
+
 pair<int, int> runMCTS(
     vector<int8> board,
     int aiColor,
     const vector<int8>& lastLastBoard,
-    function<pair<vector<float>, float>(vector<int8>)> networkPredict
+    vector<vector<int8>>& historical_moves_actual,
+    function<pair<vector<float>, float>(vector<int8>, int)> networkPredict
 ){
     
     vector<int8> boardTmp = board;
+    vector<int8> lastLastBoardTmp = lastLastBoard;
+    vector<int8> lastBoardTmp;
 
     // Only one philosophy, trust the NN
     Node* root = new Node(NULL, aiColor, 0, make_pair(-2, -2));
 
     for(int i = 0; i<ITERATIONS; i++){
         Node* currNode = root;
-        refreshTheBoard(boardTmp, board);
+        refreshTheBoards(boardTmp, board, lastLastBoardTmp, lastLastBoard);
 
         while(currNode->children.size()){
             Node* next = nullptr;
@@ -263,14 +336,18 @@ pair<int, int> runMCTS(
             currNode = next;
             int parentColor = (next->color == 1 ? 2 : 1);
             if(next->moveCoordinates == make_pair(-1, -1))continue;
-            applyMove(lastLastBoard, boardTmp, next->moveCoordinates, parentColor);
+
+            lastBoardTmp = boardTmp;
+            applyMove(lastLastBoardTmp, boardTmp, next->moveCoordinates, parentColor);
+            lastLastBoardTmp = lastBoardTmp;
         }
 
         // Once outside the above loop, you are on a leaf node with no children
         currNode = spawnLegalChildren(lastLastBoard, currNode, boardTmp);
 
         // NN outputs
-        auto NN_OUTPUTS = networkPredict(boardTmp);
+        vector<int8> historical_vector = build_historical_vector(currNode, historical_moves_actual);
+        auto NN_OUTPUTS = networkPredict(historical_vector, 9);
         auto policy_vector = NN_OUTPUTS.first;
         float value_head_from_NN = NN_OUTPUTS.second;
 
@@ -280,7 +357,7 @@ pair<int, int> runMCTS(
                 child->P = policy_vector.back();
                 continue;
             }
-            child->P = policy_vector[child->moveCoordinates.first * 9 + child->moveCoordinates.second];
+            child->P = policy_vector[child->moveCoordinates.first * BOARD_SIZE + child->moveCoordinates.second];
         }
 
         // Backpropagation
@@ -310,5 +387,5 @@ PYBIND11_MODULE(mcts_9x9, m, py::mod_gil_not_used()) {
     m.doc() = "pybind11 mctc_9x9 plugin"; // optional module docstring
 
     m.def("runMCTS_9x9", &runMCTS, "A function build a tree using PUCT formula to spit most optimal move",
-    py::arg("board"), py::arg("AI_Color"), py::arg("lastLastBoard"), py::arg("predictor_function"));
+    py::arg("board"), py::arg("AI_Color"), py::arg("lastLastBoard"), py::arg("historical_moves"), py::arg("predictor_function"));
 }
