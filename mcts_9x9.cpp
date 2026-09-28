@@ -5,6 +5,7 @@
 #include <cstring>
 #include <cstdint>
 #include <functional>
+#include <iostream>
 
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h> 
@@ -286,7 +287,8 @@ vector<int8> build_historical_vector(Node* currNode,
             move_col = moves.back()[1],
             color = moves.back()[2];
         vector<int8> lastBoard = board_local;
-        applyMove(lastLastBoard_local, board_local, {move_row, move_col}, color);
+        if(move_row >=0 && move_col >= 0)
+            applyMove(lastLastBoard_local, board_local, {move_row, move_col}, color);
         lastLastBoard_local = lastBoard;
 
         if(moves.size() <= 8){
@@ -311,7 +313,6 @@ pair<int, int> runMCTS(
     vector<vector<int8>>& historical_moves_actual,
     function<pair<vector<float>, float>(vector<int8>, int)> networkPredict
 ){
-    
     vector<int8> boardTmp = board;
     vector<int8> lastLastBoardTmp = lastLastBoard;
     vector<int8> lastBoardTmp;
@@ -347,7 +348,13 @@ pair<int, int> runMCTS(
 
         // NN outputs
         vector<int8> historical_vector = build_historical_vector(currNode, historical_moves_actual);
-        auto NN_OUTPUTS = networkPredict(historical_vector, 9);
+        pair<vector<float>, float> NN_OUTPUTS;
+        try {
+            NN_OUTPUTS = networkPredict(historical_vector, 9);
+        } catch (const std::exception& e) {
+            cout << "\n[C++ FATAL ERROR] Pybind11 Exception: " << e.what() << endl;
+            return {-1, -1};
+        }
         auto policy_vector = NN_OUTPUTS.first;
         float value_head_from_NN = NN_OUTPUTS.second;
 
@@ -387,5 +394,8 @@ PYBIND11_MODULE(mcts_9x9, m, py::mod_gil_not_used()) {
     m.doc() = "pybind11 mctc_9x9 plugin"; // optional module docstring
 
     m.def("runMCTS_9x9", &runMCTS, "A function build a tree using PUCT formula to spit most optimal move",
-    py::arg("board"), py::arg("AI_Color"), py::arg("lastLastBoard"), py::arg("historical_moves"), py::arg("predictor_function"));
+    py::arg("board"), py::arg("AI_Color"),
+    py::arg("lastLastBoard"),
+    py::arg("historical_moves"),
+    py::arg("predictor_function"));
 }

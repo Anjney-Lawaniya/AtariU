@@ -7,9 +7,10 @@ import tarfile
 import glob
 import os
 import matplotlib.pyplot as plt
+from typing import Tuple
 
-model_9x9 = AtariU_9x9_V0(input_shape=17)
 from atariU_architectures import AtariU_9x9_V0
+model_9x9 = AtariU_9x9_V0(input_shape=17)
 
 # 1 for black
 # 2 for white
@@ -67,8 +68,8 @@ def split_and_append(board: sgfmill.boards,
                 X[row][col] = 1
             else:
                 Y[row][col] = 1
-    history_list.append(X)
     history_list.append(Y)
+    history_list.append(X)
     return 
 
 
@@ -293,9 +294,27 @@ def plot_loss_and_acc_curves(train_loss_list: list,
     plt.legend()
 
 
-def network_predictor(X_input: torch.tensor,
-                    BOARD_SIZE: int) -> torch.tensor:
+# Predictor function for passing to the CPP file
+def network_predictor(X_input: list,
+                    BOARD_SIZE: int) -> Tuple[list, float]:
 
-    if BOARD_SIZE == 3:
-        return model_9x9(X_input)
-    return torch.zeros(size=(BOARD_SIZE * BOARD_SIZE))
+    """
+        Takes the historical flat list from CPP, converts it to the classic PyTorch tensor and passes through the model.
+        Returns the policy vector and value head as a tuple.
+    """
+    try:
+        input_tensor = torch.tensor(X_input, dtype=torch.float32).reshape(1, 17, BOARD_SIZE, BOARD_SIZE)
+
+        if BOARD_SIZE == 9:
+            policy_vector_logits, value_head_logits = model_9x9(input_tensor)
+            policy_vector_list = policy_vector_logits.squeeze().tolist()
+            value_head_float = value_head_logits.item()
+            return (policy_vector_list, value_head_float)
+        else:
+            return ([], 404.0)
+    except Exception as e:
+        print(f"\n[PYTHON FATAL ERROR]: {e}")
+        import traceback
+        traceback.print_exc()
+        
+        return ([0.0] * 81, 0.0)
