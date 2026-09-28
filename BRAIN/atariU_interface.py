@@ -102,8 +102,8 @@ while(1):
     if(flag):
         # Play human
         print(f"Play AI 1: \n")
-        # move_row, move_col, valid = play_AI(color)
-        move_row, move_col, valid = play_human(color)
+        move_row, move_col, valid = play_AI(color)
+        # move_row, move_col, valid = play_human(color)
         if valid:
             flag = 1 - flag
             print(f"AI 1 move: ({move_row},{move_col})")

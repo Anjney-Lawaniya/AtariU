@@ -306,7 +306,8 @@ def network_predictor(X_input: list,
         input_tensor = torch.tensor(X_input, dtype=torch.float32).reshape(1, 17, BOARD_SIZE, BOARD_SIZE)
 
         if BOARD_SIZE == 9:
-            policy_vector_logits, value_head_logits = model_9x9(input_tensor)
+            with torch.inference_mode():
+                policy_vector_logits, value_head_logits = model_9x9(input_tensor.to('cuda'))
             policy_vector_list = policy_vector_logits.squeeze().tolist()
             value_head_float = value_head_logits.item()
             return (policy_vector_list, value_head_float)
