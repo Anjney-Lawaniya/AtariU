@@ -12,6 +12,8 @@ from typing import Tuple
 
 from atariU_architectures import AtariU_9x9_V0
 model_9x9 = AtariU_9x9_V0(input_shape=17)
+device = 'cuda' if torch.cuda.is_available() else 'cpu'
+model_9x9 = model_9x9.to(device)
 
 # 1 for black
 # 2 for white
@@ -482,13 +484,15 @@ def network_predictor(X_input: list,
         Takes the historical flat list from CPP, converts it to the classic PyTorch tensor and passes through the model.
         Returns the policy vector and value head as a tuple.
     """
+    print("Inside Network Predictor\n")
     try:
         input_tensor = torch.tensor(X_input, dtype=torch.float32).reshape(1, 17, BOARD_SIZE, BOARD_SIZE)
 
         if BOARD_SIZE == 9:
             with torch.inference_mode():
-                device = 'cuda' if torch.cuda.is_available() else 'cpu'
+                model_9x9.eval()
                 policy_vector_logits, value_head_logits = model_9x9(input_tensor.to(device=device))
+            torch.softmax(policy_vector_logits, dim=1)
             policy_vector_list = policy_vector_logits.squeeze().tolist()
             value_head_float = value_head_logits.item()
             return (policy_vector_list, value_head_float)
