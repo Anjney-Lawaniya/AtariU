@@ -4,10 +4,8 @@ from sgfmill import boards, ascii_boards
 from mcts_9x9 import runMCTS_9x9
 from helper_functions import network_predictor
 
-print(f"Board Size: \n")
-BOARD_SIZE = int(input())
-print(f"Komi Size: \n")
-KOMI = float(input())
+BOARD_SIZE = 9
+KOMI = 6.5
 
 BOARD = boards.Board(BOARD_SIZE)
 lastBOARD = boards.Board(BOARD_SIZE)
@@ -84,44 +82,8 @@ def update_the_boards():
     lastLastBOARD = lastBOARD.copy()
     lastBOARD = BOARD.copy()
 
-def calculate_winner():
+def get_score():
     score = float(BOARD.area_score())      # black - white
     score -= KOMI
 
-    if score < 0:
-        print(f"White wins by {-score} points\n")
-    else:
-        print(f"Black wins by {score} points\n")
-
-
-flag = int(1)
-
-while(1):
-    color = 1 if flag == 1 else 2
-    print(ascii_boards.render_board(BOARD))
-    if(flag):
-        # Play human
-        print(f"Play AI 1: \n")
-        move_row, move_col, valid = play_AI(color)
-        # move_row, move_col, valid = play_human(color)
-        if valid:
-            flag = 1 - flag
-            print(f"AI 1 move: ({move_row},{move_col})")
-            update_the_boards()
-        else:
-            continue
-    else:
-        # play AI
-        print(f"Play AI 2: \n")
-        move_row, move_col, valid = play_AI(color)
-        if valid:
-            flag = 1 - flag
-            print(f"AI 2 move: ({move_row},{move_col})")
-            update_the_boards()
-        else:
-            continue
-
-
-
-
-calculate_winner()
+    return score

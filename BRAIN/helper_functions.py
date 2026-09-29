@@ -2,6 +2,7 @@ import torch
 import random
 import sgfmill
 from sgfmill import boards
+import sgfmill.sgf as sgf
 from tqdm.auto import tqdm
 import tarfile
 import glob
@@ -19,21 +20,197 @@ model_9x9 = AtariU_9x9_V0(input_shape=17)
 # sgf uses 'None' for empty
 
 # Unzips any compatible file in the datasets folder and send it to appropriate location
-def extract(BOARD_SIZE: int):
+def extract_CGOS(BOARD_SIZE: int):
     """Unzips any compatible file in the datasets folder and send it to appropriate location"""
-    for file in glob.glob(f"datasets_{BOARD_SIZE}x{BOARD_SIZE}/*.tar.bz2", recursive=True):
+    for file in glob.glob(f"datasets_{BOARD_SIZE}x{BOARD_SIZE}/CGOS/*.tar.bz2", recursive=True):
         path = "train"
         part = file.rsplit('.', 2)[0].rsplit('_', 1)[-1]
         if(int(part) >= 9):
             path = "test"
         print(file, path)
         tar = tarfile.open(file, "r:bz2")  
-        tar.extractall(f"datasets_{BOARD_SIZE}x{BOARD_SIZE}/{path}")
+        tar.extractall(f"datasets_{BOARD_SIZE}x{BOARD_SIZE}/CGOS/{path}")
         tar.close()
         if os.path.exists(file):
             os.remove(file)
 
+def extract_KataGo(BOARD_SIZE: int):
+    """
+    Unzips KataGo .tar.bz2 files from the datasets folder and routes them 
+    to train (months 1-9) or test (months 10-12) based on the filename.
+    """
+    base_directory = f"datasets_{BOARD_SIZE}x{BOARD_SIZE}/KataGo"
+    
+    for file_path in glob.glob(f"{base_directory}/*.tar.bz2"):
+        filename = os.path.basename(file_path)
+        
+        try:
+            # Parse month from format KGS-YYYY_MM-DD-... (e.g., KGS-2017_01-19...)
+            date_segment = filename.split('-')[1] # Gets '2017_01'
+            month = int(date_segment.split('_')[1]) # Gets '01' -> 1
+        except (IndexError, ValueError):
+            print(f"Skipping {filename}: Could not parse month format.")
+            continue
+            
+        # Route months 1-9 to train, 10-12 to test
+        target_folder = "test" if month >= 10 else "train"
+        extraction_path = os.path.join(base_directory, target_folder)
+        
+        print(f"Routing {filename} to {target_folder}/")
+        
+        # Ensure the target directory exists before extracting
+        os.makedirs(extraction_path, exist_ok=True)
+        
+        with tarfile.open(file_path, "r:bz2") as tar:
+            tar.extractall(path=extraction_path)
+            
+        if os.path.exists(file_path):
+            os.remove(file_path)
 
+def fill_tensor_KataGo(tensor: list,
+                       train_or_test: str,
+                       max_moves: int,
+                       year: str,
+                       BOARD_SIZE: int):
+    """Fills your tensor with the required data from the KataGo dataset."""
+    
+    # Matches paths like: datasets_9x9/KataGo/test/kgs-19-2018-12-new/2018-12-01-6.sgf[cite: 18]
+    search_path = f"datasets_{BOARD_SIZE}x{BOARD_SIZE}/KataGo/{train_or_test}/*{year}*/*.sgf"
+    file_list = glob.glob(search_path, recursive=True)
+
+    for file in tqdm(file_list, desc=f"Processing KataGo {train_or_test} games for {year}", unit="file"):
+        try:
+            with open(file, "rb") as f:
+                game = sgf.Sgf_game.from_bytes(f.read())
+        except Exception:
+            # Skip corrupted or unreadable SGF files safely
+            continue
+            
+        winner = game.get_winner()
+        temp_tensor = []
+        
+        for node in game.get_main_sequence():
+            color, coordinates = node.get_move()
+            if color is None:
+                continue
+            if coordinates is None:
+                r, c = -1.0, -1.0
+            else:
+                r, c = coordinates
+                
+            label = 1 if color == winner else 0
+            temp_tensor.append([r, c, label, label])
+
+        num_moves = len(temp_tensor)
+        if num_moves == 0:
+            continue
+        if num_moves > max_moves:
+            temp_tensor = temp_tensor[: max_moves]
+        
+        temp_tensor = torch.tensor(temp_tensor, dtype=torch.int8)
+
+        padding_len = max_moves - len(temp_tensor)
+        
+        if padding_len > 0:
+            padded_tensor = torch.full((padding_len, 4), -2, dtype=torch.int8)
+            temp_tensor = torch.cat((temp_tensor, padded_tensor), dim=0)
+
+        if len(temp_tensor) != 0:
+            tensor.append(temp_tensor)
+
+def save_tensor_KataGo(train_or_test: str, year: str, BOARD_SIZE:int):
+    tensor_list = []
+
+    fill_tensor_KataGo(
+        tensor=tensor_list,
+        train_or_test=train_or_test,
+        max_moves=100,
+        year=year,
+        BOARD_SIZE=BOARD_SIZE
+    )
+
+    # Ensure the target directory exists before attempting to save
+    save_directory = f'data_tensors_{BOARD_SIZE}x{BOARD_SIZE}/KataGo/{train_or_test}'
+    os.makedirs(save_directory, exist_ok=True)
+    
+    save_path = f'{save_directory}/{train_or_test}_tensor_{BOARD_SIZE}x{BOARD_SIZE}_{year}.pt'
+    torch.save(tensor_list, save_path)
+
+def load_tensor_KataGo(train_or_test: str, year: str, BOARD_SIZE: int) -> torch.Tensor:
+    load_path = f'data_tensors_{BOARD_SIZE}x{BOARD_SIZE}/KataGo/{train_or_test}/{train_or_test}_tensor_{BOARD_SIZE}x{BOARD_SIZE}_{year}.pt'
+    
+    tensor_list = torch.load(load_path)
+    stacked_tensor = torch.stack(tensor_list)
+    return stacked_tensor
+
+def fill_tensor_CGOS(tensorList, trainOrTest, maxMoves, year, BOARD_SIZE, minElo):
+    searchPath = f"datasets_{BOARD_SIZE}x{BOARD_SIZE}/CGOS/{trainOrTest}/{year}/*/*/*.sgf"
+    fileList = glob.glob(searchPath, recursive=True)
+
+    for file in tqdm(fileList, desc=f"{trainOrTest} {year}", unit="file"):
+        try:
+            with open(file, "rb") as filePointer:
+                game = sgf.Sgf_game.from_bytes(filePointer.read())
+        except Exception:
+            continue
+            
+        if game.get_size() != BOARD_SIZE:
+            continue
+            
+        try:
+            blackElo = float(game.get_root().get('BR'))
+            whiteElo = float(game.get_root().get('WR'))
+        except Exception:
+            continue
+            
+        if blackElo < minElo or whiteElo < minElo:
+            continue
+            
+        winner = game.get_winner()
+        tempTensor = []
+        
+        for node in game.get_main_sequence():
+            color, coordinates = node.get_move()
+            if color is None:
+                continue
+            if coordinates is None:
+                row, col = -1.0, -1.0
+            else:
+                row, col = coordinates
+                
+            label = 1 if color == winner else 0
+            tempTensor.append([row, col, label, label])
+
+        numMoves = len(tempTensor)
+        if numMoves == 0:
+            continue
+        if numMoves > maxMoves:
+            tempTensor = tempTensor[:maxMoves]
+        
+        tempTensor = torch.tensor(tempTensor, dtype=torch.int8)
+        paddingLen = maxMoves - len(tempTensor)
+        
+        if paddingLen > 0:
+            paddedTensor = torch.full((paddingLen, 4), -2, dtype=torch.int8)
+            tempTensor = torch.cat((tempTensor, paddedTensor), dim=0)
+
+        if len(tempTensor) != 0:
+            tensorList.append(tempTensor)
+
+def save_tensor_CGOS(train_or_test, year, BOARD_SIZE, minElo):
+    tensorList = []
+    fill_tensor_CGOS(tensorList, train_or_test, 100, year, BOARD_SIZE, minElo)
+    torch.save(tensorList, f'data_tensors_{BOARD_SIZE}x{BOARD_SIZE}/CGOS/{train_or_test}/{train_or_test}_tensor_{BOARD_SIZE}x{BOARD_SIZE}_{year}.pt')
+
+def load_tensor_CGOS(train_or_test, year, BOARD_SIZE):
+    path = f'data_tensors_{BOARD_SIZE}x{BOARD_SIZE}/CGOS/{train_or_test}/{train_or_test}_tensor_{BOARD_SIZE}x{BOARD_SIZE}_{year}.pt'
+    try:
+        tensor_list = torch.load(path)
+        if len(tensor_list) == 0:
+            return None
+        return torch.stack(tensor_list)
+    except Exception:
+        return None
 
 # Calculate accuracy (a classification metric)
 def accuracy_fn(y_true, y_pred):
@@ -134,32 +311,35 @@ def train_step(model: torch.nn.Module,
         batch_policy_targets = []
         batch_value_targets = []
 
-        for i in tqdm(range(0, 128, 1), desc="Building Batch", leave=False):
-            game = random.randint(0, len(collection_of_games)-1)
-            move = random.randint(0, 100-1)
+        with tqdm(total=128, desc="Building Batch", leave=False) as pbar:
+            while len(batch_inputs) < 128:
+                game = random.randint(0, len(collection_of_games)-1)
+                move = random.randint(0, 100-1)
 
-            move_row, move_col, policy, value = collection_of_games[game][move]
-            if(move_row == -2 or move_col == -2):
-                continue
+                move_row, move_col, policy, value = collection_of_games[game][move]
+                if(move_row == -2 or move_col == -2):
+                    continue
+                    
+                turn_color = 1 if move%2 == 0 else 2
+
+                # Prepare a tensor of shape 17 x BOARD_SIZE x BOARD_SIZE
+                input_tensor = prepare_board(BOARD_SIZE=BOARD_SIZE,
+                                            game_tensor=collection_of_games[game],
+                                            move_index=move,
+                                            turn_color=turn_color)
                 
-            turn_color = 1 if move%2 == 0 else 2
+                policy_true_tensor = torch.zeros(size=(BOARD_SIZE*BOARD_SIZE + 1,))
+                if move_row == -1 and move_col == -1:
+                    policy_true_tensor[BOARD_SIZE*BOARD_SIZE] = 1
+                else:
+                    policy_true_tensor[move_row.long()*BOARD_SIZE + move_col.long()] = 1
+                value_true_tensor = torch.tensor([value], dtype=torch.float32)
+                
+                batch_inputs.append(input_tensor)
+                batch_policy_targets.append(policy_true_tensor)
+                batch_value_targets.append(value_true_tensor)
 
-            # Prepare a tensor of shape 17 x BOARD_SIZE x BOARD_SIZE
-            input_tensor = prepare_board(BOARD_SIZE=BOARD_SIZE,
-                                        game_tensor=collection_of_games[game],
-                                        move_index=move,
-                                        turn_color=turn_color)
-            
-            policy_true_tensor = torch.zeros(size=(BOARD_SIZE*BOARD_SIZE + 1,))
-            if move_row == -1 and move_col == -1:
-                policy_true_tensor[BOARD_SIZE*BOARD_SIZE] = 1
-            else:
-                policy_true_tensor[move_row.long()*BOARD_SIZE + move_col.long()] = 1
-            value_true_tensor = torch.tensor([value], dtype=torch.float32)
-            
-            batch_inputs.append(input_tensor)
-            batch_policy_targets.append(policy_true_tensor)
-            batch_value_targets.append(value_true_tensor)
+                pbar.update(1)
 
         if not batch_inputs:
             continue
@@ -307,7 +487,8 @@ def network_predictor(X_input: list,
 
         if BOARD_SIZE == 9:
             with torch.inference_mode():
-                policy_vector_logits, value_head_logits = model_9x9(input_tensor.to('cuda'))
+                device = 'cuda' if torch.cuda.is_available() else 'cpu'
+                policy_vector_logits, value_head_logits = model_9x9(input_tensor.to(device=device))
             policy_vector_list = policy_vector_logits.squeeze().tolist()
             value_head_float = value_head_logits.item()
             return (policy_vector_list, value_head_float)

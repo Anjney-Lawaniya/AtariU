@@ -1,44 +1,65 @@
-import webview
-import torch
-import time
 import sys
 import os
+import webview
 
+brainPath = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'BRAIN'))
+sys.path.append(brainPath)
 
-p = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'BRAIN'))
-sys.path.append(p)
-
-import mcts_9x9
-
-# Import your neural network and board prep functions from your existing brain files
-# from your_model_file import model_9x9, network_predictor, prepare_board 
+import atariU_interface
 
 class AtariUAPI:
-    def __init__(self):
-        self.sz = 9
-        self.km = 6.5
-        self.turn_color = 2 # Assuming AI plays White (2) for now
+    def initGame(self, boardSize, komiValue):
+        atariU_interface.BOARD_SIZE = boardSize
+        atariU_interface.KOMI = komiValue
+        atariU_interface.BOARD = atariU_interface.boards.Board(boardSize)
+        atariU_interface.lastBOARD = atariU_interface.boards.Board(boardSize)
+        atariU_interface.lastLastBOARD = atariU_interface.boards.Board(boardSize)
+        atariU_interface.historical_moves = []
+        return 1
 
-    def processClick(self, r, c):
-        v = self.gE.playHuman(r, c)
-        if not v:
-            return {"err": 1}
+    def reqMove(self, row, col, isHuman, color):
+        if isHuman == 1:
+            playColor = 'b' if color == 1 else 'w'
+            try:
+                atariU_interface.BOARD.play(row, col, playColor)
+                if atariU_interface.equality_check_for_KO(): # (Assuming you removed the 'not' here as discussed earlier if KO was broken)
+                    atariU_interface.BOARD.play(row, col, None)
+                    return [-2, -2, []]
+                
+                atariU_interface.historical_moves.append([row, col, color])
+                atariU_interface.update_the_boards()
+                
+                # Grab the updated board array (0=empty, 1=black, 2=white)
+                currentBoard = atariU_interface.board_to_list(atariU_interface.BOARD)
+                return [row, col, currentBoard]
+            except:
+                return [-2, -2, []]
+        else:
+            moveRow, moveCol = atariU_interface.runMCTS_9x9(
+                board=atariU_interface.board_to_list(atariU_interface.BOARD),
+                AI_Color=color,
+                lastLastBoard=atariU_interface.board_to_list(atariU_interface.lastLastBOARD),
+                historical_moves=atariU_interface.historical_moves,
+                predictor_function=atariU_interface.network_predictor
+            )
+            if moveRow >= 0 and moveCol >= 0:
+                playColor = 'b' if color == 1 else 'w'
+                atariU_interface.BOARD.play(moveRow, moveCol, playColor)
+                atariU_interface.historical_moves.append([moveRow, moveCol, color])
+                atariU_interface.update_the_boards()
+                
+                currentBoard = atariU_interface.board_to_list(atariU_interface.BOARD)
+                return [moveRow, moveCol, currentBoard]
             
-        aM = self.gE.triggerAi()
-        cB = self.gE.getBoardState()
-        
-        return {
-            "err": 0,
-            "b": cB,
-            "aiR": aM[0],
-            "aiC": aM[1]
-        }
+            return [-2, -2, []]
+    def getScore(self):
+        try:
+            # Returns the single float (Black - White - Komi)
+            return atariU_interface.get_score()
+        except:
+            return 0.0
 
 if __name__ == '__main__':
-    # Initialize your PyTorch model here so it only loads into memory once
-    # model_9x9.load_state_dict(torch.load('your_weights.pth'))
-    # model_9x9.eval() 
-    
-    api = AtariUAPI()
-    window = webview.create_window(title='AtariU Go Engine', url='http://localhost:5173', js_api=api, width=1200, height=850)
-    webview.start(debug=True)
+    apiInstance = AtariUAPI()
+    engineWindow = webview.create_window(title='AtariU', url='http://localhost:5173', js_api=apiInstance, width=1200, height=850)
+    webview.start()

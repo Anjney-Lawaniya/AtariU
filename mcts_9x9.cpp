@@ -16,7 +16,7 @@ using namespace std;
 typedef uint8_t int8;
 typedef uint16_t int16;
 const pair<int, int> dirs[] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-const int ITERATIONS = 1000;
+const int ITERATIONS = 400;
 const float Cpuct = 2.0;    // Predictor + Upper Confidence Bound for a Tree
 const int BOARD_SIZE = 9;
 
