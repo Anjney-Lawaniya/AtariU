@@ -9,6 +9,7 @@ import glob
 import os
 import matplotlib.pyplot as plt
 from typing import Tuple
+from pathlib import Path
 
 from atariU_architectures import AtariU_9x9_V0
 model_9x9 = AtariU_9x9_V0(input_shape=17)
@@ -213,6 +214,37 @@ def load_tensor_CGOS(train_or_test, year, BOARD_SIZE):
         return torch.stack(tensor_list)
     except Exception:
         return None
+
+# Load model function
+def load_model(model: torch.nn.Module,
+                BOARD_SIZE: int) -> torch.nn.Module:
+        """Takes the model and the exact path of a model and returns it after loading."""
+        path=f"models_{BOARD_SIZE}x{BOARD_SIZE}/AtariU_{BOARD_SIZE}x{BOARD_SIZE}_V0.pt"
+        model.load_state_dict(torch.load(f=path))
+
+# Load model for prediction, use this only in helper functions
+def load_model_predictor(model: torch.nn.Module, BOARD_SIZE: int) -> torch.nn.Module:
+    """Takes the model and the exact path of a model and returns it after loading."""
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    
+    path = os.path.join(base_dir, f"models_{BOARD_SIZE}x{BOARD_SIZE}", f"AtariU_{BOARD_SIZE}x{BOARD_SIZE}_V0.pt")
+    
+    device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    model.load_state_dict(torch.load(f=path, map_location=device))
+    
+    return model
+
+# save a model
+def save_model(model: torch.nn.Module, BOARD_SIZE: int):
+        """"Takes the model and the path. Then saves the model in the 'models' folder"""
+        path = f"models_{BOARD_SIZE}x{BOARD_SIZE}"
+        MODEL_PATH = Path(path)
+        MODEL_PATH.mkdir(parents=True, exist_ok=True)
+
+        MODEL_NAME = f"{model.__class__.__name__}.pt"    
+        MODEL_SAVE_PATH = MODEL_PATH/MODEL_NAME
+
+        torch.save(model.state_dict(), MODEL_SAVE_PATH)
 
 # Calculate accuracy (a classification metric)
 def accuracy_fn(y_true, y_pred):
@@ -476,6 +508,9 @@ def plot_loss_and_acc_curves(train_loss_list: list,
     plt.legend()
 
 
+load_model_predictor(model=model_9x9,
+        BOARD_SIZE=9)
+
 # Predictor function for passing to the CPP file
 def network_predictor(X_input: list,
                     BOARD_SIZE: int) -> Tuple[list, float]:
@@ -492,8 +527,8 @@ def network_predictor(X_input: list,
             with torch.inference_mode():
                 model_9x9.eval()
                 policy_vector_logits, value_head_logits = model_9x9(input_tensor.to(device=device))
-            torch.softmax(policy_vector_logits, dim=1)
-            policy_vector_list = policy_vector_logits.squeeze().tolist()
+            policy_vector_probs = torch.softmax(policy_vector_logits, dim=1)
+            policy_vector_list = policy_vector_probs.squeeze().tolist()
             value_head_float = value_head_logits.item()
             return (policy_vector_list, value_head_float)
         else:

@@ -236,6 +236,7 @@ Node* spawnLegalChildren(const vector<int8>& lastLastBoard, Node* node, vector<i
 void applyMove(const vector<int8>& lastLastBoard, vector<int8>& boardTmp, pair<int, int> p, int color){
     
     int row = p.first, col = p.second;
+    if(row < 0 || col < 0 || row >= BOARD_SIZE || col >= BOARD_SIZE)return ;
     int ind = row*9 + col;
     bool tmp = placeStoneTmp(lastLastBoard, boardTmp, row, col, color == 1 ? true: false, true);
 }
@@ -261,22 +262,25 @@ void split_and_append(vector<int8>& board_local,
 }
 
 vector<int8> build_historical_vector(Node* currNode,
-                                    vector<vector<int8>>& historical_moves_actual){
+                                    vector<vector<int>>& historical_moves_actual){
     // If at a node, this function builds the classic 17-board vector so that it can be passed into the NN
     vector<int8> return_vector(BOARD_SIZE*BOARD_SIZE*17, 0);
-    vector<vector<int8>> moves;
+    vector<vector<int>> moves;
     int curr_color = currNode->color;
 
     while(currNode){
         int8 move_row = currNode->moveCoordinates.first,
             move_col = currNode->moveCoordinates.second,
             color = currNode->color;
+        if(move_row == -2 || move_col == -2)continue;
         moves.push_back({move_row, move_col, color});
         currNode = currNode->parent;
     }
 
     int ind_historical_moves_actual = historical_moves_actual.size() - 1;
     while(ind_historical_moves_actual >= 0){
+        if(historical_moves_actual[ind_historical_moves_actual][0] == -2
+            || historical_moves_actual[ind_historical_moves_actual][1] == -2)continue;
         moves.push_back(historical_moves_actual[ind_historical_moves_actual]);
         ind_historical_moves_actual--;
     }
@@ -287,14 +291,16 @@ vector<int8> build_historical_vector(Node* currNode,
             move_col = moves.back()[1],
             color = moves.back()[2];
         vector<int8> lastBoard = board_local;
-        if(move_row >=0 && move_col >= 0)
+        cout << "  -> Applying move: (" << move_row << ", " << move_col << ") Color: " << color << endl;
+        if(move_row >=0 && move_col >= 0 && move_row < BOARD_SIZE && move_col < BOARD_SIZE)
             applyMove(lastLastBoard_local, board_local, {move_row, move_col}, color);
+        cout << "  -> applyMove survived!" << endl;
         lastLastBoard_local = lastBoard;
 
         if(moves.size() <= 8){
             split_and_append(board_local, return_vector, curr_color, moves.size() - 1);
         }
-
+        cout << "  -> split_and_append survived!" << endl;
         moves.pop_back();
     }
     for(int i = 0; i<BOARD_SIZE; i++){
@@ -306,13 +312,14 @@ vector<int8> build_historical_vector(Node* currNode,
     return return_vector;
 }
 
-pair<int, int> runMCTS(
+pair<pair<int, int>, vector<float>> runMCTS(
     vector<int8> board,
     int aiColor,
     const vector<int8>& lastLastBoard,
-    vector<vector<int8>>& historical_moves_actual,
+    vector<vector<int>>& historical_moves_actual,
     function<pair<vector<float>, float>(vector<int8>, int)> networkPredict
 ){
+    cout<<"Inside Cpp file"<<endl;
     vector<int8> boardTmp = board;
     vector<int8> lastLastBoardTmp = lastLastBoard;
     vector<int8> lastBoardTmp;
@@ -321,11 +328,12 @@ pair<int, int> runMCTS(
     Node* root = new Node(NULL, aiColor, 0, make_pair(-2, -2));
 
     for(int i = 0; i<ITERATIONS; i++){
+        cout<<"Iter: "<<i<<endl;
         Node* currNode = root;
         refreshTheBoards(boardTmp, board, lastLastBoardTmp, lastLastBoard);
 
         while(currNode->children.size()){
-            Node* next = nullptr;
+            Node* next = NULL;
             float bestScore = -INFINITY;
             for(auto child: currNode->children){
                 float childScore = getScore(child, currNode->N);
@@ -336,7 +344,10 @@ pair<int, int> runMCTS(
             }
             currNode = next;
             int parentColor = (next->color == 1 ? 2 : 1);
-            if(next->moveCoordinates == make_pair(-1, -1))continue;
+            if(next->moveCoordinates.first < 0
+                || next->moveCoordinates.second < 0
+                || next->moveCoordinates.first >= BOARD_SIZE
+                || next->moveCoordinates.second >= BOARD_SIZE)continue;
 
             lastBoardTmp = boardTmp;
             applyMove(lastLastBoardTmp, boardTmp, next->moveCoordinates, parentColor);
@@ -345,15 +356,20 @@ pair<int, int> runMCTS(
 
         // Once outside the above loop, you are on a leaf node with no children
         currNode = spawnLegalChildren(lastLastBoard, currNode, boardTmp);
-
+        cout<<"Children Spawned"<<endl;
         // NN outputs
         vector<int8> historical_vector = build_historical_vector(currNode, historical_moves_actual);
+        cout<<"Historical Vector Built"<<endl;
         pair<vector<float>, float> NN_OUTPUTS;
         try {
+            cout<<"Sent to network predict"<<endl;
             NN_OUTPUTS = networkPredict(historical_vector, 9);
+            cout<<"Received from network predict"<<endl;
         } catch (const std::exception& e) {
             cout << "\n[C++ FATAL ERROR] Pybind11 Exception: " << e.what() << endl;
-            return {-1, -1};
+            vector<float> puct_scores(BOARD_SIZE*BOARD_SIZE + 1, 0);
+            return make_pair(make_pair(-1, -1), puct_scores);
+            // return {-1, -1};
         }
         auto policy_vector = NN_OUTPUTS.first;
         float value_head_from_NN = NN_OUTPUTS.second;
@@ -362,6 +378,13 @@ pair<int, int> runMCTS(
         for(auto child: currNode->children){
             if(child->moveCoordinates.first == -1 && child->moveCoordinates.second == -1){
                 child->P = policy_vector.back();
+                continue;
+            }
+            if(child->moveCoordinates.first < 0 && child->moveCoordinates.second < 0){
+                child->P = 0.0;
+                continue;
+            }
+            if(child->moveCoordinates.first >= BOARD_SIZE && child->moveCoordinates.second >= BOARD_SIZE){
                 continue;
             }
             child->P = policy_vector[child->moveCoordinates.first * BOARD_SIZE + child->moveCoordinates.second];
@@ -376,8 +399,17 @@ pair<int, int> runMCTS(
         }
     }
     pair<int, int> moveAI = {-1, -1};
+    vector<float> puct_scores(BOARD_SIZE*BOARD_SIZE + 1, 0);
     float visits = 0;
     for(auto child: root->children){
+        if(child->moveCoordinates.first == -1 && child->moveCoordinates.second == -1){
+            puct_scores[81] = child->P;
+        }
+        else{
+            if(!(child->moveCoordinates.first == -2 || child->moveCoordinates.second == -2 || child->moveCoordinates.first >= BOARD_SIZE || child->moveCoordinates.second >= BOARD_SIZE)){
+                puct_scores[child->moveCoordinates.first * BOARD_SIZE + child->moveCoordinates.second] = child->P;
+            }
+        }
         if(child->N > visits){
             visits = child->N;
             moveAI = child->moveCoordinates;
@@ -387,7 +419,8 @@ pair<int, int> runMCTS(
     delete root;
 
 
-    return moveAI;
+    // return {moveAI, puct_scores};
+    return make_pair(moveAI, puct_scores);
 }
 
 PYBIND11_MODULE(mcts_9x9, m, py::mod_gil_not_used()) {

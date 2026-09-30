@@ -19,12 +19,36 @@ export default function App() {
   // Single Net Score (Black - White - Komi)
   const [netScore, setNetScore] = useState(0);
 
+  // --- New Features States ---
+  const [isHeatmapOpen, setIsHeatmapOpen] = useState(false);
+  const [puctScores, setPuctScores] = useState([]);
+  const [passData, setPassData] = useState({ visible: false, player: "" });
+
+  const checkStarPoint = (row, col, size) => {
+    if (size === 9) return ([2, 6].includes(row) && [2, 6].includes(col)) || (row === 4 && col === 4);
+    if (size === 13) return ([3, 9].includes(row) && [3, 9].includes(col)) || (row === 6 && col === 6);
+    if (size === 19) return [3, 9, 15].includes(row) && [3, 9, 15].includes(col);
+    return false;
+  };
+
   const playStoneSound = () => {
     const audioEl = document.getElementById('stone-sound');
     if (audioEl) {
       audioEl.currentTime = 0;
       audioEl.play().catch(() => {});
     }
+  };
+
+  const triggerPassNotification = (playerName) => {
+    setPassData({ visible: true, player: playerName });
+    const audioEl = document.getElementById('pass-sound');
+    if (audioEl) {
+      audioEl.currentTime = 0;
+      audioEl.play().catch(() => {});
+    }
+    setTimeout(() => {
+      setPassData({ visible: false, player: "" });
+    }, 1500);
   };
 
   const fetchScore = async () => {
@@ -49,10 +73,11 @@ export default function App() {
     setGameOver(false);
     setLastMoveIndex(-1);
     setNetScore(0);
+    setPuctScores([]);
     setCurrentView('game');
     
     if (playerColor === 2) {
-      triggerAtariUTurn();
+      setTimeout(() => triggerAtariUTurn(), 50);
     }
   };
 
@@ -78,22 +103,39 @@ export default function App() {
 
   const triggerAtariUTurn = async () => {
     setIsAtariUThinking(true);
-    if (window.pywebview) {
-      const atariUColor = playerColor === 1 ? 2 : 1;
-      const response = await window.pywebview.api.reqMove(-1, -1, 0, atariUColor);
-      
-      if (response[0] !== -2) {
-        const index = (response[0] * boardSize) + response[1];
-        const newMasterBoard = response[2].map(val => val === 1 ? 'b' : (val === 2 ? 'w' : null));
+    try {
+      if (window.pywebview) {
+        const atariUColor = playerColor === 1 ? 2 : 1;
+        const response = await window.pywebview.api.reqMove(-1, -1, 0, atariUColor);
         
-        setBoardState(newMasterBoard);
-        setLastMoveIndex(index);
-        playStoneSound();
-        fetchScore();
-        if (useTimer) setAtariUTime(prev => prev + 3); // 3s increment
+        // Populate heatmap
+        if (response[3] && response[3].length > 0) {
+          setPuctScores(response[3]);
+        }
+
+        // Handle AI Pass
+        if (response[0] === -1 && response[1] === -1) {
+          triggerPassNotification("AtariU");
+          fetchScore();
+          if (useTimer) setAtariUTime(prev => prev + 3);
+        } 
+        // Handle Normal AI Move
+        else if (response[0] !== -2) {
+          const index = (response[0] * boardSize) + response[1];
+          const newMasterBoard = response[2].map(val => val === 1 ? 'b' : (val === 2 ? 'w' : null));
+          
+          setBoardState(newMasterBoard);
+          setLastMoveIndex(index);
+          playStoneSound();
+          fetchScore();
+          if (useTimer) setAtariUTime(prev => prev + 3); 
+        }
       }
+    } catch (err) {
+      console.error("PyWebView Error during AI Turn:", err);
+    } finally {
+      setIsAtariUThinking(false);
     }
-    setIsAtariUThinking(false);
   };
 
   const handlePlayerMove = async (index) => {
@@ -102,19 +144,43 @@ export default function App() {
     const row = Math.floor(index / boardSize);
     const col = index % boardSize;
     
-    if (window.pywebview) {
-      const response = await window.pywebview.api.reqMove(row, col, 1, playerColor);
-      
-      if (response[0] !== -2) {
-        const newMasterBoard = response[2].map(val => val === 1 ? 'b' : (val === 2 ? 'w' : null));
-        setBoardState(newMasterBoard);
-        setLastMoveIndex(index);
-        playStoneSound();
-        fetchScore();
-        if (useTimer) setUserTime(prev => prev + 3); // 3s increment
+    try {
+      if (window.pywebview) {
+        const response = await window.pywebview.api.reqMove(row, col, 1, playerColor);
         
-        triggerAtariUTurn();
+        if (response[0] !== -2) {
+          const newMasterBoard = response[2].map(val => val === 1 ? 'b' : (val === 2 ? 'w' : null));
+          setBoardState(newMasterBoard);
+          setLastMoveIndex(index);
+          playStoneSound();
+          fetchScore();
+          if (useTimer) setUserTime(prev => prev + 3); 
+          
+          setTimeout(() => triggerAtariUTurn(), 50);
+        }
       }
+    } catch (err) {
+      console.error("PyWebView Error during Human Turn:", err);
+    }
+  };
+
+  const handleHumanPass = async () => {
+    if (isAtariUThinking || gameOver) return;
+    
+    try {
+      if (window.pywebview) {
+        const response = await window.pywebview.api.reqMove(-1, -1, 1, playerColor);
+        
+        if (response[0] === -1 && response[1] === -1) {
+          triggerPassNotification("You");
+          fetchScore();
+          if (useTimer) setUserTime(prev => prev + 3);
+          
+          setTimeout(() => triggerAtariUTurn(), 50);
+        }
+      }
+    } catch (err) {
+      console.error("PyWebView Error during Human Pass:", err);
     }
   };
 
@@ -169,10 +235,20 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-900 flex flex-col items-center justify-center py-8 px-4 text-stone-200 font-sans select-none">
+    <div className="min-h-screen relative overflow-hidden bg-stone-900 flex flex-col items-center justify-center py-8 px-4 text-stone-200 font-sans select-none">
       <audio id="stone-sound" src="/stone.wav" preload="auto"></audio>
+      <audio id="pass-sound" src="/pass.mp3" preload="auto"></audio>
 
-      {/* AtariU Status (Minimal) */}
+      {/* Pass Animation Overlay */}
+      {passData.visible && (
+        <div className="absolute z-50 flex flex-col items-center justify-center animate-bounce">
+          <div className="bg-stone-100 border border-stone-400 text-stone-900 font-extrabold text-3xl px-8 py-3 rounded-lg shadow-2xl tracking-wider uppercase">
+            {passData.player} Passed!
+          </div>
+        </div>
+      )}
+
+      {/* AtariU Status */}
       <div className="w-full max-w-[fit-content] flex items-center justify-between gap-12 mb-4 px-2">
         <div className="flex items-center gap-3">
           <div className={`w-5 h-5 rounded-full border border-stone-500 shadow-sm ${atariUColorClass}`} />
@@ -189,7 +265,6 @@ export default function App() {
 
       {/* The Board Area */}
       <div className="flex flex-col items-center">
-        {/* Top/Bottom Layout Fix applied here: flex-col on the outer div */}
         <div className="flex flex-col items-center font-bold text-stone-500 text-sm">
           {/* Column Coordinates */}
           <div className="flex ml-6 mb-1">
@@ -218,6 +293,10 @@ export default function App() {
                     <div className={`absolute h-[1px] bg-[#4a3b1e] ${currentCol === 0 ? 'right-0 w-1/2' : currentCol === boardSize - 1 ? 'left-0 w-1/2' : 'w-full'}`} />
                     <div className={`absolute w-[1px] bg-[#4a3b1e] ${currentRow === 0 ? 'bottom-0 h-1/2' : currentRow === boardSize - 1 ? 'top-0 h-1/2' : 'h-full'}`} />
                     
+                    {checkStarPoint(currentRow, currentCol, boardSize) && (
+                      <div className="absolute w-1.5 h-1.5 bg-black rounded-full z-0" />
+                    )}
+                    
                     {cellValue && (
                       <div className={`absolute z-10 w-[26px] h-[26px] rounded-full shadow-md flex items-center justify-center ${cellValue === 'b' ? 'bg-slate-900' : 'bg-slate-100'}`}>
                         {isLastMove && <div className={`w-2.5 h-2.5 rounded-full ${cellValue === 'b' ? 'border-2 border-slate-400' : 'border-2 border-slate-500'}`} />}
@@ -231,7 +310,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* User Status & Controls (Minimal) */}
+      {/* User Status & Controls */}
       <div className="w-full max-w-[fit-content] flex items-center justify-between gap-12 mt-4 px-2">
         <div className="flex items-center gap-3">
           <div className={`w-5 h-5 rounded-full border border-stone-500 shadow-sm ${userColorClass}`} />
@@ -246,7 +325,7 @@ export default function App() {
         )}
       </div>
 
-      {/* Score & Resign/Menu Buttons */}
+      {/* Score & Buttons */}
       <div className="mt-8 flex flex-col items-center gap-4">
         {gameOver ? (
           <p className="text-xl font-bold text-red-400">{gameOver} (Net Score: {getScoreDisplay()})</p>
@@ -256,6 +335,11 @@ export default function App() {
         
         <div className="flex gap-4">
           {!gameOver && (
+            <button onClick={handleHumanPass} disabled={isAtariUThinking} className="px-5 py-2 bg-stone-800 hover:bg-stone-700 disabled:opacity-50 border border-stone-700 text-stone-300 rounded transition-colors text-sm">
+              Pass Move
+            </button>
+          )}
+          {!gameOver && (
             <button onClick={async () => { await fetchScore(); setGameOver("You Resigned."); }} className="px-5 py-2 bg-stone-800 hover:bg-red-900/60 border border-stone-700 hover:border-red-800 text-stone-300 rounded transition-colors text-sm">
               Resign
             </button>
@@ -263,6 +347,85 @@ export default function App() {
           <button onClick={() => setCurrentView('menu')} className="px-5 py-2 bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-300 rounded transition-colors text-sm">
             Menu
           </button>
+        </div>
+      </div>
+
+      {/* ========================================== */}
+      {/* HEATMAP DRAWER (RIGHT PANEL)               */}
+      {/* ========================================== */}
+      
+      <button
+        onClick={() => setIsHeatmapOpen(!isHeatmapOpen)}
+        className="absolute right-0 top-1/2 -translate-y-1/2 z-40 bg-stone-800 hover:bg-stone-700 border-l border-t border-b border-stone-600 px-2 py-6 rounded-l text-[10px] font-bold tracking-widest uppercase [writing-mode:vertical-rl] transition-colors"
+      >
+        {isHeatmapOpen ? "Close Policy" : "AtariU Policy"}
+      </button>
+
+      <div
+        className={`absolute top-0 right-0 h-full bg-[#1c1917] border-l border-stone-700 p-6 shadow-2xl transform transition-transform duration-300 ease-in-out z-30 flex flex-col justify-center ${
+          isHeatmapOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+        style={{ width: '400px' }}
+      >
+        <div className="flex flex-col h-full mt-10">
+          <div className="flex items-center justify-between border-b border-stone-700 pb-3 mb-4">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-stone-300">NN Policy Priorities</h2>
+          </div>
+
+          <div className="bg-stone-800 p-3 rounded border border-stone-700 flex justify-between items-center mb-6">
+            <span className="text-xs font-semibold text-stone-400">Pass Move Probability</span>
+            <span className="text-sm font-mono font-bold text-amber-400 bg-stone-900 px-2 py-1 rounded border border-stone-700">
+              {puctScores[boardSize * boardSize] !== undefined
+                ? `${(puctScores[boardSize * boardSize] * 100).toFixed(2)}%`
+                : "0.00%"}
+            </span>
+          </div>
+
+          <div 
+            className="bg-[#DCB35C] border-2 border-[#b38f42] grid p-1 rounded self-center"
+            style={{
+              gridTemplateColumns: `repeat(${boardSize}, minmax(0, 1fr))`,
+              gridTemplateRows: `repeat(${boardSize}, minmax(0, 1fr))`,
+              width: "332px",
+              height: "332px"
+            }}
+          >
+            {Array.from({ length: boardSize * boardSize }).map((_, index) => {
+              const scoreValue = puctScores[index] || 0;
+              const displayPercentage = (scoreValue * 100).toFixed(1);
+              
+              // Add row and col calculation for the lines
+              const currentRow = Math.floor(index / boardSize);
+              const currentCol = index % boardSize;
+
+              return (
+                <div
+                  key={index}
+                  className="relative flex items-center justify-center"
+                  style={{ backgroundColor: `rgba(220, 38, 38, ${Math.min(scoreValue * 2.5, 0.85)})` }}
+                >
+                  {/* Draw the center crosses matching the main board */}
+                  <div className={`absolute h-[1px] bg-black/30 ${currentCol === 0 ? 'right-0 w-1/2' : currentCol === boardSize - 1 ? 'left-0 w-1/2' : 'w-full'}`} />
+                  <div className={`absolute w-[1px] bg-black/30 ${currentRow === 0 ? 'bottom-0 h-1/2' : currentRow === boardSize - 1 ? 'top-0 h-1/2' : 'h-full'}`} />
+                  
+                  {/* Star Points (Hoshi) */}
+                  {checkStarPoint(currentRow, currentCol, boardSize) && (
+                    <div className="absolute w-1.5 h-1.5 bg-black rounded-full z-0" />
+                  )}
+
+                  {scoreValue > 0.005 && (
+                    <span className="relative z-10 text-[8px] sm:text-[10px] font-mono font-bold text-black drop-shadow-md bg-[#deb887]/40 px-[2px] rounded">
+                      {displayPercentage}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          
+          <div className="mt-8 text-[11px] text-stone-500 text-center leading-relaxed">
+            Displays PUCT evaluation criteria combined with Neural Network priors across active branches.
+          </div>
         </div>
       </div>
 

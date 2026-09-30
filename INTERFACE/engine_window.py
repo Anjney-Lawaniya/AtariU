@@ -21,27 +21,41 @@ class AtariUAPI:
         if isHuman == 1:
             playColor = 'b' if color == 1 else 'w'
             try:
+                if row == -1 and col == -1:
+                    atariU_interface.historical_moves.append([row, col, color])
+                    atariU_interface.update_the_boards()
+                    currentBoard = atariU_interface.board_to_list(atariU_interface.BOARD)
+                    return [row, col, currentBoard, []]
+
                 atariU_interface.BOARD.play(row, col, playColor)
-                if atariU_interface.equality_check_for_KO(): # (Assuming you removed the 'not' here as discussed earlier if KO was broken)
+                if atariU_interface.equality_check_for_KO():
                     atariU_interface.BOARD.play(row, col, None)
-                    return [-2, -2, []]
+                    return [-2, -2, [], []]
                 
                 atariU_interface.historical_moves.append([row, col, color])
                 atariU_interface.update_the_boards()
                 
-                # Grab the updated board array (0=empty, 1=black, 2=white)
                 currentBoard = atariU_interface.board_to_list(atariU_interface.BOARD)
-                return [row, col, currentBoard]
+                return [row, col, currentBoard, []]
             except:
-                return [-2, -2, []]
+                return [-2, -2, [], []]
         else:
-            moveRow, moveCol = atariU_interface.runMCTS_9x9(
+            (moveRow, moveCol), puct_scores = atariU_interface.runMCTS_9x9(
                 board=atariU_interface.board_to_list(atariU_interface.BOARD),
                 AI_Color=color,
                 lastLastBoard=atariU_interface.board_to_list(atariU_interface.lastLastBOARD),
                 historical_moves=atariU_interface.historical_moves,
                 predictor_function=atariU_interface.network_predictor
             )
+            
+            # Legitimate pass move
+            if moveRow == -1 and moveCol == -1:
+                atariU_interface.historical_moves.append([moveRow, moveCol, color])
+                atariU_interface.update_the_boards()
+                currentBoard = atariU_interface.board_to_list(atariU_interface.BOARD)
+                return [moveRow, moveCol, currentBoard, puct_scores]
+
+            # Standard valid coordinate move
             if moveRow >= 0 and moveCol >= 0:
                 playColor = 'b' if color == 1 else 'w'
                 atariU_interface.BOARD.play(moveRow, moveCol, playColor)
@@ -49,9 +63,9 @@ class AtariUAPI:
                 atariU_interface.update_the_boards()
                 
                 currentBoard = atariU_interface.board_to_list(atariU_interface.BOARD)
-                return [moveRow, moveCol, currentBoard]
+                return [moveRow, moveCol, currentBoard, puct_scores]
             
-            return [-2, -2, []]
+            return [-2, -2, [], []]
     def getScore(self):
         try:
             # Returns the single float (Black - White - Komi)
