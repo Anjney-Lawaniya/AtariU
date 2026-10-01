@@ -418,6 +418,11 @@ pair<pair<int, int>, vector<float>> runMCTS(
             moveAI = child->moveCoordinates;
         }
     }
+
+    // Resignation Move
+    if(root->W / ITERATIONS < -0.95){       // -> Average score of all the ITERATIONS
+        moveAI = make_pair(-3, -3);
+    }
     
     delete root;
 

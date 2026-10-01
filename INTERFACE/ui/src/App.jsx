@@ -25,9 +25,10 @@ export default function App() {
   const [puctScores, setPuctScores] = useState([]);
   const [passData, setPassData] = useState({ visible: false, player: "" });
   const [consecutivePasses, setConsecutivePasses] = useState(0);
+  const [netCaptures, setNetCaptures] = useState(0);
 
   const getBg = () => {
-    if (currentView === 'menu') return 'url(/wave_setup.webp)';
+    if (currentView === 'menu') return 'url(/suwa_board.webp)';
     if (currentView === 'play') return 'url(/suwa_board.webp)';
     return 'none';
   };
@@ -84,6 +85,7 @@ export default function App() {
     setPuctScores([]);
     setCurrentView('game');
     setConsecutivePasses(0);
+    setNetCaptures(0);
 
     if (playerColor === 2) {
       setTimeout(() => triggerAtariUTurn(), 50);
@@ -114,71 +116,76 @@ export default function App() {
     setIsAtariUThinking(true);
     try {
       if (window.pywebview) {
-        const atariUColor = playerColor === 1 ? 2 : 1;
-        const response = await window.pywebview.api.reqMove(-1, -1, 0, atariUColor);
+        const c = playerColor === 1 ? 2 : 1;
+        const r = await window.pywebview.api.reqMove(-1, -1, 0, c);
 
-        // Populate heatmap
-        if (response[3] && response[3].length > 0) {
-          setPuctScores(response[3]);
+        if (r[3] && r[3].length > 0) {
+          setPuctScores(r[3]);
         }
 
-        // Handle AI Pass
-        if (response[0] === -1 && response[1] === -1) {
+        if (r[0] === -3 && r[1] === -3) {
+          setGameOver("AtariU Resigned.");
+          return;
+        }
+
+        if (r[0] === -1 && r[1] === -1) {
           triggerPassNotification("AtariU");
           fetchScore();
-          if (useTimer) setAtariUTime(prev => prev + 3);
+          if (useTimer) setAtariUTime(p => p + 3);
 
-          // --- KILL SWITCH ---
-          setConsecutivePasses(prev => {
-            const nextCount = prev + 1;
-            if (nextCount >= 2) setGameOver("Game Over (Double Pass)");
-            return nextCount;
+          setConsecutivePasses(p => {
+            const n = p + 1;
+            if (n >= 2) setGameOver("Game Over (Double Pass)");
+            return n;
           });
-        }
-        // Handle Normal AI Move
-        else if (response[0] !== -2) {
-          const index = (response[0] * boardSize) + response[1];
-          const newMasterBoard = response[2].map(val => val === 1 ? 'b' : (val === 2 ? 'w' : null));
+        } else if (r[0] !== -2) {
+          const i = (r[0] * boardSize) + r[1];
+          const mb = r[2].map(v => v === 1 ? 'b' : (v === 2 ? 'w' : null));
+          const cap = r[4] || 0;
 
+          setNetCaptures(p => c === 1 ? p + cap : p - cap);
           setConsecutivePasses(0);
-          setBoardState(newMasterBoard);
-          setLastMoveIndex(index);
+          setBoardState(mb);
+          setLastMoveIndex(i);
           playStoneSound();
           fetchScore();
-          if (useTimer) setAtariUTime(prev => prev + 3);
+          if (useTimer) setAtariUTime(p => p + 3);
         }
       }
-    } catch (err) {
-      console.error("PyWebView Error during AI Turn:", err);
+    } catch (e) {
+      console.error(e);
     } finally {
       setIsAtariUThinking(false);
     }
   };
 
-  const handlePlayerMove = async (index) => {
-    if (boardState[index] || isAtariUThinking || gameOver) return;
+  const handlePlayerMove = async (i) => {
+    if (boardState[i] || isAtariUThinking || gameOver) return;
 
-    const row = Math.floor(index / boardSize);
-    const col = index % boardSize;
+    const r = Math.floor(i / boardSize);
+    const c = i % boardSize;
 
     try {
       if (window.pywebview) {
-        const response = await window.pywebview.api.reqMove(row, col, 1, playerColor);
+        const resp = await window.pywebview.api.reqMove(r, c, 1, playerColor);
 
-        if (response[0] !== -2) {
-          const newMasterBoard = response[2].map(val => val === 1 ? 'b' : (val === 2 ? 'w' : null));
+        if (resp[0] !== -2) {
+          const mb = resp[2].map(v => v === 1 ? 'b' : (v === 2 ? 'w' : null));
+          const cap = resp[4] || 0;
+
+          setNetCaptures(p => playerColor === 1 ? p + cap : p - cap);
           setConsecutivePasses(0);
-          setBoardState(newMasterBoard);
-          setLastMoveIndex(index);
+          setBoardState(mb);
+          setLastMoveIndex(i);
           playStoneSound();
           fetchScore();
-          if (useTimer) setUserTime(prev => prev + 3);
+          if (useTimer) setUserTime(p => p + 3);
 
           setTimeout(() => triggerAtariUTurn(), 50);
         }
       }
-    } catch (err) {
-      console.error("PyWebView Error during Human Turn:", err);
+    } catch (e) {
+      console.error(e);
     }
   };
 
@@ -220,8 +227,9 @@ export default function App() {
   const atariUColorClass = playerColor === 1 ? 'bg-slate-100' : 'bg-slate-900';
 
   const getScoreDisplay = () => {
-    if (netScore === 0) return "Game Even";
-    return netScore > 0 ? `Black +${netScore}` : `White +${Math.abs(netScore)}`;
+    const adjS = netScore + (netCaptures * 2);
+    if (adjS === 0) return "Game Even";
+    return adjS > 0 ? `Black +${adjS}` : `White +${Math.abs(adjS)}`;
   };
 
   if (currentView === 'intro') {
@@ -230,14 +238,14 @@ export default function App() {
 
   if (currentView === 'menu') {
     return (
-      <div 
-      className="min-h-screen flex flex-col items-center justify-center p-8 text-slate-800 bg-[#EBE5D9] bg-cover bg-center bg-no-repeat"
-      style={{ 
-        backgroundImage: 'url(/wave_setup.webp)',
-        backgroundBlendMode: 'multiply' 
-      }}
-    >
-      <div className="max-w-md w-full bg-[#EBE5D9]/85 backdrop-blur-sm rounded-2xl shadow-2xl border border-stone-400 p-10">
+      <div
+        className="min-h-screen flex flex-col items-center justify-center p-8 text-slate-800 bg-[#EBE5D9] bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: 'url(/suwa_board.webp)',
+          backgroundBlendMode: 'multiply'
+        }}
+      >
+        <div className="max-w-md w-full bg-[#EBE5D9]/85 backdrop-blur-sm rounded-2xl shadow-2xl border border-stone-400 p-10">
           <h1 className="text-3xl font-bold mb-8 text-center text-stone-800">AtariU Match Setup</h1>
           <div className="flex flex-col gap-6 mb-8">
             <div className="flex flex-col">
@@ -293,7 +301,7 @@ export default function App() {
 
       <div className="flex flex-row items-center justify-center gap-12 w-full max-w-7xl">
         <div className="flex flex-col gap-8 w-64 shrink-0">
-          
+
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-3">
               <div className={`w-8 h-8 rounded-full border border-stone-500 shadow-sm ${atariUColorClass}`} />
