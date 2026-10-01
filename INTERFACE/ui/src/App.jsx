@@ -1,21 +1,22 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
+import IntroCinematic from './IntroCinematic';
 
 export default function App() {
-  const [currentView, setCurrentView] = useState('menu');
+  const [currentView, setCurrentView] = useState('intro');
   const [boardSize, setBoardSize] = useState(9);
   const [komiValue, setKomiValue] = useState(6.5);
-  const [playerColor, setPlayerColor] = useState(1); 
+  const [playerColor, setPlayerColor] = useState(1);
   const [useTimer, setUseTimer] = useState(false);
-  
+
   const [boardState, setBoardState] = useState([]);
   const [isAtariUThinking, setIsAtariUThinking] = useState(false);
   const [lastMoveIndex, setLastMoveIndex] = useState(-1);
-  
+
   // Standard Fast Timer: 90 seconds main, 3 second increment
   const [userTime, setUserTime] = useState(90);
   const [atariUTime, setAtariUTime] = useState(90);
   const [gameOver, setGameOver] = useState(false);
-  
+
   // Single Net Score (Black - White - Komi)
   const [netScore, setNetScore] = useState(0);
 
@@ -24,6 +25,12 @@ export default function App() {
   const [puctScores, setPuctScores] = useState([]);
   const [passData, setPassData] = useState({ visible: false, player: "" });
   const [consecutivePasses, setConsecutivePasses] = useState(0);
+
+  const getBg = () => {
+    if (currentView === 'menu') return 'url(/wave_setup.webp)';
+    if (currentView === 'play') return 'url(/suwa_board.webp)';
+    return 'none';
+  };
 
   const checkStarPoint = (row, col, size) => {
     if (size === 9) return ([2, 6].includes(row) && [2, 6].includes(col)) || (row === 4 && col === 4);
@@ -36,7 +43,7 @@ export default function App() {
     const audioEl = document.getElementById('stone-sound');
     if (audioEl) {
       audioEl.currentTime = 0;
-      audioEl.play().catch(() => {});
+      audioEl.play().catch(() => { });
     }
   };
 
@@ -45,7 +52,7 @@ export default function App() {
     const audioEl = document.getElementById('pass-sound');
     if (audioEl) {
       audioEl.currentTime = 0;
-      audioEl.play().catch(() => {});
+      audioEl.play().catch(() => { });
     }
     setTimeout(() => {
       setPassData({ visible: false, player: "" });
@@ -77,7 +84,7 @@ export default function App() {
     setPuctScores([]);
     setCurrentView('game');
     setConsecutivePasses(0);
-    
+
     if (playerColor === 2) {
       setTimeout(() => triggerAtariUTurn(), 50);
     }
@@ -85,7 +92,7 @@ export default function App() {
 
   useEffect(() => {
     if (!useTimer || gameOver || currentView !== 'game') return;
-    
+
     const timerId = setInterval(() => {
       if (isAtariUThinking) {
         setAtariUTime(prev => {
@@ -99,7 +106,7 @@ export default function App() {
         });
       }
     }, 1000);
-    
+
     return () => clearInterval(timerId);
   }, [useTimer, gameOver, currentView, isAtariUThinking]);
 
@@ -109,7 +116,7 @@ export default function App() {
       if (window.pywebview) {
         const atariUColor = playerColor === 1 ? 2 : 1;
         const response = await window.pywebview.api.reqMove(-1, -1, 0, atariUColor);
-        
+
         // Populate heatmap
         if (response[3] && response[3].length > 0) {
           setPuctScores(response[3]);
@@ -120,25 +127,25 @@ export default function App() {
           triggerPassNotification("AtariU");
           fetchScore();
           if (useTimer) setAtariUTime(prev => prev + 3);
-          
+
           // --- KILL SWITCH ---
           setConsecutivePasses(prev => {
             const nextCount = prev + 1;
             if (nextCount >= 2) setGameOver("Game Over (Double Pass)");
             return nextCount;
           });
-        } 
+        }
         // Handle Normal AI Move
         else if (response[0] !== -2) {
           const index = (response[0] * boardSize) + response[1];
           const newMasterBoard = response[2].map(val => val === 1 ? 'b' : (val === 2 ? 'w' : null));
-          
+
           setConsecutivePasses(0);
           setBoardState(newMasterBoard);
           setLastMoveIndex(index);
           playStoneSound();
           fetchScore();
-          if (useTimer) setAtariUTime(prev => prev + 3); 
+          if (useTimer) setAtariUTime(prev => prev + 3);
         }
       }
     } catch (err) {
@@ -150,14 +157,14 @@ export default function App() {
 
   const handlePlayerMove = async (index) => {
     if (boardState[index] || isAtariUThinking || gameOver) return;
-    
+
     const row = Math.floor(index / boardSize);
     const col = index % boardSize;
-    
+
     try {
       if (window.pywebview) {
         const response = await window.pywebview.api.reqMove(row, col, 1, playerColor);
-        
+
         if (response[0] !== -2) {
           const newMasterBoard = response[2].map(val => val === 1 ? 'b' : (val === 2 ? 'w' : null));
           setConsecutivePasses(0);
@@ -165,8 +172,8 @@ export default function App() {
           setLastMoveIndex(index);
           playStoneSound();
           fetchScore();
-          if (useTimer) setUserTime(prev => prev + 3); 
-          
+          if (useTimer) setUserTime(prev => prev + 3);
+
           setTimeout(() => triggerAtariUTurn(), 50);
         }
       }
@@ -177,23 +184,23 @@ export default function App() {
 
   const handleHumanPass = async () => {
     if (isAtariUThinking || gameOver) return;
-    
+
     try {
       if (window.pywebview) {
         const response = await window.pywebview.api.reqMove(-1, -1, 1, playerColor);
-        
+
         if (response[0] === -1 && response[1] === -1) {
           const newCount = consecutivePasses + 1;
           setConsecutivePasses(newCount);
           triggerPassNotification("You");
           fetchScore();
-          
+
           // --- KILL SWITCH ---
           if (newCount >= 2) {
             setGameOver("Game Over (Double Pass)");
-            return; 
+            return;
           }
-          
+
           if (useTimer) setUserTime(prev => prev + 3);
           setTimeout(() => triggerAtariUTurn(), 50);
         }
@@ -217,10 +224,20 @@ export default function App() {
     return netScore > 0 ? `Black +${netScore}` : `White +${Math.abs(netScore)}`;
   };
 
+  if (currentView === 'intro') {
+    return <IntroCinematic onComplete={() => setCurrentView('menu')} />;
+  }
+
   if (currentView === 'menu') {
     return (
-      <div className="min-h-screen bg-stone-900 flex flex-col items-center justify-center p-8 text-slate-800">
-        <div className="max-w-md w-full bg-stone-100 rounded-2xl shadow-xl border border-stone-300 p-10">
+      <div 
+      className="min-h-screen flex flex-col items-center justify-center p-8 text-slate-800 bg-[#EBE5D9] bg-cover bg-center bg-no-repeat"
+      style={{ 
+        backgroundImage: 'url(/wave_setup.webp)',
+        backgroundBlendMode: 'multiply' 
+      }}
+    >
+      <div className="max-w-md w-full bg-[#EBE5D9]/85 backdrop-blur-sm rounded-2xl shadow-2xl border border-stone-400 p-10">
           <h1 className="text-3xl font-bold mb-8 text-center text-stone-800">AtariU Match Setup</h1>
           <div className="flex flex-col gap-6 mb-8">
             <div className="flex flex-col">
@@ -253,12 +270,19 @@ export default function App() {
     );
   }
 
+
+  // CurrentView = Play
   return (
-    <div className="min-h-screen relative overflow-hidden bg-stone-900 flex flex-col items-center justify-center py-8 px-4 text-stone-200 font-sans select-none">
+    <div
+      className="min-h-screen flex items-center justify-center p-8 bg-[#af9a73] bg-cover bg-center bg-no-repeat overflow-hidden"
+      style={{
+        backgroundImage: 'url(/washi_board.webp)',
+        backgroundBlendMode: 'multiply'
+      }}
+    >
       <audio id="stone-sound" src="/stone.wav" preload="auto"></audio>
       <audio id="pass-sound" src="/pass.mp3" preload="auto"></audio>
 
-      {/* Pass Animation Overlay */}
       {passData.visible && (
         <div className="absolute z-50 flex flex-col items-center justify-center animate-bounce">
           <div className="bg-stone-100 border border-stone-400 text-stone-900 font-extrabold text-3xl px-8 py-3 rounded-lg shadow-2xl tracking-wider uppercase">
@@ -267,123 +291,124 @@ export default function App() {
         </div>
       )}
 
-      {/* AtariU Status */}
-      <div className="w-full max-w-[fit-content] flex items-center justify-between gap-12 mb-4 px-2">
-        <div className="flex items-center gap-3">
-          <div className={`w-5 h-5 rounded-full border border-stone-500 shadow-sm ${atariUColorClass}`} />
-          <span className="font-semibold text-lg flex items-center gap-2">
-            AtariU {isAtariUThinking && !gameOver && <span className="w-2 h-2 rounded-full bg-stone-400 animate-pulse" />}
-          </span>
-        </div>
-        {useTimer && (
-          <span className={`font-mono text-xl font-bold ${atariUTime < 20 ? 'text-red-400' : 'text-stone-300'}`}>
-            {formatTime(atariUTime)}
-          </span>
-        )}
-      </div>
-
-      {/* The Board Area */}
-      <div className="flex flex-col items-center">
-        <div className="flex flex-col items-center font-bold text-stone-500 text-sm">
-          {/* Column Coordinates */}
-          <div className="flex ml-6 mb-1">
-            {Array.from({ length: boardSize }).map((_, i) => (
-              <div key={i} className="w-9 text-center">{String.fromCharCode(65 + (i >= 8 ? i + 1 : i))}</div>
-            ))}
+      <div className="flex flex-row items-center justify-center gap-12 w-full max-w-7xl">
+        <div className="flex flex-col gap-8 w-64 shrink-0">
+          
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-3">
+              <div className={`w-8 h-8 rounded-full border border-stone-500 shadow-sm ${atariUColorClass}`} />
+              <div className="flex items-center gap-2">
+                <img src="/atriU_logo_black.png" alt="AtariU" className="h-8 object-contain drop-shadow-sm" />
+                {isAtariUThinking && !gameOver && <span className="w-2 h-2 rounded-full bg-white animate-pulse" />}
+              </div>
+            </div>
+            {useTimer && (
+              <span className={`font-mono text-3xl font-bold ml-11 ${atariUTime < 20 ? 'text-red-400' : 'text-stone-300'}`}>
+                {formatTime(atariUTime)}
+              </span>
+            )}
           </div>
 
-          <div className="flex">
-            {/* Row Coordinates */}
-            <div className="flex flex-col mr-2">
+          <div className="w-full h-px bg-stone-500/30" />
+
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-3">
+              <div className={`w-8 h-8 rounded-full border border-stone-500 shadow-sm ${userColorClass}`} />
+              <span className="font-semibold text-2xl flex items-center gap-2 text-stone-900">
+                You {!isAtariUThinking && !gameOver && <span className="w-2 h-2 rounded-full bg-white animate-pulse" />}
+              </span>
+            </div>
+            {useTimer && (
+              <span className={`font-mono text-3xl font-bold ml-11 ${userTime < 20 ? 'text-red-400' : 'text-stone-300'}`}>
+                {formatTime(userTime)}
+              </span>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-1 mt-2">
+            {gameOver ? (
+              <p className="text-xl font-bold text-red-700">
+                {gameOver} <br />
+                <span className="text-sm font-normal text-stone-200">(Net: {getScoreDisplay()})</span>
+              </p>
+            ) : (
+              <p className="text-white font-mono">
+                Advantage: <br />
+                <span className="text-stone-200 text-xl font-bold">{getScoreDisplay()}</span>
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-3 mt-4">
+            {!gameOver && (
+              <button onClick={handleHumanPass} disabled={isAtariUThinking} className="w-full px-5 py-3 bg-stone-800 hover:bg-stone-700 disabled:opacity-50 border border-stone-700 text-stone-300 rounded shadow-sm transition-colors text-sm font-semibold">
+                Pass Move
+              </button>
+            )}
+            {!gameOver && (
+              <button onClick={async () => { await fetchScore(); setGameOver("You Resigned."); }} className="w-full px-5 py-3 bg-stone-800 hover:bg-red-900 border border-stone-700 hover:border-red-800 text-stone-300 rounded shadow-sm transition-colors text-sm font-semibold">
+                Resign
+              </button>
+            )}
+            <button onClick={() => setCurrentView('menu')} className="w-full px-5 py-3 bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-300 rounded shadow-sm transition-colors text-sm font-semibold">
+              Menu
+            </button>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center shrink-0">
+          <div className="flex flex-col items-center font-bold text-stone-500 text-sm">
+            <div className="flex ml-6 mb-1">
               {Array.from({ length: boardSize }).map((_, i) => (
-                <div key={i} className="h-9 flex items-center justify-end w-4">{boardSize - i}</div>
+                <div key={i} className="w-9 text-center">{String.fromCharCode(65 + (i >= 8 ? i + 1 : i))}</div>
               ))}
             </div>
 
-            {/* The Board */}
-            <div className="bg-[#DCB35C] p-4 shadow-2xl rounded-sm border-2 border-[#b38f42]" style={{ display: 'grid', gridTemplateColumns: `repeat(${boardSize}, 2.25rem)`, gridTemplateRows: `repeat(${boardSize}, 2.25rem)` }}>
-              {boardState.map((cellValue, index) => {
-                const currentRow = Math.floor(index / boardSize);
-                const currentCol = index % boardSize;
-                const isLastMove = index === lastMoveIndex;
-                
-                return (
-                  <div key={index} onClick={() => handlePlayerMove(index)} className="relative flex items-center justify-center cursor-pointer">
-                    <div className={`absolute h-[1px] bg-[#4a3b1e] ${currentCol === 0 ? 'right-0 w-1/2' : currentCol === boardSize - 1 ? 'left-0 w-1/2' : 'w-full'}`} />
-                    <div className={`absolute w-[1px] bg-[#4a3b1e] ${currentRow === 0 ? 'bottom-0 h-1/2' : currentRow === boardSize - 1 ? 'top-0 h-1/2' : 'h-full'}`} />
-                    
-                    {checkStarPoint(currentRow, currentCol, boardSize) && (
-                      <div className="absolute w-1.5 h-1.5 bg-black rounded-full z-0" />
-                    )}
-                    
-                    {cellValue && (
-                      <div className={`absolute z-10 w-[26px] h-[26px] rounded-full shadow-md flex items-center justify-center ${cellValue === 'b' ? 'bg-slate-900' : 'bg-slate-100'}`}>
-                        {isLastMove && <div className={`w-2.5 h-2.5 rounded-full ${cellValue === 'b' ? 'border-2 border-slate-400' : 'border-2 border-slate-500'}`} />}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+            <div className="flex">
+              <div className="flex flex-col mr-2">
+                {Array.from({ length: boardSize }).map((_, i) => (
+                  <div key={i} className="h-9 flex items-center justify-end w-4">{boardSize - i}</div>
+                ))}
+              </div>
+
+              <div className="bg-[#DCB35C] p-4 shadow-2xl rounded-sm border-2 border-[#b38f42]" style={{ display: 'grid', gridTemplateColumns: `repeat(${boardSize}, 2.25rem)`, gridTemplateRows: `repeat(${boardSize}, 2.25rem)` }}>
+                {boardState.map((val, idx) => {
+                  const r = Math.floor(idx / boardSize);
+                  const c = idx % boardSize;
+                  const isLast = idx === lastMoveIndex;
+
+                  return (
+                    <div key={idx} onClick={() => handlePlayerMove(idx)} className="relative flex items-center justify-center cursor-pointer">
+                      <div className={`absolute h-[1px] bg-[#4a3b1e] ${c === 0 ? 'right-0 w-1/2' : c === boardSize - 1 ? 'left-0 w-1/2' : 'w-full'}`} />
+                      <div className={`absolute w-[1px] bg-[#4a3b1e] ${r === 0 ? 'bottom-0 h-1/2' : r === boardSize - 1 ? 'top-0 h-1/2' : 'h-full'}`} />
+
+                      {checkStarPoint(r, c, boardSize) && (
+                        <div className="absolute w-1.5 h-1.5 bg-black rounded-full z-0" />
+                      )}
+
+                      {val && (
+                        <div className={`absolute z-10 w-[26px] h-[26px] rounded-full shadow-md flex items-center justify-center ${val === 'b' ? 'bg-slate-900' : 'bg-slate-100'}`}>
+                          {isLast && <div className={`w-2.5 h-2.5 rounded-full ${val === 'b' ? 'border-2 border-slate-400' : 'border-2 border-slate-500'}`} />}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* User Status & Controls */}
-      <div className="w-full max-w-[fit-content] flex items-center justify-between gap-12 mt-4 px-2">
-        <div className="flex items-center gap-3">
-          <div className={`w-5 h-5 rounded-full border border-stone-500 shadow-sm ${userColorClass}`} />
-          <span className="font-semibold text-lg flex items-center gap-2">
-            You {!isAtariUThinking && !gameOver && <span className="w-2 h-2 rounded-full bg-stone-400 animate-pulse" />}
-          </span>
-        </div>
-        {useTimer && (
-          <span className={`font-mono text-xl font-bold ${userTime < 20 ? 'text-red-400' : 'text-stone-300'}`}>
-            {formatTime(userTime)}
-          </span>
-        )}
-      </div>
-
-      {/* Score & Buttons */}
-      <div className="mt-8 flex flex-col items-center gap-4">
-        {gameOver ? (
-          <p className="text-xl font-bold text-red-400">{gameOver} (Net Score: {getScoreDisplay()})</p>
-        ) : (
-          <p className="text-stone-400 font-mono">Advantage: <span className="text-stone-200">{getScoreDisplay()}</span></p>
-        )}
-        
-        <div className="flex gap-4">
-          {!gameOver && (
-            <button onClick={handleHumanPass} disabled={isAtariUThinking} className="px-5 py-2 bg-stone-800 hover:bg-stone-700 disabled:opacity-50 border border-stone-700 text-stone-300 rounded transition-colors text-sm">
-              Pass Move
-            </button>
-          )}
-          {!gameOver && (
-            <button onClick={async () => { await fetchScore(); setGameOver("You Resigned."); }} className="px-5 py-2 bg-stone-800 hover:bg-red-900/60 border border-stone-700 hover:border-red-800 text-stone-300 rounded transition-colors text-sm">
-              Resign
-            </button>
-          )}
-          <button onClick={() => setCurrentView('menu')} className="px-5 py-2 bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-300 rounded transition-colors text-sm">
-            Menu
-          </button>
-        </div>
-      </div>
-
-      {/* ========================================== */}
-      {/* HEATMAP DRAWER (RIGHT PANEL)               */}
-      {/* ========================================== */}
-      
       <button
         onClick={() => setIsHeatmapOpen(!isHeatmapOpen)}
-        className="absolute right-0 top-1/2 -translate-y-1/2 z-40 bg-stone-800 hover:bg-stone-700 border-l border-t border-b border-stone-600 px-2 py-6 rounded-l text-[10px] font-bold tracking-widest uppercase [writing-mode:vertical-rl] transition-colors"
+        className="text-white absolute right-0 top-1/2 -translate-y-1/2 z-40 bg-stone-800 hover:bg-stone-700 border-l border-t border-b border-stone-600 px-2 py-6 rounded-l text-[10px] font-bold tracking-widest uppercase [writing-mode:vertical-rl] transition-colors"
       >
         {isHeatmapOpen ? "Close Policy" : "AtariU Policy"}
       </button>
 
       <div
-        className={`absolute top-0 right-0 h-full bg-[#1c1917] border-l border-stone-700 p-6 shadow-2xl transform transition-transform duration-300 ease-in-out z-30 flex flex-col justify-center ${
-          isHeatmapOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`absolute top-0 right-0 h-full bg-[#1c1917] border-l border-stone-700 p-6 shadow-2xl transform transition-transform duration-300 ease-in-out z-30 flex flex-col justify-center ${isHeatmapOpen ? "translate-x-0" : "translate-x-full"}`}
         style={{ width: '400px' }}
       >
         <div className="flex flex-col h-full mt-10">
@@ -400,7 +425,7 @@ export default function App() {
             </span>
           </div>
 
-          <div 
+          <div
             className="bg-[#DCB35C] border-2 border-[#b38f42] grid p-1 rounded self-center"
             style={{
               gridTemplateColumns: `repeat(${boardSize}, minmax(0, 1fr))`,
@@ -409,45 +434,40 @@ export default function App() {
               height: "332px"
             }}
           >
-            {Array.from({ length: boardSize * boardSize }).map((_, index) => {
-              const scoreValue = puctScores[index] || 0;
-              const displayPercentage = (scoreValue * 100).toFixed(1);
-              
-              // Add row and col calculation for the lines
-              const currentRow = Math.floor(index / boardSize);
-              const currentCol = index % boardSize;
+            {Array.from({ length: boardSize * boardSize }).map((_, idx) => {
+              const val = puctScores[idx] || 0;
+              const pct = (val * 100).toFixed(1);
+              const r = Math.floor(idx / boardSize);
+              const c = idx % boardSize;
 
               return (
                 <div
-                  key={index}
+                  key={idx}
                   className="relative flex items-center justify-center"
-                  style={{ backgroundColor: `rgba(220, 38, 38, ${Math.min(scoreValue * 2.5, 0.85)})` }}
+                  style={{ backgroundColor: `rgba(220, 38, 38, ${Math.min(val * 2.5, 0.85)})` }}
                 >
-                  {/* Draw the center crosses matching the main board */}
-                  <div className={`absolute h-[1px] bg-black/30 ${currentCol === 0 ? 'right-0 w-1/2' : currentCol === boardSize - 1 ? 'left-0 w-1/2' : 'w-full'}`} />
-                  <div className={`absolute w-[1px] bg-black/30 ${currentRow === 0 ? 'bottom-0 h-1/2' : currentRow === boardSize - 1 ? 'top-0 h-1/2' : 'h-full'}`} />
-                  
-                  {/* Star Points (Hoshi) */}
-                  {checkStarPoint(currentRow, currentCol, boardSize) && (
+                  <div className={`absolute h-[1px] bg-black/30 ${c === 0 ? 'right-0 w-1/2' : c === boardSize - 1 ? 'left-0 w-1/2' : 'w-full'}`} />
+                  <div className={`absolute w-[1px] bg-black/30 ${r === 0 ? 'bottom-0 h-1/2' : r === boardSize - 1 ? 'top-0 h-1/2' : 'h-full'}`} />
+
+                  {checkStarPoint(r, c, boardSize) && (
                     <div className="absolute w-1.5 h-1.5 bg-black rounded-full z-0" />
                   )}
 
-                  {scoreValue > 0.005 && (
+                  {val > 0.005 && (
                     <span className="relative z-10 text-[8px] sm:text-[10px] font-mono font-bold text-black drop-shadow-md bg-[#deb887]/40 px-[2px] rounded">
-                      {displayPercentage}
+                      {pct}
                     </span>
                   )}
                 </div>
               );
             })}
           </div>
-          
+
           <div className="mt-8 text-[11px] text-stone-500 text-center leading-relaxed">
             Displays PUCT evaluation criteria combined with Neural Network priors across active branches.
           </div>
         </div>
       </div>
-
     </div>
   );
 }

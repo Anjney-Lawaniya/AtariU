@@ -1,7 +1,7 @@
 import torch
 import sgfmill
 from sgfmill import boards, ascii_boards
-from mcts_9x9 import runMCTS_9x9
+from mcts import runMCTS
 from helper_functions import network_predictor
 
 BOARD_SIZE = 9
@@ -62,7 +62,7 @@ def play_AI(color: int) -> list:
     """Takes the color and passes it into the NN"""
     print("Inside play_AI function\n")
     # ------Call function here----
-    (move_row, move_col), puct_scores = runMCTS_9x9(board=board_to_list(BOARD),
+    (move_row, move_col), puct_scores = runMCTS(board=board_to_list(BOARD),
                                     AI_Color = color,
                                     lastLastBoard = board_to_list(lastLastBOARD),
                                     historical_moves = historical_moves,

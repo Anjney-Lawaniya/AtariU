@@ -42,7 +42,7 @@ class AtariUAPI:
             except:
                 return [-2, -2, [], []]
         else:
-            (moveRow, moveCol), puct_scores = atariU_interface.runMCTS_9x9(
+            (moveRow, moveCol), puct_scores = atariU_interface.runMCTS(
                 board=atariU_interface.board_to_list(atariU_interface.BOARD),
                 AI_Color=color,
                 lastLastBoard=atariU_interface.board_to_list(atariU_interface.lastLastBOARD),

@@ -516,8 +516,10 @@ def plot_loss_and_acc_curves(train_loss_list: list,
     plt.legend()
 
 
-load_model_predictor(model=model_9x9,
-        BOARD_SIZE=9)
+baseDir = os.path.dirname(os.path.abspath(__file__))
+model_9x9.load_state_dict(torch.load(f=os.path.join(baseDir, "models_9x9/AtariU_9x9_V0_1_augmented.pt")))
+model_13x13.load_state_dict(torch.load(f=os.path.join(baseDir, "models_13x13/AtariU_V0_13x13_0.pt")))
+model_19x19.load_state_dict(torch.load(f=os.path.join(baseDir, "models_19x19/AtariU_V0_19x19.pt")))
 
 # Predictor function for passing to the CPP file
 def network_predictor(X_input: list,
@@ -530,20 +532,26 @@ def network_predictor(X_input: list,
     print("Inside Network Predictor\n")
     try:
         input_tensor = torch.tensor(X_input, dtype=torch.float32).reshape(1, 17, BOARD_SIZE, BOARD_SIZE)
-
-        if BOARD_SIZE == 9:
-            with torch.inference_mode():
-                model_9x9.eval()
-                policy_vector_logits, value_head_logits = model_9x9(input_tensor.to(device=device))
-            policy_vector_probs = torch.softmax(policy_vector_logits, dim=1)
-            policy_vector_list = policy_vector_probs.squeeze().tolist()
-            value_head_float = value_head_logits.item()
-            return (policy_vector_list, value_head_float)
+        model = model_9x9
+        if BOARD_SIZE == 13:
+            model = model_13x13
+        elif BOARD_SIZE == 19:
+            model = model_19x19
+        elif BOARD_SIZE == 9:
+            model = model_9x9
         else:
             return ([], 404.0)
+        model = model.to(device=device)
+        with torch.inference_mode():
+            model.eval()
+            policy_vector_logits, value_head_logits = model(input_tensor.to(device=device))
+        policy_vector_probs = torch.softmax(policy_vector_logits, dim=1)
+        policy_vector_list = policy_vector_probs.squeeze().tolist()
+        value_head_float = value_head_logits.item()
+        return (policy_vector_list, value_head_float)
     except Exception as e:
         print(f"\n[PYTHON FATAL ERROR]: {e}")
         import traceback
         traceback.print_exc()
         
-        return ([0.0] * 81, 0.0)
+        return ([0.0] * ((BOARD_SIZE * BOARD_SIZE) + 1), 0.0)
