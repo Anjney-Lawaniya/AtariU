@@ -18,8 +18,11 @@ typedef uint16_t int16;
 const pair<int, int> dirs[] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 const int ITERATIONS = 400;
 const float Cpuct = 2.0;    // Predictor + Upper Confidence Bound for a Tree
-const int BOARD_SIZE = 9;
+int BOARD_SIZE = 9;
 
+void setBoardSize(int size){
+    BOARD_SIZE = size;
+}
 
 struct Node{
     float P;  // The probability with which this node was preferred over others
@@ -74,54 +77,54 @@ float getScore(Node* child, int N_parent){
 
 bool KORuleFaultTmp(const vector<int8>& lastLastBoard, vector<int8>& boardTmp, int row, int col, bool flag){     // check for fault, if fault found, return true, else false;
     
-    int8 tmp[81];
-    for(int i = 0; i<81; i++){
+    vector<int8> tmp(BOARD_SIZE * BOARD_SIZE);
+    for(int i = 0; i<BOARD_SIZE * BOARD_SIZE; i++){
         tmp[i] = boardTmp[i];
     }
 
-    tmp[row*9 + col] = (flag ? 1 : 2);
+    tmp[row*BOARD_SIZE + col] = (flag ? 1 : 2);
     int currentStone = (flag ? 1 : 2);
     // Now in 4 dirs check for different group and count it's freedom, if freedom comes out to be zero, remove all those stones
     for(auto d: dirs){
         int newRow = row + d.first, newCol = col + d.second;
-        if(newRow < 0 || newRow >= 9 || newCol < 0 || newCol >= 9)continue;
-        int newInd = newRow*9 + newCol;
+        if(newRow < 0 || newRow >= BOARD_SIZE || newCol < 0 || newCol >= BOARD_SIZE)continue;
+        int newInd = newRow*BOARD_SIZE + newCol;
         if(tmp[newInd] != currentStone && tmp[newInd] != 0){
-            int vis[9 * 9]; memset(vis, 0, sizeof(vis));
-            int freedomCnt[9 * 9]; memset(freedomCnt, 0, sizeof(freedomCnt));
+            vector<int> vis(BOARD_SIZE * BOARD_SIZE);
+            vector<int> freedomCnt(BOARD_SIZE * BOARD_SIZE);
 
             int freedom = 0;
 
-            int stack[9 * 9 * 4];
+            vector<int> stack(BOARD_SIZE * BOARD_SIZE * 4);
             int stackTop = -1;
-            stack[++stackTop] = newRow*9 + newCol;
+            stack[++stackTop] = newRow*BOARD_SIZE + newCol;
             while(stackTop != -1){
                 int index = stack[stackTop]; stackTop--;
                 if(vis[index])continue;
                 vis[index] = 1;
-                int r = index / 9, c = index % 9;
+                int r = index / BOARD_SIZE, c = index % BOARD_SIZE;
                 for(auto d: dirs){
                     int nr = r + d.first, nc = c + d.second;
                     // if out of bounds, throw out
-                    if(nr < 0 || nr >= 9 || nc < 0 || nc >= 9)continue;
-                    int ind = nr*9 + nc;
+                    if(nr < 0 || nr >= BOARD_SIZE || nc < 0 || nc >= BOARD_SIZE)continue;
+                    int ind = nr*BOARD_SIZE + nc;
                     // if zero, count as freedom and move on
                     if(tmp[ind] == 0 && freedomCnt[ind] == 0){freedom++; freedomCnt[ind] = 1;}
                     // if same color push
-                    if(tmp[ind] == tmp[index]){stack[++stackTop] = nr * 9 + nc; continue;}
+                    if(tmp[ind] == tmp[index]){stack[++stackTop] = nr * BOARD_SIZE + nc; continue;}
                     // if different color, ignore
                 }
                 // freedomCnt.clear();
             }
             if(!freedom){
-                for(int i = 0; i<9 * 9; i++){
+                for(int i = 0; i<BOARD_SIZE * BOARD_SIZE; i++){
                     if(vis[i])tmp[i] = 0;
                 }
             }
         }
     }
     
-    for(int i =0 ; i<9*9; i++){
+    for(int i =0 ; i<BOARD_SIZE * BOARD_SIZE; i++){
         if(lastLastBoard[i] != tmp[i])return false;  // Fault can't exist due to inequality
     }
 
@@ -130,34 +133,34 @@ bool KORuleFaultTmp(const vector<int8>& lastLastBoard, vector<int8>& boardTmp, i
 
 int freedomCountAndTraverseTmp(vector<int8>& boardTmp, int row, int col, bool removeAllVisited){
     
-    int vis[9 * 9]; memset(vis, 0, sizeof(vis));
-    int freedomCnt[9 * 9]; memset(freedomCnt, 0, sizeof(freedomCnt));
+    vector<int> vis(BOARD_SIZE * BOARD_SIZE);
+    vector<int> freedomCnt(BOARD_SIZE * BOARD_SIZE);
 
     int freedom = 0;
 
-    int stack[9 * 9 * 4];
+    vector<int> stack(BOARD_SIZE * BOARD_SIZE * 4);
     int stackTop = -1;
-    stack[++stackTop] = row * 9 + col;
+    stack[++stackTop] = row * BOARD_SIZE + col;
     while(stackTop != -1){
         int index = stack[stackTop]; stackTop--;
         if(vis[index])continue;
         vis[index] = 1;
-        int r = index / 9, c = index % 9;
+        int r = index / BOARD_SIZE, c = index % BOARD_SIZE;
         for(auto d: dirs){
             int newRow = r + d.first, newCol = c + d.second;
             // if out of bounds, throw out
-            if(newRow < 0 || newRow >= 9 || newCol < 0 || newCol >= 9)continue;
-            int ind = newRow*9 + newCol;
+            if(newRow < 0 || newRow >= BOARD_SIZE || newCol < 0 || newCol >= BOARD_SIZE)continue;
+            int ind = newRow*BOARD_SIZE + newCol;
             // if zero, count as freedom and move on
             if(boardTmp[ind] == 0 && freedomCnt[ind] == 0){freedom++; freedomCnt[ind] = 1;}
             // if same color push
-            if(boardTmp[ind] == boardTmp[index]){stack[++stackTop] = newRow * 9 + newCol; continue;}
+            if(boardTmp[ind] == boardTmp[index]){stack[++stackTop] = newRow * BOARD_SIZE + newCol; continue;}
             // if different color, ignore
         }
         // freedomCnt.clear();
     }
     if(!freedom && removeAllVisited){
-        for(int i = 0; i<9 * 9; i++){
+        for(int i = 0; i<BOARD_SIZE * BOARD_SIZE; i++){
             if(vis[i])boardTmp[i] = 0;
         }
         return -1;      // -1 implies capturing occured
@@ -172,8 +175,8 @@ bool checkForGroupRemovalTmp(vector<int8>& boardTmp, int row, int col, bool flag
     // Now in 4 dirs check for different group and count it's freedom, if freedom comes out to be zero, remove all those stones
     for(auto d: dirs){
         int newRow = row + d.first, newCol = col + d.second;
-        if(newRow < 0 || newRow >= 9 || newCol < 0 || newCol >= 9)continue;
-        int newInd = newRow*9 + newCol;
+        if(newRow < 0 || newRow >= BOARD_SIZE || newCol < 0 || newCol >= BOARD_SIZE)continue;
+        int newInd = newRow*BOARD_SIZE + newCol;
         if(boardTmp[newInd] != currentStone && boardTmp[newInd] != 0){
             int f = freedomCountAndTraverseTmp(boardTmp, newRow, newCol, placeActually);
             wasCaptured |= (f == -1);
@@ -187,7 +190,7 @@ bool checkForGroupRemovalTmp(vector<int8>& boardTmp, int row, int col, bool flag
 bool placeStoneTmp(const vector<int8>& lastLastBoard, vector<int8>& boardTmp, int row, int col, bool flag, bool placeActually){
     
     if(row < 0 || col < 0)return false;
-    int ind = row*9 + col;
+    int ind = row*BOARD_SIZE + col;
 
     // Already Stone Present
     if(boardTmp[ind] != 0){return false;}
@@ -215,8 +218,8 @@ bool placeStoneTmp(const vector<int8>& lastLastBoard, vector<int8>& boardTmp, in
 Node* spawnLegalChildren(const vector<int8>& lastLastBoard, Node* node, vector<int8>& boardTmp){
     
     // run a loop of N*N to see if you're troubled or not
-    for(int row = 0; row < 9; row++){
-        for(int col = 0; col < 9; col++){
+    for(int row = 0; row < BOARD_SIZE; row++){
+        for(int col = 0; col < BOARD_SIZE; col++){
             bool makeMoveTmp = placeStoneTmp(lastLastBoard, boardTmp, row, col, (node->color == 1 ? true : false), false);     // here don't place, just check if you can place or not.
             
             if(makeMoveTmp){
@@ -237,7 +240,7 @@ void applyMove(const vector<int8>& lastLastBoard, vector<int8>& boardTmp, pair<i
     
     int row = p.first, col = p.second;
     if(row < 0 || col < 0 || row >= BOARD_SIZE || col >= BOARD_SIZE)return ;
-    int ind = row*9 + col;
+    int ind = row*BOARD_SIZE + col;
     bool tmp = placeStoneTmp(lastLastBoard, boardTmp, row, col, color == 1 ? true: false, true);
 }
 
@@ -285,7 +288,7 @@ vector<int8> build_historical_vector(Node* currNode,
         ind_historical_moves_actual--;
     }
 
-    vector<int8> board_local(81, 0), lastLastBoard_local(81, 0);
+    vector<int8> board_local(BOARD_SIZE * BOARD_SIZE, 0), lastLastBoard_local(BOARD_SIZE * BOARD_SIZE, 0);
     while(moves.size()){
         int move_row = moves.back()[0],
             move_col = moves.back()[1],
@@ -363,7 +366,7 @@ pair<pair<int, int>, vector<float>> runMCTS(
         pair<vector<float>, float> NN_OUTPUTS;
         try {
             cout<<"Sent to network predict"<<endl;
-            NN_OUTPUTS = networkPredict(historical_vector, 9);
+            NN_OUTPUTS = networkPredict(historical_vector, BOARD_SIZE);
             cout<<"Received from network predict"<<endl;
         } catch (const std::exception& e) {
             cout << "\n[C++ FATAL ERROR] Pybind11 Exception: " << e.what() << endl;
@@ -403,7 +406,7 @@ pair<pair<int, int>, vector<float>> runMCTS(
     float visits = 0;
     for(auto child: root->children){
         if(child->moveCoordinates.first == -1 && child->moveCoordinates.second == -1){
-            puct_scores[81] = child->P;
+            puct_scores[BOARD_SIZE * BOARD_SIZE] = child->P;
         }
         else{
             if(!(child->moveCoordinates.first == -2 || child->moveCoordinates.second == -2 || child->moveCoordinates.first >= BOARD_SIZE || child->moveCoordinates.second >= BOARD_SIZE)){
@@ -423,10 +426,11 @@ pair<pair<int, int>, vector<float>> runMCTS(
     return make_pair(moveAI, puct_scores);
 }
 
-PYBIND11_MODULE(mcts_9x9, m, py::mod_gil_not_used()) {
-    m.doc() = "pybind11 mctc_9x9 plugin"; // optional module docstring
-
-    m.def("runMCTS_9x9", &runMCTS, "A function build a tree using PUCT formula to spit most optimal move",
+PYBIND11_MODULE(mcts, m, py::mod_gil_not_used()) {
+    m.doc() = "pybind11 mcts plugin"; // optional module docstring
+    
+    m.def("setBoardSize", &setBoardSize);
+    m.def("runMCTS", &runMCTS, "A function build a tree using PUCT formula to spit most optimal move",
     py::arg("board"), py::arg("AI_Color"),
     py::arg("lastLastBoard"),
     py::arg("historical_moves"),

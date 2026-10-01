@@ -6,6 +6,7 @@ brainPath = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'BRAIN
 sys.path.append(brainPath)
 
 import atariU_interface
+import mcts
 
 class AtariUAPI:
     def initGame(self, boardSize, komiValue):
@@ -15,6 +16,7 @@ class AtariUAPI:
         atariU_interface.lastBOARD = atariU_interface.boards.Board(boardSize)
         atariU_interface.lastLastBOARD = atariU_interface.boards.Board(boardSize)
         atariU_interface.historical_moves = []
+        mcts.setBoardSize(boardSize)
         return 1
 
     def reqMove(self, row, col, isHuman, color):

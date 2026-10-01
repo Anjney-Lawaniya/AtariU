@@ -1,10 +1,9 @@
-BOARD_SIZE = 9
 import torch
 from torch import nn
 from typing import Tuple
 
-class AtariU_9x9_V0(nn.Module):
-        def __init__(self, input_shape: int):
+class AtariU_V0(nn.Module):
+        def __init__(self, input_shape: int, BOARD_SIZE: int):
                 super().__init__()
                 self.conv_block = nn.Sequential(
                 nn.Conv2d(in_channels=input_shape,

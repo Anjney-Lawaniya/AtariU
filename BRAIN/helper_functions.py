@@ -11,10 +11,18 @@ import matplotlib.pyplot as plt
 from typing import Tuple
 from pathlib import Path
 
-from atariU_architectures import AtariU_9x9_V0
-model_9x9 = AtariU_9x9_V0(input_shape=17)
+from atariU_architectures import AtariU_V0
+model_9x9 = AtariU_V0(input_shape=17, BOARD_SIZE=9)
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 model_9x9 = model_9x9.to(device)
+
+model_13x13 = AtariU_V0(input_shape=17, BOARD_SIZE=13)
+device = 'cuda' if torch.cuda.is_available() else 'cpu'
+model_13x13 = model_13x13.to(device)
+
+model_19x19 = AtariU_V0(input_shape=17, BOARD_SIZE=19)
+device = 'cuda' if torch.cuda.is_available() else 'cpu'
+model_19x19 = model_19x19.to(device)
 
 # 1 for black
 # 2 for white
@@ -227,7 +235,7 @@ def load_model_predictor(model: torch.nn.Module, BOARD_SIZE: int) -> torch.nn.Mo
     """Takes the model and the exact path of a model and returns it after loading."""
     base_dir = os.path.dirname(os.path.abspath(__file__))
     
-    path = os.path.join(base_dir, f"models_{BOARD_SIZE}x{BOARD_SIZE}", f"AtariU_{BOARD_SIZE}x{BOARD_SIZE}_V0.pt")
+    path = os.path.join(base_dir, f"models_{BOARD_SIZE}x{BOARD_SIZE}", f"AtariU_{BOARD_SIZE}x{BOARD_SIZE}_V0_0.pt")
     
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     model.load_state_dict(torch.load(f=path, map_location=device))
@@ -241,7 +249,7 @@ def save_model(model: torch.nn.Module, BOARD_SIZE: int):
         MODEL_PATH = Path(path)
         MODEL_PATH.mkdir(parents=True, exist_ok=True)
 
-        MODEL_NAME = f"{model.__class__.__name__}.pt"    
+        MODEL_NAME = f"{model.__class__.__name__}_{BOARD_SIZE}x{BOARD_SIZE}.pt"    
         MODEL_SAVE_PATH = MODEL_PATH/MODEL_NAME
 
         torch.save(model.state_dict(), MODEL_SAVE_PATH)
@@ -387,7 +395,7 @@ def train_step(model: torch.nn.Module,
         # Loss
         loss_policy = loss_function_policy(policy_vector_logits, y_policy)
         loss_value = loss_function_value(value_head_logit, y_value)
-        net_loss = loss_policy + loss_value
+        net_loss = loss_policy + 0.01*loss_value
         train_loss += net_loss
         acc = accuracy_fn(y_policy.argmax(dim=1), policy_vector_logits.argmax(dim=1))
         train_acc += acc
@@ -469,7 +477,7 @@ def test_step(model: torch.nn.Module,
             # Loss
             loss_policy = loss_function_policy(policy_vector_logits, y_policy)
             loss_value = loss_function_value(value_head_logit, y_value)
-            net_loss = loss_policy + loss_value
+            net_loss = loss_policy + 0.01*loss_value
             test_loss += net_loss
             acc = accuracy_fn(y_policy.argmax(dim=1), policy_vector_logits.argmax(dim=1))
             test_acc += acc

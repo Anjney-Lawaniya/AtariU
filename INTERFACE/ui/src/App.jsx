@@ -23,6 +23,7 @@ export default function App() {
   const [isHeatmapOpen, setIsHeatmapOpen] = useState(false);
   const [puctScores, setPuctScores] = useState([]);
   const [passData, setPassData] = useState({ visible: false, player: "" });
+  const [consecutivePasses, setConsecutivePasses] = useState(0);
 
   const checkStarPoint = (row, col, size) => {
     if (size === 9) return ([2, 6].includes(row) && [2, 6].includes(col)) || (row === 4 && col === 4);
@@ -75,6 +76,7 @@ export default function App() {
     setNetScore(0);
     setPuctScores([]);
     setCurrentView('game');
+    setConsecutivePasses(0);
     
     if (playerColor === 2) {
       setTimeout(() => triggerAtariUTurn(), 50);
@@ -118,12 +120,20 @@ export default function App() {
           triggerPassNotification("AtariU");
           fetchScore();
           if (useTimer) setAtariUTime(prev => prev + 3);
+          
+          // --- KILL SWITCH ---
+          setConsecutivePasses(prev => {
+            const nextCount = prev + 1;
+            if (nextCount >= 2) setGameOver("Game Over (Double Pass)");
+            return nextCount;
+          });
         } 
         // Handle Normal AI Move
         else if (response[0] !== -2) {
           const index = (response[0] * boardSize) + response[1];
           const newMasterBoard = response[2].map(val => val === 1 ? 'b' : (val === 2 ? 'w' : null));
           
+          setConsecutivePasses(0);
           setBoardState(newMasterBoard);
           setLastMoveIndex(index);
           playStoneSound();
@@ -150,6 +160,7 @@ export default function App() {
         
         if (response[0] !== -2) {
           const newMasterBoard = response[2].map(val => val === 1 ? 'b' : (val === 2 ? 'w' : null));
+          setConsecutivePasses(0);
           setBoardState(newMasterBoard);
           setLastMoveIndex(index);
           playStoneSound();
@@ -172,10 +183,18 @@ export default function App() {
         const response = await window.pywebview.api.reqMove(-1, -1, 1, playerColor);
         
         if (response[0] === -1 && response[1] === -1) {
+          const newCount = consecutivePasses + 1;
+          setConsecutivePasses(newCount);
           triggerPassNotification("You");
           fetchScore();
-          if (useTimer) setUserTime(prev => prev + 3);
           
+          // --- KILL SWITCH ---
+          if (newCount >= 2) {
+            setGameOver("Game Over (Double Pass)");
+            return; 
+          }
+          
+          if (useTimer) setUserTime(prev => prev + 3);
           setTimeout(() => triggerAtariUTurn(), 50);
         }
       }

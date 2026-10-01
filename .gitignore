@@ -1,9 +1,13 @@
 a.exe
 mcts.h.gch
 BRAIN/datasets_9x9/
+BRAIN/datasets_13x13/
+BRAIN/datasets_19x19/
 BRAIN/.venv
 BRAIN/*.pt
 BRAIN/data_tensors_9x9/
+BRAIN/data_tensors_13x13/
+BRAIN/data_tensors_19x19/
 BRAIN/__pycache__
 *.exp
 *.lib

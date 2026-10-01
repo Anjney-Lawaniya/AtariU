@@ -2,15 +2,15 @@ import os
 import urllib.request
 
 def downloadCgosArchives():
-    saveDirectory = "datasets_9x9/CGOS"
+    saveDirectory = "datasets_19x19/CGOS"
     os.makedirs(saveDirectory, exist_ok=True)
     
     for currentYear in range(2017, 2027):
         for currentMonth in range(1, 13):
             monthString = f"{currentMonth:02d}"
             
-            downloadUrl = f"http://www.yss-aya.com/cgos/9x9/archives/9x9_{currentYear}_{monthString}.tar.bz2"
-            savePath = f"{saveDirectory}/9x9_{currentYear}_{monthString}.tar.bz2"
+            downloadUrl = f"http://www.yss-aya.com/cgos/19x19/archives/19x19_{currentYear}_{monthString}.tar.bz2"
+            savePath = f"{saveDirectory}/19x19_{currentYear}_{monthString}.tar.bz2"
             
             print(f"Downloading {currentYear}-{monthString}...")
             
