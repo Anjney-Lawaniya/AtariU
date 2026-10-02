@@ -517,9 +517,12 @@ def plot_loss_and_acc_curves(train_loss_list: list,
 
 
 baseDir = os.path.dirname(os.path.abspath(__file__))
-model_9x9.load_state_dict(torch.load(f=os.path.join(baseDir, "models_9x9/AtariU_9x9_V0_1_augmented.pt")))
-model_13x13.load_state_dict(torch.load(f=os.path.join(baseDir, "models_13x13/AtariU_V0_13x13_0.pt")))
-model_19x19.load_state_dict(torch.load(f=os.path.join(baseDir, "models_19x19/AtariU_V0_19x19.pt")))
+model_9x9.load_state_dict(torch.load(f=os.path.join(baseDir, "models_9x9/AtariU_9x9_V0_1_augmented.pt"),
+                            map_location=device))
+model_13x13.load_state_dict(torch.load(f=os.path.join(baseDir, "models_13x13/AtariU_V0_13x13_0.pt"),
+                            map_location=device))
+model_19x19.load_state_dict(torch.load(f=os.path.join(baseDir, "models_19x19/AtariU_V0_19x19.pt"),
+                            map_location=device))
 
 # Predictor function for passing to the CPP file
 def network_predictor(X_input: list,
