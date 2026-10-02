@@ -288,7 +288,7 @@ export default function App() {
         backgroundBlendMode: 'multiply'
       }}
     >
-      <audio id="stone-sound" src="/stone.wav" preload="auto"></audio>
+      <audio id="stone-sound" src="/stone.mp3" preload="auto"></audio>
       <audio id="pass-sound" src="/pass.mp3" preload="auto"></audio>
 
       {passData.visible && (

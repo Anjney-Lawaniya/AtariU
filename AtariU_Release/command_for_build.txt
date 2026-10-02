@@ -1,0 +1,1 @@
+pyinstaller --noconsole --onefile --name AtariU --icon=atariU_logo.ico --add-data "dist;dist" --add-data "models;models" engine_window.py

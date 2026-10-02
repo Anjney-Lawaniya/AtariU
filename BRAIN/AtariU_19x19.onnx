@@ -1,0 +1,3302 @@
+
+pytorch2.14.0+cu130:Ø·
+²
+input_19x19
+conv_block.0.weight
+conv_block.0.biasgetitemnode_Conv_256"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ Jí
+	namespaceß: atariU_architectures.AtariU_V0/conv_block: torch.nn.modules.container.Sequential/conv_block.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J¸
+pkg.torch.onnx.fx_node%_native_batch_norm_legit_no_training : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d, %p_conv_block_1_weight, %p_conv_block_1_bias, %b_conv_block_1_running_mean, %b_conv_block_1_running_var, 0.1, 1e-05), kwargs = {})Jh
+pkg.torch.onnx.name_scopesJ['', 'conv_block', 'conv_block.1', '_native_batch_norm_legit_no_training']JÆ
+pkg.torch.onnx.stack_trace§File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 64, in forward
+    x = self.conv_block(x)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+¥	
+getitemrelu	node_relu"ReluJ§
+	namespace™: atariU_architectures.AtariU_V0/conv_block: torch.nn.modules.container.Sequential/conv_block.2: torch.nn.modules.activation.ReLU/relu: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J„
+pkg.torch.onnx.fx_nodej%relu : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%getitem,), kwargs = {})JH
+pkg.torch.onnx.name_scopes*['', 'conv_block', 'conv_block.2', 'relu']JÝ
+pkg.torch.onnx.stack_trace¾File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 64, in forward
+    x = self.conv_block(x)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+×
+relu
+"partial_residual_blocks.0.0.weight
+ partial_residual_blocks.0.0.bias	getitem_3node_Conv_257"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespaceÿ: atariU_architectures.AtariU_V0/partial_residual_blocks.0: torch.nn.modules.container.Sequential/partial_residual_blocks.0.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_1: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jø
+pkg.torch.onnx.fx_nodeÝ%_native_batch_norm_legit_no_training_1 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_1, %p_partial_residual_blocks_0_1_weight, %p_partial_residual_blocks_0_1_bias, %b_partial_residual_blocks_0_1_running_mean, %b_partial_residual_blocks_0_1_running_var, 0.1, 1e-05), kwargs = {})Jˆ
+pkg.torch.onnx.name_scopesj['', 'partial_residual_blocks.0', 'partial_residual_blocks.0.1', '_native_batch_norm_legit_no_training_1']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ú	
+	getitem_3relu_1node_relu_1"ReluJÇ
+	namespace¹: atariU_architectures.AtariU_V0/partial_residual_blocks.0: torch.nn.modules.container.Sequential/partial_residual_blocks.0.2: torch.nn.modules.activation.ReLU/relu_1: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jˆ
+pkg.torch.onnx.fx_noden%relu_1 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_3,), kwargs = {})Jh
+pkg.torch.onnx.name_scopesJ['', 'partial_residual_blocks.0', 'partial_residual_blocks.0.2', 'relu_1']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+Ù
+relu_1
+"partial_residual_blocks.0.3.weight
+ partial_residual_blocks.0.3.bias	getitem_6node_Conv_258"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespaceÿ: atariU_architectures.AtariU_V0/partial_residual_blocks.0: torch.nn.modules.container.Sequential/partial_residual_blocks.0.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_2: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jø
+pkg.torch.onnx.fx_nodeÝ%_native_batch_norm_legit_no_training_2 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_2, %p_partial_residual_blocks_0_4_weight, %p_partial_residual_blocks_0_4_bias, %b_partial_residual_blocks_0_4_running_mean, %b_partial_residual_blocks_0_4_running_var, 0.1, 1e-05), kwargs = {})Jˆ
+pkg.torch.onnx.name_scopesj['', 'partial_residual_blocks.0', 'partial_residual_blocks.0.4', '_native_batch_norm_legit_no_training_2']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+È
+	getitem_6
+reluaddnode_add"AddJB
+	namespace5: atariU_architectures.AtariU_V0/add: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J‰
+pkg.torch.onnx.fx_nodeo%add : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_6, %relu), kwargs = {})J)
+pkg.torch.onnx.name_scopes['', 'add']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+¶
+addrelu_2node_relu_2"ReluJG
+	namespace:: atariU_architectures.AtariU_V0/relu_2: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J‚
+pkg.torch.onnx.fx_nodeh%relu_2 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add,), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'relu_2']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+Ù
+relu_2
+"partial_residual_blocks.1.0.weight
+ partial_residual_blocks.1.0.bias	getitem_9node_Conv_259"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespaceÿ: atariU_architectures.AtariU_V0/partial_residual_blocks.1: torch.nn.modules.container.Sequential/partial_residual_blocks.1.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_3: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jø
+pkg.torch.onnx.fx_nodeÝ%_native_batch_norm_legit_no_training_3 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_3, %p_partial_residual_blocks_1_1_weight, %p_partial_residual_blocks_1_1_bias, %b_partial_residual_blocks_1_1_running_mean, %b_partial_residual_blocks_1_1_running_var, 0.1, 1e-05), kwargs = {})Jˆ
+pkg.torch.onnx.name_scopesj['', 'partial_residual_blocks.1', 'partial_residual_blocks.1.1', '_native_batch_norm_legit_no_training_3']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ú	
+	getitem_9relu_3node_relu_3"ReluJÇ
+	namespace¹: atariU_architectures.AtariU_V0/partial_residual_blocks.1: torch.nn.modules.container.Sequential/partial_residual_blocks.1.2: torch.nn.modules.activation.ReLU/relu_3: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jˆ
+pkg.torch.onnx.fx_noden%relu_3 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_9,), kwargs = {})Jh
+pkg.torch.onnx.name_scopesJ['', 'partial_residual_blocks.1', 'partial_residual_blocks.1.2', 'relu_3']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+Ú
+relu_3
+"partial_residual_blocks.1.3.weight
+ partial_residual_blocks.1.3.bias
+getitem_12node_Conv_260"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespaceÿ: atariU_architectures.AtariU_V0/partial_residual_blocks.1: torch.nn.modules.container.Sequential/partial_residual_blocks.1.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_4: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jø
+pkg.torch.onnx.fx_nodeÝ%_native_batch_norm_legit_no_training_4 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_4, %p_partial_residual_blocks_1_4_weight, %p_partial_residual_blocks_1_4_bias, %b_partial_residual_blocks_1_4_running_mean, %b_partial_residual_blocks_1_4_running_var, 0.1, 1e-05), kwargs = {})Jˆ
+pkg.torch.onnx.name_scopesj['', 'partial_residual_blocks.1', 'partial_residual_blocks.1.4', '_native_batch_norm_legit_no_training_4']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ø
+
+getitem_12
+relu_2add_1
+node_add_1"AddJD
+	namespace7: atariU_architectures.AtariU_V0/add_1: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']JŽ
+pkg.torch.onnx.fx_nodet%add_1 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_12, %relu_2), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'add_1']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+º
+add_1relu_4node_relu_4"ReluJG
+	namespace:: atariU_architectures.AtariU_V0/relu_4: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J„
+pkg.torch.onnx.fx_nodej%relu_4 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_1,), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'relu_4']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+Ú
+relu_4
+"partial_residual_blocks.2.0.weight
+ partial_residual_blocks.2.0.bias
+getitem_15node_Conv_261"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespaceÿ: atariU_architectures.AtariU_V0/partial_residual_blocks.2: torch.nn.modules.container.Sequential/partial_residual_blocks.2.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_5: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jø
+pkg.torch.onnx.fx_nodeÝ%_native_batch_norm_legit_no_training_5 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_5, %p_partial_residual_blocks_2_1_weight, %p_partial_residual_blocks_2_1_bias, %b_partial_residual_blocks_2_1_running_mean, %b_partial_residual_blocks_2_1_running_var, 0.1, 1e-05), kwargs = {})Jˆ
+pkg.torch.onnx.name_scopesj['', 'partial_residual_blocks.2', 'partial_residual_blocks.2.1', '_native_batch_norm_legit_no_training_5']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ü	
+
+getitem_15relu_5node_relu_5"ReluJÇ
+	namespace¹: atariU_architectures.AtariU_V0/partial_residual_blocks.2: torch.nn.modules.container.Sequential/partial_residual_blocks.2.2: torch.nn.modules.activation.ReLU/relu_5: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‰
+pkg.torch.onnx.fx_nodeo%relu_5 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_15,), kwargs = {})Jh
+pkg.torch.onnx.name_scopesJ['', 'partial_residual_blocks.2', 'partial_residual_blocks.2.2', 'relu_5']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+Ú
+relu_5
+"partial_residual_blocks.2.3.weight
+ partial_residual_blocks.2.3.bias
+getitem_18node_Conv_262"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespaceÿ: atariU_architectures.AtariU_V0/partial_residual_blocks.2: torch.nn.modules.container.Sequential/partial_residual_blocks.2.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_6: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jø
+pkg.torch.onnx.fx_nodeÝ%_native_batch_norm_legit_no_training_6 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_6, %p_partial_residual_blocks_2_4_weight, %p_partial_residual_blocks_2_4_bias, %b_partial_residual_blocks_2_4_running_mean, %b_partial_residual_blocks_2_4_running_var, 0.1, 1e-05), kwargs = {})Jˆ
+pkg.torch.onnx.name_scopesj['', 'partial_residual_blocks.2', 'partial_residual_blocks.2.4', '_native_batch_norm_legit_no_training_6']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ø
+
+getitem_18
+relu_4add_2
+node_add_2"AddJD
+	namespace7: atariU_architectures.AtariU_V0/add_2: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']JŽ
+pkg.torch.onnx.fx_nodet%add_2 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_18, %relu_4), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'add_2']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+º
+add_2relu_6node_relu_6"ReluJG
+	namespace:: atariU_architectures.AtariU_V0/relu_6: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J„
+pkg.torch.onnx.fx_nodej%relu_6 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_2,), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'relu_6']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+Ú
+relu_6
+"partial_residual_blocks.3.0.weight
+ partial_residual_blocks.3.0.bias
+getitem_21node_Conv_263"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespaceÿ: atariU_architectures.AtariU_V0/partial_residual_blocks.3: torch.nn.modules.container.Sequential/partial_residual_blocks.3.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_7: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jø
+pkg.torch.onnx.fx_nodeÝ%_native_batch_norm_legit_no_training_7 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_7, %p_partial_residual_blocks_3_1_weight, %p_partial_residual_blocks_3_1_bias, %b_partial_residual_blocks_3_1_running_mean, %b_partial_residual_blocks_3_1_running_var, 0.1, 1e-05), kwargs = {})Jˆ
+pkg.torch.onnx.name_scopesj['', 'partial_residual_blocks.3', 'partial_residual_blocks.3.1', '_native_batch_norm_legit_no_training_7']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ü	
+
+getitem_21relu_7node_relu_7"ReluJÇ
+	namespace¹: atariU_architectures.AtariU_V0/partial_residual_blocks.3: torch.nn.modules.container.Sequential/partial_residual_blocks.3.2: torch.nn.modules.activation.ReLU/relu_7: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‰
+pkg.torch.onnx.fx_nodeo%relu_7 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_21,), kwargs = {})Jh
+pkg.torch.onnx.name_scopesJ['', 'partial_residual_blocks.3', 'partial_residual_blocks.3.2', 'relu_7']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+Ú
+relu_7
+"partial_residual_blocks.3.3.weight
+ partial_residual_blocks.3.3.bias
+getitem_24node_Conv_264"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespaceÿ: atariU_architectures.AtariU_V0/partial_residual_blocks.3: torch.nn.modules.container.Sequential/partial_residual_blocks.3.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_8: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jø
+pkg.torch.onnx.fx_nodeÝ%_native_batch_norm_legit_no_training_8 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_8, %p_partial_residual_blocks_3_4_weight, %p_partial_residual_blocks_3_4_bias, %b_partial_residual_blocks_3_4_running_mean, %b_partial_residual_blocks_3_4_running_var, 0.1, 1e-05), kwargs = {})Jˆ
+pkg.torch.onnx.name_scopesj['', 'partial_residual_blocks.3', 'partial_residual_blocks.3.4', '_native_batch_norm_legit_no_training_8']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ø
+
+getitem_24
+relu_6add_3
+node_add_3"AddJD
+	namespace7: atariU_architectures.AtariU_V0/add_3: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']JŽ
+pkg.torch.onnx.fx_nodet%add_3 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_24, %relu_6), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'add_3']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+º
+add_3relu_8node_relu_8"ReluJG
+	namespace:: atariU_architectures.AtariU_V0/relu_8: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J„
+pkg.torch.onnx.fx_nodej%relu_8 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_3,), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'relu_8']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+Ú
+relu_8
+"partial_residual_blocks.4.0.weight
+ partial_residual_blocks.4.0.bias
+getitem_27node_Conv_265"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespaceÿ: atariU_architectures.AtariU_V0/partial_residual_blocks.4: torch.nn.modules.container.Sequential/partial_residual_blocks.4.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_9: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jø
+pkg.torch.onnx.fx_nodeÝ%_native_batch_norm_legit_no_training_9 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_9, %p_partial_residual_blocks_4_1_weight, %p_partial_residual_blocks_4_1_bias, %b_partial_residual_blocks_4_1_running_mean, %b_partial_residual_blocks_4_1_running_var, 0.1, 1e-05), kwargs = {})Jˆ
+pkg.torch.onnx.name_scopesj['', 'partial_residual_blocks.4', 'partial_residual_blocks.4.1', '_native_batch_norm_legit_no_training_9']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ü	
+
+getitem_27relu_9node_relu_9"ReluJÇ
+	namespace¹: atariU_architectures.AtariU_V0/partial_residual_blocks.4: torch.nn.modules.container.Sequential/partial_residual_blocks.4.2: torch.nn.modules.activation.ReLU/relu_9: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‰
+pkg.torch.onnx.fx_nodeo%relu_9 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_27,), kwargs = {})Jh
+pkg.torch.onnx.name_scopesJ['', 'partial_residual_blocks.4', 'partial_residual_blocks.4.2', 'relu_9']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+Þ
+relu_9
+"partial_residual_blocks.4.3.weight
+ partial_residual_blocks.4.3.bias
+getitem_30node_Conv_266"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ JŽ
+	namespace€: atariU_architectures.AtariU_V0/partial_residual_blocks.4: torch.nn.modules.container.Sequential/partial_residual_blocks.4.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_10: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jú
+pkg.torch.onnx.fx_nodeß%_native_batch_norm_legit_no_training_10 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_10, %p_partial_residual_blocks_4_4_weight, %p_partial_residual_blocks_4_4_bias, %b_partial_residual_blocks_4_4_running_mean, %b_partial_residual_blocks_4_4_running_var, 0.1, 1e-05), kwargs = {})J‰
+pkg.torch.onnx.name_scopesk['', 'partial_residual_blocks.4', 'partial_residual_blocks.4.4', '_native_batch_norm_legit_no_training_10']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ø
+
+getitem_30
+relu_8add_4
+node_add_4"AddJD
+	namespace7: atariU_architectures.AtariU_V0/add_4: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']JŽ
+pkg.torch.onnx.fx_nodet%add_4 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_30, %relu_8), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'add_4']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+¿
+add_4relu_10node_relu_10"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_10: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J…
+pkg.torch.onnx.fx_nodek%relu_10 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_4,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_10']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+ß
+relu_10
+"partial_residual_blocks.5.0.weight
+ partial_residual_blocks.5.0.bias
+getitem_33node_Conv_267"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ JŽ
+	namespace€: atariU_architectures.AtariU_V0/partial_residual_blocks.5: torch.nn.modules.container.Sequential/partial_residual_blocks.5.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_11: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jú
+pkg.torch.onnx.fx_nodeß%_native_batch_norm_legit_no_training_11 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_11, %p_partial_residual_blocks_5_1_weight, %p_partial_residual_blocks_5_1_bias, %b_partial_residual_blocks_5_1_running_mean, %b_partial_residual_blocks_5_1_running_var, 0.1, 1e-05), kwargs = {})J‰
+pkg.torch.onnx.name_scopesk['', 'partial_residual_blocks.5', 'partial_residual_blocks.5.1', '_native_batch_norm_legit_no_training_11']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+
+
+
+getitem_33relu_11node_relu_11"ReluJÈ
+	namespaceº: atariU_architectures.AtariU_V0/partial_residual_blocks.5: torch.nn.modules.container.Sequential/partial_residual_blocks.5.2: torch.nn.modules.activation.ReLU/relu_11: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JŠ
+pkg.torch.onnx.fx_nodep%relu_11 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_33,), kwargs = {})Ji
+pkg.torch.onnx.name_scopesK['', 'partial_residual_blocks.5', 'partial_residual_blocks.5.2', 'relu_11']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ß
+relu_11
+"partial_residual_blocks.5.3.weight
+ partial_residual_blocks.5.3.bias
+getitem_36node_Conv_268"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ JŽ
+	namespace€: atariU_architectures.AtariU_V0/partial_residual_blocks.5: torch.nn.modules.container.Sequential/partial_residual_blocks.5.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_12: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jú
+pkg.torch.onnx.fx_nodeß%_native_batch_norm_legit_no_training_12 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_12, %p_partial_residual_blocks_5_4_weight, %p_partial_residual_blocks_5_4_bias, %b_partial_residual_blocks_5_4_running_mean, %b_partial_residual_blocks_5_4_running_var, 0.1, 1e-05), kwargs = {})J‰
+pkg.torch.onnx.name_scopesk['', 'partial_residual_blocks.5', 'partial_residual_blocks.5.4', '_native_batch_norm_legit_no_training_12']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ú
+
+getitem_36
+relu_10add_5
+node_add_5"AddJD
+	namespace7: atariU_architectures.AtariU_V0/add_5: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J
+pkg.torch.onnx.fx_nodeu%add_5 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_36, %relu_10), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'add_5']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+¿
+add_5relu_12node_relu_12"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_12: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J…
+pkg.torch.onnx.fx_nodek%relu_12 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_5,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_12']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+ß
+relu_12
+"partial_residual_blocks.6.0.weight
+ partial_residual_blocks.6.0.bias
+getitem_39node_Conv_269"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ JŽ
+	namespace€: atariU_architectures.AtariU_V0/partial_residual_blocks.6: torch.nn.modules.container.Sequential/partial_residual_blocks.6.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_13: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jú
+pkg.torch.onnx.fx_nodeß%_native_batch_norm_legit_no_training_13 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_13, %p_partial_residual_blocks_6_1_weight, %p_partial_residual_blocks_6_1_bias, %b_partial_residual_blocks_6_1_running_mean, %b_partial_residual_blocks_6_1_running_var, 0.1, 1e-05), kwargs = {})J‰
+pkg.torch.onnx.name_scopesk['', 'partial_residual_blocks.6', 'partial_residual_blocks.6.1', '_native_batch_norm_legit_no_training_13']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+
+
+
+getitem_39relu_13node_relu_13"ReluJÈ
+	namespaceº: atariU_architectures.AtariU_V0/partial_residual_blocks.6: torch.nn.modules.container.Sequential/partial_residual_blocks.6.2: torch.nn.modules.activation.ReLU/relu_13: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JŠ
+pkg.torch.onnx.fx_nodep%relu_13 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_39,), kwargs = {})Ji
+pkg.torch.onnx.name_scopesK['', 'partial_residual_blocks.6', 'partial_residual_blocks.6.2', 'relu_13']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ß
+relu_13
+"partial_residual_blocks.6.3.weight
+ partial_residual_blocks.6.3.bias
+getitem_42node_Conv_270"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ JŽ
+	namespace€: atariU_architectures.AtariU_V0/partial_residual_blocks.6: torch.nn.modules.container.Sequential/partial_residual_blocks.6.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_14: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jú
+pkg.torch.onnx.fx_nodeß%_native_batch_norm_legit_no_training_14 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_14, %p_partial_residual_blocks_6_4_weight, %p_partial_residual_blocks_6_4_bias, %b_partial_residual_blocks_6_4_running_mean, %b_partial_residual_blocks_6_4_running_var, 0.1, 1e-05), kwargs = {})J‰
+pkg.torch.onnx.name_scopesk['', 'partial_residual_blocks.6', 'partial_residual_blocks.6.4', '_native_batch_norm_legit_no_training_14']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ú
+
+getitem_42
+relu_12add_6
+node_add_6"AddJD
+	namespace7: atariU_architectures.AtariU_V0/add_6: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J
+pkg.torch.onnx.fx_nodeu%add_6 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_42, %relu_12), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'add_6']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+¿
+add_6relu_14node_relu_14"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_14: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J…
+pkg.torch.onnx.fx_nodek%relu_14 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_6,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_14']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+ß
+relu_14
+"partial_residual_blocks.7.0.weight
+ partial_residual_blocks.7.0.bias
+getitem_45node_Conv_271"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ JŽ
+	namespace€: atariU_architectures.AtariU_V0/partial_residual_blocks.7: torch.nn.modules.container.Sequential/partial_residual_blocks.7.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_15: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jú
+pkg.torch.onnx.fx_nodeß%_native_batch_norm_legit_no_training_15 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_15, %p_partial_residual_blocks_7_1_weight, %p_partial_residual_blocks_7_1_bias, %b_partial_residual_blocks_7_1_running_mean, %b_partial_residual_blocks_7_1_running_var, 0.1, 1e-05), kwargs = {})J‰
+pkg.torch.onnx.name_scopesk['', 'partial_residual_blocks.7', 'partial_residual_blocks.7.1', '_native_batch_norm_legit_no_training_15']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+
+
+
+getitem_45relu_15node_relu_15"ReluJÈ
+	namespaceº: atariU_architectures.AtariU_V0/partial_residual_blocks.7: torch.nn.modules.container.Sequential/partial_residual_blocks.7.2: torch.nn.modules.activation.ReLU/relu_15: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JŠ
+pkg.torch.onnx.fx_nodep%relu_15 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_45,), kwargs = {})Ji
+pkg.torch.onnx.name_scopesK['', 'partial_residual_blocks.7', 'partial_residual_blocks.7.2', 'relu_15']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ß
+relu_15
+"partial_residual_blocks.7.3.weight
+ partial_residual_blocks.7.3.bias
+getitem_48node_Conv_272"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ JŽ
+	namespace€: atariU_architectures.AtariU_V0/partial_residual_blocks.7: torch.nn.modules.container.Sequential/partial_residual_blocks.7.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_16: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jú
+pkg.torch.onnx.fx_nodeß%_native_batch_norm_legit_no_training_16 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_16, %p_partial_residual_blocks_7_4_weight, %p_partial_residual_blocks_7_4_bias, %b_partial_residual_blocks_7_4_running_mean, %b_partial_residual_blocks_7_4_running_var, 0.1, 1e-05), kwargs = {})J‰
+pkg.torch.onnx.name_scopesk['', 'partial_residual_blocks.7', 'partial_residual_blocks.7.4', '_native_batch_norm_legit_no_training_16']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ú
+
+getitem_48
+relu_14add_7
+node_add_7"AddJD
+	namespace7: atariU_architectures.AtariU_V0/add_7: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J
+pkg.torch.onnx.fx_nodeu%add_7 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_48, %relu_14), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'add_7']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+¿
+add_7relu_16node_relu_16"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_16: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J…
+pkg.torch.onnx.fx_nodek%relu_16 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_7,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_16']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+ß
+relu_16
+"partial_residual_blocks.8.0.weight
+ partial_residual_blocks.8.0.bias
+getitem_51node_Conv_273"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ JŽ
+	namespace€: atariU_architectures.AtariU_V0/partial_residual_blocks.8: torch.nn.modules.container.Sequential/partial_residual_blocks.8.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_17: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jú
+pkg.torch.onnx.fx_nodeß%_native_batch_norm_legit_no_training_17 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_17, %p_partial_residual_blocks_8_1_weight, %p_partial_residual_blocks_8_1_bias, %b_partial_residual_blocks_8_1_running_mean, %b_partial_residual_blocks_8_1_running_var, 0.1, 1e-05), kwargs = {})J‰
+pkg.torch.onnx.name_scopesk['', 'partial_residual_blocks.8', 'partial_residual_blocks.8.1', '_native_batch_norm_legit_no_training_17']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+
+
+
+getitem_51relu_17node_relu_17"ReluJÈ
+	namespaceº: atariU_architectures.AtariU_V0/partial_residual_blocks.8: torch.nn.modules.container.Sequential/partial_residual_blocks.8.2: torch.nn.modules.activation.ReLU/relu_17: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JŠ
+pkg.torch.onnx.fx_nodep%relu_17 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_51,), kwargs = {})Ji
+pkg.torch.onnx.name_scopesK['', 'partial_residual_blocks.8', 'partial_residual_blocks.8.2', 'relu_17']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ß
+relu_17
+"partial_residual_blocks.8.3.weight
+ partial_residual_blocks.8.3.bias
+getitem_54node_Conv_274"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ JŽ
+	namespace€: atariU_architectures.AtariU_V0/partial_residual_blocks.8: torch.nn.modules.container.Sequential/partial_residual_blocks.8.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_18: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jú
+pkg.torch.onnx.fx_nodeß%_native_batch_norm_legit_no_training_18 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_18, %p_partial_residual_blocks_8_4_weight, %p_partial_residual_blocks_8_4_bias, %b_partial_residual_blocks_8_4_running_mean, %b_partial_residual_blocks_8_4_running_var, 0.1, 1e-05), kwargs = {})J‰
+pkg.torch.onnx.name_scopesk['', 'partial_residual_blocks.8', 'partial_residual_blocks.8.4', '_native_batch_norm_legit_no_training_18']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ú
+
+getitem_54
+relu_16add_8
+node_add_8"AddJD
+	namespace7: atariU_architectures.AtariU_V0/add_8: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J
+pkg.torch.onnx.fx_nodeu%add_8 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_54, %relu_16), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'add_8']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+¿
+add_8relu_18node_relu_18"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_18: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J…
+pkg.torch.onnx.fx_nodek%relu_18 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_8,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_18']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+ß
+relu_18
+"partial_residual_blocks.9.0.weight
+ partial_residual_blocks.9.0.bias
+getitem_57node_Conv_275"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ JŽ
+	namespace€: atariU_architectures.AtariU_V0/partial_residual_blocks.9: torch.nn.modules.container.Sequential/partial_residual_blocks.9.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_19: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jú
+pkg.torch.onnx.fx_nodeß%_native_batch_norm_legit_no_training_19 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_19, %p_partial_residual_blocks_9_1_weight, %p_partial_residual_blocks_9_1_bias, %b_partial_residual_blocks_9_1_running_mean, %b_partial_residual_blocks_9_1_running_var, 0.1, 1e-05), kwargs = {})J‰
+pkg.torch.onnx.name_scopesk['', 'partial_residual_blocks.9', 'partial_residual_blocks.9.1', '_native_batch_norm_legit_no_training_19']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+
+
+
+getitem_57relu_19node_relu_19"ReluJÈ
+	namespaceº: atariU_architectures.AtariU_V0/partial_residual_blocks.9: torch.nn.modules.container.Sequential/partial_residual_blocks.9.2: torch.nn.modules.activation.ReLU/relu_19: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JŠ
+pkg.torch.onnx.fx_nodep%relu_19 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_57,), kwargs = {})Ji
+pkg.torch.onnx.name_scopesK['', 'partial_residual_blocks.9', 'partial_residual_blocks.9.2', 'relu_19']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ß
+relu_19
+"partial_residual_blocks.9.3.weight
+ partial_residual_blocks.9.3.bias
+getitem_60node_Conv_276"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ JŽ
+	namespace€: atariU_architectures.AtariU_V0/partial_residual_blocks.9: torch.nn.modules.container.Sequential/partial_residual_blocks.9.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_20: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jú
+pkg.torch.onnx.fx_nodeß%_native_batch_norm_legit_no_training_20 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_20, %p_partial_residual_blocks_9_4_weight, %p_partial_residual_blocks_9_4_bias, %b_partial_residual_blocks_9_4_running_mean, %b_partial_residual_blocks_9_4_running_var, 0.1, 1e-05), kwargs = {})J‰
+pkg.torch.onnx.name_scopesk['', 'partial_residual_blocks.9', 'partial_residual_blocks.9.4', '_native_batch_norm_legit_no_training_20']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ú
+
+getitem_60
+relu_18add_9
+node_add_9"AddJD
+	namespace7: atariU_architectures.AtariU_V0/add_9: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J
+pkg.torch.onnx.fx_nodeu%add_9 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_60, %relu_18), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'add_9']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+¿
+add_9relu_20node_relu_20"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_20: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J…
+pkg.torch.onnx.fx_nodek%relu_20 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_9,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_20']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+é
+relu_20
+#partial_residual_blocks.10.0.weight
+!partial_residual_blocks.10.0.bias
+getitem_63node_Conv_277"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.10: torch.nn.modules.container.Sequential/partial_residual_blocks.10.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_21: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_21 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_21, %p_partial_residual_blocks_10_1_weight, %p_partial_residual_blocks_10_1_bias, %b_partial_residual_blocks_10_1_running_mean, %b_partial_residual_blocks_10_1_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.10', 'partial_residual_blocks.10.1', '_native_batch_norm_legit_no_training_21']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+…
+
+
+getitem_63relu_21node_relu_21"ReluJÊ
+	namespace¼: atariU_architectures.AtariU_V0/partial_residual_blocks.10: torch.nn.modules.container.Sequential/partial_residual_blocks.10.2: torch.nn.modules.activation.ReLU/relu_21: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JŠ
+pkg.torch.onnx.fx_nodep%relu_21 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_63,), kwargs = {})Jk
+pkg.torch.onnx.name_scopesM['', 'partial_residual_blocks.10', 'partial_residual_blocks.10.2', 'relu_21']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+é
+relu_21
+#partial_residual_blocks.10.3.weight
+!partial_residual_blocks.10.3.bias
+getitem_66node_Conv_278"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.10: torch.nn.modules.container.Sequential/partial_residual_blocks.10.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_22: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_22 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_22, %p_partial_residual_blocks_10_4_weight, %p_partial_residual_blocks_10_4_bias, %b_partial_residual_blocks_10_4_running_mean, %b_partial_residual_blocks_10_4_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.10', 'partial_residual_blocks.10.4', '_native_batch_norm_legit_no_training_22']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ß
+
+getitem_66
+relu_20add_10node_add_10"AddJE
+	namespace8: atariU_architectures.AtariU_V0/add_10: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J
+pkg.torch.onnx.fx_nodev%add_10 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_66, %relu_20), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'add_10']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+Á
+add_10relu_22node_relu_22"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_22: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J†
+pkg.torch.onnx.fx_nodel%relu_22 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_10,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_22']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+é
+relu_22
+#partial_residual_blocks.11.0.weight
+!partial_residual_blocks.11.0.bias
+getitem_69node_Conv_279"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.11: torch.nn.modules.container.Sequential/partial_residual_blocks.11.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_23: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_23 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_23, %p_partial_residual_blocks_11_1_weight, %p_partial_residual_blocks_11_1_bias, %b_partial_residual_blocks_11_1_running_mean, %b_partial_residual_blocks_11_1_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.11', 'partial_residual_blocks.11.1', '_native_batch_norm_legit_no_training_23']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+…
+
+
+getitem_69relu_23node_relu_23"ReluJÊ
+	namespace¼: atariU_architectures.AtariU_V0/partial_residual_blocks.11: torch.nn.modules.container.Sequential/partial_residual_blocks.11.2: torch.nn.modules.activation.ReLU/relu_23: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JŠ
+pkg.torch.onnx.fx_nodep%relu_23 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_69,), kwargs = {})Jk
+pkg.torch.onnx.name_scopesM['', 'partial_residual_blocks.11', 'partial_residual_blocks.11.2', 'relu_23']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+é
+relu_23
+#partial_residual_blocks.11.3.weight
+!partial_residual_blocks.11.3.bias
+getitem_72node_Conv_280"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.11: torch.nn.modules.container.Sequential/partial_residual_blocks.11.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_24: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_24 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_24, %p_partial_residual_blocks_11_4_weight, %p_partial_residual_blocks_11_4_bias, %b_partial_residual_blocks_11_4_running_mean, %b_partial_residual_blocks_11_4_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.11', 'partial_residual_blocks.11.4', '_native_batch_norm_legit_no_training_24']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ß
+
+getitem_72
+relu_22add_11node_add_11"AddJE
+	namespace8: atariU_architectures.AtariU_V0/add_11: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J
+pkg.torch.onnx.fx_nodev%add_11 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_72, %relu_22), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'add_11']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+Á
+add_11relu_24node_relu_24"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_24: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J†
+pkg.torch.onnx.fx_nodel%relu_24 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_11,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_24']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+é
+relu_24
+#partial_residual_blocks.12.0.weight
+!partial_residual_blocks.12.0.bias
+getitem_75node_Conv_281"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.12: torch.nn.modules.container.Sequential/partial_residual_blocks.12.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_25: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_25 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_25, %p_partial_residual_blocks_12_1_weight, %p_partial_residual_blocks_12_1_bias, %b_partial_residual_blocks_12_1_running_mean, %b_partial_residual_blocks_12_1_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.12', 'partial_residual_blocks.12.1', '_native_batch_norm_legit_no_training_25']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+…
+
+
+getitem_75relu_25node_relu_25"ReluJÊ
+	namespace¼: atariU_architectures.AtariU_V0/partial_residual_blocks.12: torch.nn.modules.container.Sequential/partial_residual_blocks.12.2: torch.nn.modules.activation.ReLU/relu_25: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JŠ
+pkg.torch.onnx.fx_nodep%relu_25 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_75,), kwargs = {})Jk
+pkg.torch.onnx.name_scopesM['', 'partial_residual_blocks.12', 'partial_residual_blocks.12.2', 'relu_25']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+é
+relu_25
+#partial_residual_blocks.12.3.weight
+!partial_residual_blocks.12.3.bias
+getitem_78node_Conv_282"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.12: torch.nn.modules.container.Sequential/partial_residual_blocks.12.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_26: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_26 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_26, %p_partial_residual_blocks_12_4_weight, %p_partial_residual_blocks_12_4_bias, %b_partial_residual_blocks_12_4_running_mean, %b_partial_residual_blocks_12_4_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.12', 'partial_residual_blocks.12.4', '_native_batch_norm_legit_no_training_26']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ß
+
+getitem_78
+relu_24add_12node_add_12"AddJE
+	namespace8: atariU_architectures.AtariU_V0/add_12: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J
+pkg.torch.onnx.fx_nodev%add_12 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_78, %relu_24), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'add_12']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+Á
+add_12relu_26node_relu_26"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_26: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J†
+pkg.torch.onnx.fx_nodel%relu_26 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_12,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_26']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+é
+relu_26
+#partial_residual_blocks.13.0.weight
+!partial_residual_blocks.13.0.bias
+getitem_81node_Conv_283"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.13: torch.nn.modules.container.Sequential/partial_residual_blocks.13.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_27: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_27 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_27, %p_partial_residual_blocks_13_1_weight, %p_partial_residual_blocks_13_1_bias, %b_partial_residual_blocks_13_1_running_mean, %b_partial_residual_blocks_13_1_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.13', 'partial_residual_blocks.13.1', '_native_batch_norm_legit_no_training_27']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+…
+
+
+getitem_81relu_27node_relu_27"ReluJÊ
+	namespace¼: atariU_architectures.AtariU_V0/partial_residual_blocks.13: torch.nn.modules.container.Sequential/partial_residual_blocks.13.2: torch.nn.modules.activation.ReLU/relu_27: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JŠ
+pkg.torch.onnx.fx_nodep%relu_27 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_81,), kwargs = {})Jk
+pkg.torch.onnx.name_scopesM['', 'partial_residual_blocks.13', 'partial_residual_blocks.13.2', 'relu_27']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+é
+relu_27
+#partial_residual_blocks.13.3.weight
+!partial_residual_blocks.13.3.bias
+getitem_84node_Conv_284"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.13: torch.nn.modules.container.Sequential/partial_residual_blocks.13.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_28: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_28 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_28, %p_partial_residual_blocks_13_4_weight, %p_partial_residual_blocks_13_4_bias, %b_partial_residual_blocks_13_4_running_mean, %b_partial_residual_blocks_13_4_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.13', 'partial_residual_blocks.13.4', '_native_batch_norm_legit_no_training_28']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ß
+
+getitem_84
+relu_26add_13node_add_13"AddJE
+	namespace8: atariU_architectures.AtariU_V0/add_13: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J
+pkg.torch.onnx.fx_nodev%add_13 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_84, %relu_26), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'add_13']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+Á
+add_13relu_28node_relu_28"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_28: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J†
+pkg.torch.onnx.fx_nodel%relu_28 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_13,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_28']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+é
+relu_28
+#partial_residual_blocks.14.0.weight
+!partial_residual_blocks.14.0.bias
+getitem_87node_Conv_285"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.14: torch.nn.modules.container.Sequential/partial_residual_blocks.14.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_29: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_29 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_29, %p_partial_residual_blocks_14_1_weight, %p_partial_residual_blocks_14_1_bias, %b_partial_residual_blocks_14_1_running_mean, %b_partial_residual_blocks_14_1_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.14', 'partial_residual_blocks.14.1', '_native_batch_norm_legit_no_training_29']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+…
+
+
+getitem_87relu_29node_relu_29"ReluJÊ
+	namespace¼: atariU_architectures.AtariU_V0/partial_residual_blocks.14: torch.nn.modules.container.Sequential/partial_residual_blocks.14.2: torch.nn.modules.activation.ReLU/relu_29: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JŠ
+pkg.torch.onnx.fx_nodep%relu_29 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_87,), kwargs = {})Jk
+pkg.torch.onnx.name_scopesM['', 'partial_residual_blocks.14', 'partial_residual_blocks.14.2', 'relu_29']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+é
+relu_29
+#partial_residual_blocks.14.3.weight
+!partial_residual_blocks.14.3.bias
+getitem_90node_Conv_286"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.14: torch.nn.modules.container.Sequential/partial_residual_blocks.14.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_30: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_30 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_30, %p_partial_residual_blocks_14_4_weight, %p_partial_residual_blocks_14_4_bias, %b_partial_residual_blocks_14_4_running_mean, %b_partial_residual_blocks_14_4_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.14', 'partial_residual_blocks.14.4', '_native_batch_norm_legit_no_training_30']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ß
+
+getitem_90
+relu_28add_14node_add_14"AddJE
+	namespace8: atariU_architectures.AtariU_V0/add_14: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J
+pkg.torch.onnx.fx_nodev%add_14 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_90, %relu_28), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'add_14']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+Á
+add_14relu_30node_relu_30"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_30: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J†
+pkg.torch.onnx.fx_nodel%relu_30 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_14,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_30']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+é
+relu_30
+#partial_residual_blocks.15.0.weight
+!partial_residual_blocks.15.0.bias
+getitem_93node_Conv_287"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.15: torch.nn.modules.container.Sequential/partial_residual_blocks.15.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_31: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_31 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_31, %p_partial_residual_blocks_15_1_weight, %p_partial_residual_blocks_15_1_bias, %b_partial_residual_blocks_15_1_running_mean, %b_partial_residual_blocks_15_1_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.15', 'partial_residual_blocks.15.1', '_native_batch_norm_legit_no_training_31']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+…
+
+
+getitem_93relu_31node_relu_31"ReluJÊ
+	namespace¼: atariU_architectures.AtariU_V0/partial_residual_blocks.15: torch.nn.modules.container.Sequential/partial_residual_blocks.15.2: torch.nn.modules.activation.ReLU/relu_31: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JŠ
+pkg.torch.onnx.fx_nodep%relu_31 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_93,), kwargs = {})Jk
+pkg.torch.onnx.name_scopesM['', 'partial_residual_blocks.15', 'partial_residual_blocks.15.2', 'relu_31']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+é
+relu_31
+#partial_residual_blocks.15.3.weight
+!partial_residual_blocks.15.3.bias
+getitem_96node_Conv_288"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.15: torch.nn.modules.container.Sequential/partial_residual_blocks.15.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_32: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_32 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_32, %p_partial_residual_blocks_15_4_weight, %p_partial_residual_blocks_15_4_bias, %b_partial_residual_blocks_15_4_running_mean, %b_partial_residual_blocks_15_4_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.15', 'partial_residual_blocks.15.4', '_native_batch_norm_legit_no_training_32']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ß
+
+getitem_96
+relu_30add_15node_add_15"AddJE
+	namespace8: atariU_architectures.AtariU_V0/add_15: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J
+pkg.torch.onnx.fx_nodev%add_15 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_96, %relu_30), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'add_15']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+Á
+add_15relu_32node_relu_32"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_32: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J†
+pkg.torch.onnx.fx_nodel%relu_32 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_15,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_32']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+é
+relu_32
+#partial_residual_blocks.16.0.weight
+!partial_residual_blocks.16.0.bias
+getitem_99node_Conv_289"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.16: torch.nn.modules.container.Sequential/partial_residual_blocks.16.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_33: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_33 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_33, %p_partial_residual_blocks_16_1_weight, %p_partial_residual_blocks_16_1_bias, %b_partial_residual_blocks_16_1_running_mean, %b_partial_residual_blocks_16_1_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.16', 'partial_residual_blocks.16.1', '_native_batch_norm_legit_no_training_33']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+…
+
+
+getitem_99relu_33node_relu_33"ReluJÊ
+	namespace¼: atariU_architectures.AtariU_V0/partial_residual_blocks.16: torch.nn.modules.container.Sequential/partial_residual_blocks.16.2: torch.nn.modules.activation.ReLU/relu_33: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JŠ
+pkg.torch.onnx.fx_nodep%relu_33 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_99,), kwargs = {})Jk
+pkg.torch.onnx.name_scopesM['', 'partial_residual_blocks.16', 'partial_residual_blocks.16.2', 'relu_33']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ê
+relu_33
+#partial_residual_blocks.16.3.weight
+!partial_residual_blocks.16.3.biasgetitem_102node_Conv_290"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.16: torch.nn.modules.container.Sequential/partial_residual_blocks.16.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_34: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_34 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_34, %p_partial_residual_blocks_16_4_weight, %p_partial_residual_blocks_16_4_bias, %b_partial_residual_blocks_16_4_running_mean, %b_partial_residual_blocks_16_4_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.16', 'partial_residual_blocks.16.4', '_native_batch_norm_legit_no_training_34']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+á
+getitem_102
+relu_32add_16node_add_16"AddJE
+	namespace8: atariU_architectures.AtariU_V0/add_16: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J‘
+pkg.torch.onnx.fx_nodew%add_16 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_102, %relu_32), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'add_16']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+Á
+add_16relu_34node_relu_34"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_34: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J†
+pkg.torch.onnx.fx_nodel%relu_34 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_16,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_34']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+ê
+relu_34
+#partial_residual_blocks.17.0.weight
+!partial_residual_blocks.17.0.biasgetitem_105node_Conv_291"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.17: torch.nn.modules.container.Sequential/partial_residual_blocks.17.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_35: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_35 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_35, %p_partial_residual_blocks_17_1_weight, %p_partial_residual_blocks_17_1_bias, %b_partial_residual_blocks_17_1_running_mean, %b_partial_residual_blocks_17_1_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.17', 'partial_residual_blocks.17.1', '_native_batch_norm_legit_no_training_35']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+‡
+
+getitem_105relu_35node_relu_35"ReluJÊ
+	namespace¼: atariU_architectures.AtariU_V0/partial_residual_blocks.17: torch.nn.modules.container.Sequential/partial_residual_blocks.17.2: torch.nn.modules.activation.ReLU/relu_35: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‹
+pkg.torch.onnx.fx_nodeq%relu_35 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_105,), kwargs = {})Jk
+pkg.torch.onnx.name_scopesM['', 'partial_residual_blocks.17', 'partial_residual_blocks.17.2', 'relu_35']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ê
+relu_35
+#partial_residual_blocks.17.3.weight
+!partial_residual_blocks.17.3.biasgetitem_108node_Conv_292"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.17: torch.nn.modules.container.Sequential/partial_residual_blocks.17.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_36: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_36 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_36, %p_partial_residual_blocks_17_4_weight, %p_partial_residual_blocks_17_4_bias, %b_partial_residual_blocks_17_4_running_mean, %b_partial_residual_blocks_17_4_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.17', 'partial_residual_blocks.17.4', '_native_batch_norm_legit_no_training_36']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+á
+getitem_108
+relu_34add_17node_add_17"AddJE
+	namespace8: atariU_architectures.AtariU_V0/add_17: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J‘
+pkg.torch.onnx.fx_nodew%add_17 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_108, %relu_34), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'add_17']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+Á
+add_17relu_36node_relu_36"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_36: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J†
+pkg.torch.onnx.fx_nodel%relu_36 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_17,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_36']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+ê
+relu_36
+#partial_residual_blocks.18.0.weight
+!partial_residual_blocks.18.0.biasgetitem_111node_Conv_293"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.18: torch.nn.modules.container.Sequential/partial_residual_blocks.18.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_37: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_37 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_37, %p_partial_residual_blocks_18_1_weight, %p_partial_residual_blocks_18_1_bias, %b_partial_residual_blocks_18_1_running_mean, %b_partial_residual_blocks_18_1_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.18', 'partial_residual_blocks.18.1', '_native_batch_norm_legit_no_training_37']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+‡
+
+getitem_111relu_37node_relu_37"ReluJÊ
+	namespace¼: atariU_architectures.AtariU_V0/partial_residual_blocks.18: torch.nn.modules.container.Sequential/partial_residual_blocks.18.2: torch.nn.modules.activation.ReLU/relu_37: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‹
+pkg.torch.onnx.fx_nodeq%relu_37 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_111,), kwargs = {})Jk
+pkg.torch.onnx.name_scopesM['', 'partial_residual_blocks.18', 'partial_residual_blocks.18.2', 'relu_37']Jè
+pkg.torch.onnx.stack_traceÉFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ê
+relu_37
+#partial_residual_blocks.18.3.weight
+!partial_residual_blocks.18.3.biasgetitem_114node_Conv_294"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@@@@ J
+	namespace‚: atariU_architectures.AtariU_V0/partial_residual_blocks.18: torch.nn.modules.container.Sequential/partial_residual_blocks.18.4: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_38: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jþ
+pkg.torch.onnx.fx_nodeã%_native_batch_norm_legit_no_training_38 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_38, %p_partial_residual_blocks_18_4_weight, %p_partial_residual_blocks_18_4_bias, %b_partial_residual_blocks_18_4_running_mean, %b_partial_residual_blocks_18_4_running_var, 0.1, 1e-05), kwargs = {})J‹
+pkg.torch.onnx.name_scopesm['', 'partial_residual_blocks.18', 'partial_residual_blocks.18.4', '_native_batch_norm_legit_no_training_38']JÑ
+pkg.torch.onnx.stack_trace²File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+á
+getitem_114
+relu_36add_18node_add_18"AddJE
+	namespace8: atariU_architectures.AtariU_V0/add_18: aten.add.TensorJW
+pkg.torch.onnx.class_hierarchy5['atariU_architectures.AtariU_V0', 'aten.add.Tensor']J‘
+pkg.torch.onnx.fx_nodew%add_18 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_114, %relu_36), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'add_18']JÌ
+pkg.torch.onnx.stack_trace­File "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 66, in forward
+    x = partial_residual_block(x) + x
+Á
+add_18relu_38node_relu_38"ReluJH
+	namespace;: atariU_architectures.AtariU_V0/relu_38: aten.relu.defaultJY
+pkg.torch.onnx.class_hierarchy7['atariU_architectures.AtariU_V0', 'aten.relu.default']J†
+pkg.torch.onnx.fx_nodel%relu_38 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add_18,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'relu_38']J¼
+pkg.torch.onnx.stack_traceFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 67, in forward
+    x = torch.relu(x)
+â
+relu_38
+policy_head.0.weight
+policy_head.0.biasgetitem_117node_Conv_295"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@ @ @ @  Jò
+	namespaceä: atariU_architectures.AtariU_V0/policy_head: torch.nn.modules.container.Sequential/policy_head.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_39: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']JÂ
+pkg.torch.onnx.fx_node§%_native_batch_norm_legit_no_training_39 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_39, %p_policy_head_1_weight, %p_policy_head_1_bias, %b_policy_head_1_running_mean, %b_policy_head_1_running_var, 0.1, 1e-05), kwargs = {})Jm
+pkg.torch.onnx.name_scopesO['', 'policy_head', 'policy_head.1', '_native_batch_norm_legit_no_training_39']Jà
+pkg.torch.onnx.stack_traceÁFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 69, in forward
+    return (self.policy_head(x), self.value_head(x))
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ú	
+getitem_117relu_39node_relu_39"ReluJ¬
+	namespacež: atariU_architectures.AtariU_V0/policy_head: torch.nn.modules.container.Sequential/policy_head.2: torch.nn.modules.activation.ReLU/relu_39: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‹
+pkg.torch.onnx.fx_nodeq%relu_39 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_117,), kwargs = {})JM
+pkg.torch.onnx.name_scopes/['', 'policy_head', 'policy_head.2', 'relu_39']J÷
+pkg.torch.onnx.stack_traceØFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 69, in forward
+    return (self.policy_head(x), self.value_head(x))
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+î	
+relu_39
+val_245view	node_view"Reshape*
+	allowzero J©
+	namespace›: atariU_architectures.AtariU_V0/policy_head: torch.nn.modules.container.Sequential/policy_head.3: torch.nn.modules.flatten.Flatten/view: aten.view.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.flatten.Flatten', 'aten.view.default']J
+pkg.torch.onnx.fx_nodes%view : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%relu_39, [1, 722]), kwargs = {})JJ
+pkg.torch.onnx.name_scopes,['', 'policy_head', 'policy_head.3', 'view']Jû
+pkg.torch.onnx.stack_traceÜFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 69, in forward
+    return (self.policy_head(x), self.value_head(x))
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\flatten.py", line 55, in forward
+    return input.flatten(self.start_dim, self.end_dim)
+â
+
+view
+policy_head.4.weight
+policy_head.4.biaspolicynode_linear"Gemm*
+transA  *
+transB *
+alpha  €? *
+beta  €? J«
+	namespace: atariU_architectures.AtariU_V0/policy_head: torch.nn.modules.container.Sequential/policy_head.4: torch.nn.modules.linear.Linear/linear: aten.linear.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']Jµ
+pkg.torch.onnx.fx_nodeš%linear : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%view, %p_policy_head_4_weight, %p_policy_head_4_bias), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'policy_head', 'policy_head.4', 'linear']J÷
+pkg.torch.onnx.stack_traceØFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 69, in forward
+    return (self.policy_head(x), self.value_head(x))
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+Ø
+relu_38
+value_head.0.weight
+value_head.0.biasgetitem_120node_Conv_296"Conv*
+kernel_shape@@ *
+group *
+auto_pad"NOTSET *
+	dilations@@ *
+strides@@ *
+pads@ @ @ @  Jð
+	namespaceâ: atariU_architectures.AtariU_V0/value_head: torch.nn.modules.container.Sequential/value_head.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_40: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÍ
+pkg.torch.onnx.class_hierarchyª['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J¾
+pkg.torch.onnx.fx_node£%_native_batch_norm_legit_no_training_40 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_40, %p_value_head_1_weight, %p_value_head_1_bias, %b_value_head_1_running_mean, %b_value_head_1_running_var, 0.1, 1e-05), kwargs = {})Jk
+pkg.torch.onnx.name_scopesM['', 'value_head', 'value_head.1', '_native_batch_norm_legit_no_training_40']Jà
+pkg.torch.onnx.stack_traceÁFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 69, in forward
+    return (self.policy_head(x), self.value_head(x))
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ö	
+getitem_120relu_40node_relu_40"ReluJª
+	namespaceœ: atariU_architectures.AtariU_V0/value_head: torch.nn.modules.container.Sequential/value_head.2: torch.nn.modules.activation.ReLU/relu_40: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‹
+pkg.torch.onnx.fx_nodeq%relu_40 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_120,), kwargs = {})JK
+pkg.torch.onnx.name_scopes-['', 'value_head', 'value_head.2', 'relu_40']J÷
+pkg.torch.onnx.stack_traceØFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 69, in forward
+    return (self.policy_head(x), self.value_head(x))
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ô	
+relu_40
+val_255view_1node_view_1"Reshape*
+	allowzero J©
+	namespace›: atariU_architectures.AtariU_V0/value_head: torch.nn.modules.container.Sequential/value_head.3: torch.nn.modules.flatten.Flatten/view_1: aten.view.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.flatten.Flatten', 'aten.view.default']J
+pkg.torch.onnx.fx_nodeu%view_1 : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%relu_40, [1, 361]), kwargs = {})JJ
+pkg.torch.onnx.name_scopes,['', 'value_head', 'value_head.3', 'view_1']Jû
+pkg.torch.onnx.stack_traceÜFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 69, in forward
+    return (self.policy_head(x), self.value_head(x))
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\flatten.py", line 55, in forward
+    return input.flatten(self.start_dim, self.end_dim)
+è
+
+view_1
+value_head.4.weight
+value_head.4.biaslinear_1node_linear_1"Gemm*
+transA  *
+transB *
+alpha  €? *
+beta  €? J«
+	namespace: atariU_architectures.AtariU_V0/value_head: torch.nn.modules.container.Sequential/value_head.4: torch.nn.modules.linear.Linear/linear_1: aten.linear.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J·
+pkg.torch.onnx.fx_nodeœ%linear_1 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%view_1, %p_value_head_4_weight, %p_value_head_4_bias), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'value_head', 'value_head.4', 'linear_1']J÷
+pkg.torch.onnx.stack_traceØFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 69, in forward
+    return (self.policy_head(x), self.value_head(x))
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+Ð	
+linear_1relu_41node_relu_41"ReluJª
+	namespaceœ: atariU_architectures.AtariU_V0/value_head: torch.nn.modules.container.Sequential/value_head.5: torch.nn.modules.activation.ReLU/relu_41: aten.relu.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jˆ
+pkg.torch.onnx.fx_noden%relu_41 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%linear_1,), kwargs = {})JK
+pkg.torch.onnx.name_scopes-['', 'value_head', 'value_head.5', 'relu_41']J÷
+pkg.torch.onnx.stack_traceØFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 69, in forward
+    return (self.policy_head(x), self.value_head(x))
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ê
+
+relu_41
+value_head.6.weight
+value_head.6.biaslinear_2node_linear_2"Gemm*
+transA  *
+transB *
+alpha  €? *
+beta  €? J«
+	namespace: atariU_architectures.AtariU_V0/value_head: torch.nn.modules.container.Sequential/value_head.6: torch.nn.modules.linear.Linear/linear_2: aten.linear.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J¸
+pkg.torch.onnx.fx_node%linear_2 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%relu_41, %p_value_head_6_weight, %p_value_head_6_bias), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'value_head', 'value_head.6', 'linear_2']J÷
+pkg.torch.onnx.stack_traceØFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 69, in forward
+    return (self.policy_head(x), self.value_head(x))
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+°	
+linear_2value	node_tanh"TanhJ§
+	namespace™: atariU_architectures.AtariU_V0/value_head: torch.nn.modules.container.Sequential/value_head.7: torch.nn.modules.activation.Tanh/tanh: aten.tanh.defaultJ§
+pkg.torch.onnx.class_hierarchy„['atariU_architectures.AtariU_V0', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.Tanh', 'aten.tanh.default']J…
+pkg.torch.onnx.fx_nodek%tanh : [num_users=1] = call_function[target=torch.ops.aten.tanh.default](args = (%linear_2,), kwargs = {})JH
+pkg.torch.onnx.name_scopes*['', 'value_head', 'value_head.7', 'tanh']Jå
+pkg.torch.onnx.stack_traceÆFile "c:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\atariU_architectures.py", line 69, in forward
+    return (self.policy_head(x), self.value_head(x))
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\Anjney Lawaniya\Desktop\VSCODE\P\AtariU_and_EverythingRelated\AtariU\BRAIN\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 433, in forward
+    return torch.tanh(input)
+main_graph*i€Bconv_block.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset46504j
+length156672p*[€Bconv_block.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset0j
+length1024p*|€€B"partial_residual_blocks.0.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset1638400j
+length2359296p*m€B partial_residual_blocks.0.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset1024j
+length1024p*|€€B"partial_residual_blocks.0.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset3997696j
+length2359296p*m€B partial_residual_blocks.0.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset2048j
+length1024p*|€€B"partial_residual_blocks.1.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset6356992j
+length2359296p*m€B partial_residual_blocks.1.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset3072j
+length1024p*|€€B"partial_residual_blocks.1.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset8716288j
+length2359296p*m€B partial_residual_blocks.1.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset4096j
+length1024p*}€€B"partial_residual_blocks.2.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset11075584j
+length2359296p*m€B partial_residual_blocks.2.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset5120j
+length1024p*}€€B"partial_residual_blocks.2.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset13434880j
+length2359296p*m€B partial_residual_blocks.2.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset6144j
+length1024p*}€€B"partial_residual_blocks.3.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset15794176j
+length2359296p*m€B partial_residual_blocks.3.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset7168j
+length1024p*}€€B"partial_residual_blocks.3.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset18153472j
+length2359296p*m€B partial_residual_blocks.3.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset8192j
+length1024p*}€€B"partial_residual_blocks.4.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset20512768j
+length2359296p*m€B partial_residual_blocks.4.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset9216j
+length1024p*}€€B"partial_residual_blocks.4.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset22872064j
+length2359296p*n€B partial_residual_blocks.4.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset10240j
+length1024p*}€€B"partial_residual_blocks.5.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset25231360j
+length2359296p*n€B partial_residual_blocks.5.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset11264j
+length1024p*}€€B"partial_residual_blocks.5.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset27590656j
+length2359296p*n€B partial_residual_blocks.5.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset12288j
+length1024p*}€€B"partial_residual_blocks.6.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset29949952j
+length2359296p*n€B partial_residual_blocks.6.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset13312j
+length1024p*}€€B"partial_residual_blocks.6.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset32309248j
+length2359296p*n€B partial_residual_blocks.6.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset14336j
+length1024p*}€€B"partial_residual_blocks.7.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset34668544j
+length2359296p*n€B partial_residual_blocks.7.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset15360j
+length1024p*}€€B"partial_residual_blocks.7.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset37027840j
+length2359296p*n€B partial_residual_blocks.7.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset16384j
+length1024p*}€€B"partial_residual_blocks.8.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset39387136j
+length2359296p*n€B partial_residual_blocks.8.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset17408j
+length1024p*}€€B"partial_residual_blocks.8.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset41746432j
+length2359296p*n€B partial_residual_blocks.8.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset18432j
+length1024p*}€€B"partial_residual_blocks.9.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset44105728j
+length2359296p*n€B partial_residual_blocks.9.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset19456j
+length1024p*}€€B"partial_residual_blocks.9.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset46465024j
+length2359296p*n€B partial_residual_blocks.9.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset20480j
+length1024p*~€€B#partial_residual_blocks.10.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset48824320j
+length2359296p*o€B!partial_residual_blocks.10.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset21504j
+length1024p*~€€B#partial_residual_blocks.10.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset51183616j
+length2359296p*o€B!partial_residual_blocks.10.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset22528j
+length1024p*~€€B#partial_residual_blocks.11.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset53542912j
+length2359296p*o€B!partial_residual_blocks.11.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset23552j
+length1024p*~€€B#partial_residual_blocks.11.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset55902208j
+length2359296p*o€B!partial_residual_blocks.11.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset24576j
+length1024p*~€€B#partial_residual_blocks.12.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset58261504j
+length2359296p*o€B!partial_residual_blocks.12.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset25600j
+length1024p*~€€B#partial_residual_blocks.12.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset60620800j
+length2359296p*o€B!partial_residual_blocks.12.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset26624j
+length1024p*~€€B#partial_residual_blocks.13.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset62980096j
+length2359296p*o€B!partial_residual_blocks.13.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset27648j
+length1024p*~€€B#partial_residual_blocks.13.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset65339392j
+length2359296p*o€B!partial_residual_blocks.13.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset28672j
+length1024p*~€€B#partial_residual_blocks.14.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset67698688j
+length2359296p*o€B!partial_residual_blocks.14.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset29696j
+length1024p*~€€B#partial_residual_blocks.14.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset70057984j
+length2359296p*o€B!partial_residual_blocks.14.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset30720j
+length1024p*~€€B#partial_residual_blocks.15.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset72417280j
+length2359296p*o€B!partial_residual_blocks.15.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset31744j
+length1024p*~€€B#partial_residual_blocks.15.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset74776576j
+length2359296p*o€B!partial_residual_blocks.15.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset32768j
+length1024p*~€€B#partial_residual_blocks.16.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset77135872j
+length2359296p*o€B!partial_residual_blocks.16.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset33792j
+length1024p*~€€B#partial_residual_blocks.16.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset79495168j
+length2359296p*o€B!partial_residual_blocks.16.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset34816j
+length1024p*~€€B#partial_residual_blocks.17.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset81854464j
+length2359296p*o€B!partial_residual_blocks.17.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset35840j
+length1024p*~€€B#partial_residual_blocks.17.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset84213760j
+length2359296p*o€B!partial_residual_blocks.17.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset36864j
+length1024p*~€€B#partial_residual_blocks.18.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset86573056j
+length2359296p*o€B!partial_residual_blocks.18.0.biasj"
+locationAtariU_19x19.onnx.dataj
+offset37888j
+length1024p*~€€B#partial_residual_blocks.18.3.weightj"
+locationAtariU_19x19.onnx.dataj
+offset88932352j
+length2359296p*o€B!partial_residual_blocks.18.3.biasj"
+locationAtariU_19x19.onnx.dataj
+offset38912j
+length1024p*h€Bpolicy_head.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset44456j
+length2048p*"Bpolicy_head.0.biasJ¸?g$?*iêÒBpolicy_head.4.weightj"
+locationAtariU_19x19.onnx.dataj
+offset572840j
+length1045456p*`êBpolicy_head.4.biasj"
+locationAtariU_19x19.onnx.dataj
+offset43008j
+length1448p*g€Bvalue_head.0.weightj"
+locationAtariU_19x19.onnx.dataj
+offset39936j
+length1024p*Bvalue_head.0.biasJ(>%?*g€éBvalue_head.4.weightj"
+locationAtariU_19x19.onnx.dataj
+offset203176j
+length369664p*_€Bvalue_head.4.biasj"
+locationAtariU_19x19.onnx.dataj
+offset40960j
+length1024p*c€Bvalue_head.6.weightj"
+locationAtariU_19x19.onnx.dataj
+offset41984j
+length1024p*Bvalue_head.6.biasJ15„<*Bval_245J       Ò      *Bval_255J       i      ZË
+input_19x19
+
+
+
+
+"=
+/pkg.torch.export.graph_signature.InputSpec.kind
+USER_INPUT"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"&
+!pkg.torch.onnx.original_node_namexb‡
+policy
+	
+
+ê"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"+
+!pkg.torch.onnx.original_node_namelinearbƒ
+value
+
+
+"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT")
+!pkg.torch.onnx.original_node_nametanhj.
+conv_block.0.weight
+
+€
+
+
+j 
+conv_block.0.bias
+	
+€j>
+"partial_residual_blocks.0.0.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.0.0.bias
+	
+€j>
+"partial_residual_blocks.0.3.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.0.3.bias
+	
+€j>
+"partial_residual_blocks.1.0.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.1.0.bias
+	
+€j>
+"partial_residual_blocks.1.3.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.1.3.bias
+	
+€j>
+"partial_residual_blocks.2.0.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.2.0.bias
+	
+€j>
+"partial_residual_blocks.2.3.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.2.3.bias
+	
+€j>
+"partial_residual_blocks.3.0.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.3.0.bias
+	
+€j>
+"partial_residual_blocks.3.3.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.3.3.bias
+	
+€j>
+"partial_residual_blocks.4.0.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.4.0.bias
+	
+€j>
+"partial_residual_blocks.4.3.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.4.3.bias
+	
+€j>
+"partial_residual_blocks.5.0.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.5.0.bias
+	
+€j>
+"partial_residual_blocks.5.3.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.5.3.bias
+	
+€j>
+"partial_residual_blocks.6.0.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.6.0.bias
+	
+€j>
+"partial_residual_blocks.6.3.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.6.3.bias
+	
+€j>
+"partial_residual_blocks.7.0.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.7.0.bias
+	
+€j>
+"partial_residual_blocks.7.3.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.7.3.bias
+	
+€j>
+"partial_residual_blocks.8.0.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.8.0.bias
+	
+€j>
+"partial_residual_blocks.8.3.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.8.3.bias
+	
+€j>
+"partial_residual_blocks.9.0.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.9.0.bias
+	
+€j>
+"partial_residual_blocks.9.3.weight
+
+€
+€
+
+j/
+ partial_residual_blocks.9.3.bias
+	
+€j?
+#partial_residual_blocks.10.0.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.10.0.bias
+	
+€j?
+#partial_residual_blocks.10.3.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.10.3.bias
+	
+€j?
+#partial_residual_blocks.11.0.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.11.0.bias
+	
+€j?
+#partial_residual_blocks.11.3.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.11.3.bias
+	
+€j?
+#partial_residual_blocks.12.0.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.12.0.bias
+	
+€j?
+#partial_residual_blocks.12.3.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.12.3.bias
+	
+€j?
+#partial_residual_blocks.13.0.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.13.0.bias
+	
+€j?
+#partial_residual_blocks.13.3.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.13.3.bias
+	
+€j?
+#partial_residual_blocks.14.0.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.14.0.bias
+	
+€j?
+#partial_residual_blocks.14.3.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.14.3.bias
+	
+€j?
+#partial_residual_blocks.15.0.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.15.0.bias
+	
+€j?
+#partial_residual_blocks.15.3.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.15.3.bias
+	
+€j?
+#partial_residual_blocks.16.0.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.16.0.bias
+	
+€j?
+#partial_residual_blocks.16.3.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.16.3.bias
+	
+€j?
+#partial_residual_blocks.17.0.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.17.0.bias
+	
+€j?
+#partial_residual_blocks.17.3.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.17.3.bias
+	
+€j?
+#partial_residual_blocks.18.0.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.18.0.bias
+	
+€j?
+#partial_residual_blocks.18.3.weight
+
+€
+€
+
+j0
+!partial_residual_blocks.18.3.bias
+	
+€j/
+policy_head.0.weight
+
+
+€
+
+j 
+policy_head.0.bias
+
+
+jâ
+policy_head.4.weight
+
+
+ê
+Ò"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone";
+!pkg.torch.onnx.original_node_namep_policy_head_4_weightjÙ
+policy_head.4.bias
+	
+ê"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"9
+!pkg.torch.onnx.original_node_namep_policy_head_4_biasj.
+value_head.0.weight
+
+
+€
+
+j
+value_head.0.bias
+
+
+jà
+value_head.4.weight
+
+
+€
+é"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone":
+!pkg.torch.onnx.original_node_namep_value_head_4_weightj×
+value_head.4.bias
+	
+€"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"8
+!pkg.torch.onnx.original_node_namep_value_head_4_biasjß
+value_head.6.weight
+	
+
+€"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone":
+!pkg.torch.onnx.original_node_namep_value_head_6_weightjÖ
+value_head.6.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"8
+!pkg.torch.onnx.original_node_namep_value_head_6_biasjU
+val_245
+
+
+">
+$pkg.onnxscript.optimizer.folded_from['val_243', 'val_244']jU
+val_255
+
+
+">
+$pkg.onnxscript.optimizer.folded_from['val_253', 'val_254']j"
+getitem
+
+
+€
+
+j
+relu
+
+
+€
+
+j$
+	getitem_3
+
+
+€
+
+j!
+relu_1
+
+
+€
+
+j$
+	getitem_6
+
+
+€
+
+j
+add
+
+
+€
+
+j!
+relu_2
+
+
+€
+
+j$
+	getitem_9
+
+
+€
+
+j!
+relu_3
+
+
+€
+
+j%
+
+getitem_12
+
+
+€
+
+j 
+add_1
+
+
+€
+
+j!
+relu_4
+
+
+€
+
+j%
+
+getitem_15
+
+
+€
+
+j!
+relu_5
+
+
+€
+
+j%
+
+getitem_18
+
+
+€
+
+j 
+add_2
+
+
+€
+
+j!
+relu_6
+
+
+€
+
+j%
+
+getitem_21
+
+
+€
+
+j!
+relu_7
+
+
+€
+
+j%
+
+getitem_24
+
+
+€
+
+j 
+add_3
+
+
+€
+
+j!
+relu_8
+
+
+€
+
+j%
+
+getitem_27
+
+
+€
+
+j!
+relu_9
+
+
+€
+
+j%
+
+getitem_30
+
+
+€
+
+j 
+add_4
+
+
+€
+
+j"
+relu_10
+
+
+€
+
+j%
+
+getitem_33
+
+
+€
+
+j"
+relu_11
+
+
+€
+
+j%
+
+getitem_36
+
+
+€
+
+j 
+add_5
+
+
+€
+
+j"
+relu_12
+
+
+€
+
+j%
+
+getitem_39
+
+
+€
+
+j"
+relu_13
+
+
+€
+
+j%
+
+getitem_42
+
+
+€
+
+j 
+add_6
+
+
+€
+
+j"
+relu_14
+
+
+€
+
+j%
+
+getitem_45
+
+
+€
+
+j"
+relu_15
+
+
+€
+
+j%
+
+getitem_48
+
+
+€
+
+j 
+add_7
+
+
+€
+
+j"
+relu_16
+
+
+€
+
+j%
+
+getitem_51
+
+
+€
+
+j"
+relu_17
+
+
+€
+
+j%
+
+getitem_54
+
+
+€
+
+j 
+add_8
+
+
+€
+
+j"
+relu_18
+
+
+€
+
+j%
+
+getitem_57
+
+
+€
+
+j"
+relu_19
+
+
+€
+
+j%
+
+getitem_60
+
+
+€
+
+j 
+add_9
+
+
+€
+
+j"
+relu_20
+
+
+€
+
+j%
+
+getitem_63
+
+
+€
+
+j"
+relu_21
+
+
+€
+
+j%
+
+getitem_66
+
+
+€
+
+j!
+add_10
+
+
+€
+
+j"
+relu_22
+
+
+€
+
+j%
+
+getitem_69
+
+
+€
+
+j"
+relu_23
+
+
+€
+
+j%
+
+getitem_72
+
+
+€
+
+j!
+add_11
+
+
+€
+
+j"
+relu_24
+
+
+€
+
+j%
+
+getitem_75
+
+
+€
+
+j"
+relu_25
+
+
+€
+
+j%
+
+getitem_78
+
+
+€
+
+j!
+add_12
+
+
+€
+
+j"
+relu_26
+
+
+€
+
+j%
+
+getitem_81
+
+
+€
+
+j"
+relu_27
+
+
+€
+
+j%
+
+getitem_84
+
+
+€
+
+j!
+add_13
+
+
+€
+
+j"
+relu_28
+
+
+€
+
+j%
+
+getitem_87
+
+
+€
+
+j"
+relu_29
+
+
+€
+
+j%
+
+getitem_90
+
+
+€
+
+j!
+add_14
+
+
+€
+
+j"
+relu_30
+
+
+€
+
+j%
+
+getitem_93
+
+
+€
+
+j"
+relu_31
+
+
+€
+
+j%
+
+getitem_96
+
+
+€
+
+j!
+add_15
+
+
+€
+
+j"
+relu_32
+
+
+€
+
+j%
+
+getitem_99
+
+
+€
+
+j"
+relu_33
+
+
+€
+
+j&
+getitem_102
+
+
+€
+
+j!
+add_16
+
+
+€
+
+j"
+relu_34
+
+
+€
+
+j&
+getitem_105
+
+
+€
+
+j"
+relu_35
+
+
+€
+
+j&
+getitem_108
+
+
+€
+
+j!
+add_17
+
+
+€
+
+j"
+relu_36
+
+
+€
+
+j&
+getitem_111
+
+
+€
+
+j"
+relu_37
+
+
+€
+
+j&
+getitem_114
+
+
+€
+
+j!
+add_18
+
+
+€
+
+j"
+relu_38
+
+
+€
+
+j%
+getitem_117
+
+
+
+
+j!
+relu_39
+
+
+
+
+j
+view
+	
+
+Òj%
+getitem_120
+
+
+
+
+j!
+relu_40
+
+
+
+
+j
+view_1
+	
+
+éj
+linear_1
+	
+
+€j
+relu_41
+	
+
+€j
+linear_2
+
+
+‚Êè
+0pkg.torch.export.ExportedProgram.graph_signature”è
+# inputs
+p_conv_block_0_weight: PARAMETER target='conv_block.0.weight'
+p_conv_block_0_bias: PARAMETER target='conv_block.0.bias'
+p_conv_block_1_weight: PARAMETER target='conv_block.1.weight'
+p_conv_block_1_bias: PARAMETER target='conv_block.1.bias'
+p_partial_residual_blocks_0_0_weight: PARAMETER target='partial_residual_blocks.0.0.weight'
+p_partial_residual_blocks_0_0_bias: PARAMETER target='partial_residual_blocks.0.0.bias'
+p_partial_residual_blocks_0_1_weight: PARAMETER target='partial_residual_blocks.0.1.weight'
+p_partial_residual_blocks_0_1_bias: PARAMETER target='partial_residual_blocks.0.1.bias'
+p_partial_residual_blocks_0_3_weight: PARAMETER target='partial_residual_blocks.0.3.weight'
+p_partial_residual_blocks_0_3_bias: PARAMETER target='partial_residual_blocks.0.3.bias'
+p_partial_residual_blocks_0_4_weight: PARAMETER target='partial_residual_blocks.0.4.weight'
+p_partial_residual_blocks_0_4_bias: PARAMETER target='partial_residual_blocks.0.4.bias'
+p_partial_residual_blocks_1_0_weight: PARAMETER target='partial_residual_blocks.1.0.weight'
+p_partial_residual_blocks_1_0_bias: PARAMETER target='partial_residual_blocks.1.0.bias'
+p_partial_residual_blocks_1_1_weight: PARAMETER target='partial_residual_blocks.1.1.weight'
+p_partial_residual_blocks_1_1_bias: PARAMETER target='partial_residual_blocks.1.1.bias'
+p_partial_residual_blocks_1_3_weight: PARAMETER target='partial_residual_blocks.1.3.weight'
+p_partial_residual_blocks_1_3_bias: PARAMETER target='partial_residual_blocks.1.3.bias'
+p_partial_residual_blocks_1_4_weight: PARAMETER target='partial_residual_blocks.1.4.weight'
+p_partial_residual_blocks_1_4_bias: PARAMETER target='partial_residual_blocks.1.4.bias'
+p_partial_residual_blocks_2_0_weight: PARAMETER target='partial_residual_blocks.2.0.weight'
+p_partial_residual_blocks_2_0_bias: PARAMETER target='partial_residual_blocks.2.0.bias'
+p_partial_residual_blocks_2_1_weight: PARAMETER target='partial_residual_blocks.2.1.weight'
+p_partial_residual_blocks_2_1_bias: PARAMETER target='partial_residual_blocks.2.1.bias'
+p_partial_residual_blocks_2_3_weight: PARAMETER target='partial_residual_blocks.2.3.weight'
+p_partial_residual_blocks_2_3_bias: PARAMETER target='partial_residual_blocks.2.3.bias'
+p_partial_residual_blocks_2_4_weight: PARAMETER target='partial_residual_blocks.2.4.weight'
+p_partial_residual_blocks_2_4_bias: PARAMETER target='partial_residual_blocks.2.4.bias'
+p_partial_residual_blocks_3_0_weight: PARAMETER target='partial_residual_blocks.3.0.weight'
+p_partial_residual_blocks_3_0_bias: PARAMETER target='partial_residual_blocks.3.0.bias'
+p_partial_residual_blocks_3_1_weight: PARAMETER target='partial_residual_blocks.3.1.weight'
+p_partial_residual_blocks_3_1_bias: PARAMETER target='partial_residual_blocks.3.1.bias'
+p_partial_residual_blocks_3_3_weight: PARAMETER target='partial_residual_blocks.3.3.weight'
+p_partial_residual_blocks_3_3_bias: PARAMETER target='partial_residual_blocks.3.3.bias'
+p_partial_residual_blocks_3_4_weight: PARAMETER target='partial_residual_blocks.3.4.weight'
+p_partial_residual_blocks_3_4_bias: PARAMETER target='partial_residual_blocks.3.4.bias'
+p_partial_residual_blocks_4_0_weight: PARAMETER target='partial_residual_blocks.4.0.weight'
+p_partial_residual_blocks_4_0_bias: PARAMETER target='partial_residual_blocks.4.0.bias'
+p_partial_residual_blocks_4_1_weight: PARAMETER target='partial_residual_blocks.4.1.weight'
+p_partial_residual_blocks_4_1_bias: PARAMETER target='partial_residual_blocks.4.1.bias'
+p_partial_residual_blocks_4_3_weight: PARAMETER target='partial_residual_blocks.4.3.weight'
+p_partial_residual_blocks_4_3_bias: PARAMETER target='partial_residual_blocks.4.3.bias'
+p_partial_residual_blocks_4_4_weight: PARAMETER target='partial_residual_blocks.4.4.weight'
+p_partial_residual_blocks_4_4_bias: PARAMETER target='partial_residual_blocks.4.4.bias'
+p_partial_residual_blocks_5_0_weight: PARAMETER target='partial_residual_blocks.5.0.weight'
+p_partial_residual_blocks_5_0_bias: PARAMETER target='partial_residual_blocks.5.0.bias'
+p_partial_residual_blocks_5_1_weight: PARAMETER target='partial_residual_blocks.5.1.weight'
+p_partial_residual_blocks_5_1_bias: PARAMETER target='partial_residual_blocks.5.1.bias'
+p_partial_residual_blocks_5_3_weight: PARAMETER target='partial_residual_blocks.5.3.weight'
+p_partial_residual_blocks_5_3_bias: PARAMETER target='partial_residual_blocks.5.3.bias'
+p_partial_residual_blocks_5_4_weight: PARAMETER target='partial_residual_blocks.5.4.weight'
+p_partial_residual_blocks_5_4_bias: PARAMETER target='partial_residual_blocks.5.4.bias'
+p_partial_residual_blocks_6_0_weight: PARAMETER target='partial_residual_blocks.6.0.weight'
+p_partial_residual_blocks_6_0_bias: PARAMETER target='partial_residual_blocks.6.0.bias'
+p_partial_residual_blocks_6_1_weight: PARAMETER target='partial_residual_blocks.6.1.weight'
+p_partial_residual_blocks_6_1_bias: PARAMETER target='partial_residual_blocks.6.1.bias'
+p_partial_residual_blocks_6_3_weight: PARAMETER target='partial_residual_blocks.6.3.weight'
+p_partial_residual_blocks_6_3_bias: PARAMETER target='partial_residual_blocks.6.3.bias'
+p_partial_residual_blocks_6_4_weight: PARAMETER target='partial_residual_blocks.6.4.weight'
+p_partial_residual_blocks_6_4_bias: PARAMETER target='partial_residual_blocks.6.4.bias'
+p_partial_residual_blocks_7_0_weight: PARAMETER target='partial_residual_blocks.7.0.weight'
+p_partial_residual_blocks_7_0_bias: PARAMETER target='partial_residual_blocks.7.0.bias'
+p_partial_residual_blocks_7_1_weight: PARAMETER target='partial_residual_blocks.7.1.weight'
+p_partial_residual_blocks_7_1_bias: PARAMETER target='partial_residual_blocks.7.1.bias'
+p_partial_residual_blocks_7_3_weight: PARAMETER target='partial_residual_blocks.7.3.weight'
+p_partial_residual_blocks_7_3_bias: PARAMETER target='partial_residual_blocks.7.3.bias'
+p_partial_residual_blocks_7_4_weight: PARAMETER target='partial_residual_blocks.7.4.weight'
+p_partial_residual_blocks_7_4_bias: PARAMETER target='partial_residual_blocks.7.4.bias'
+p_partial_residual_blocks_8_0_weight: PARAMETER target='partial_residual_blocks.8.0.weight'
+p_partial_residual_blocks_8_0_bias: PARAMETER target='partial_residual_blocks.8.0.bias'
+p_partial_residual_blocks_8_1_weight: PARAMETER target='partial_residual_blocks.8.1.weight'
+p_partial_residual_blocks_8_1_bias: PARAMETER target='partial_residual_blocks.8.1.bias'
+p_partial_residual_blocks_8_3_weight: PARAMETER target='partial_residual_blocks.8.3.weight'
+p_partial_residual_blocks_8_3_bias: PARAMETER target='partial_residual_blocks.8.3.bias'
+p_partial_residual_blocks_8_4_weight: PARAMETER target='partial_residual_blocks.8.4.weight'
+p_partial_residual_blocks_8_4_bias: PARAMETER target='partial_residual_blocks.8.4.bias'
+p_partial_residual_blocks_9_0_weight: PARAMETER target='partial_residual_blocks.9.0.weight'
+p_partial_residual_blocks_9_0_bias: PARAMETER target='partial_residual_blocks.9.0.bias'
+p_partial_residual_blocks_9_1_weight: PARAMETER target='partial_residual_blocks.9.1.weight'
+p_partial_residual_blocks_9_1_bias: PARAMETER target='partial_residual_blocks.9.1.bias'
+p_partial_residual_blocks_9_3_weight: PARAMETER target='partial_residual_blocks.9.3.weight'
+p_partial_residual_blocks_9_3_bias: PARAMETER target='partial_residual_blocks.9.3.bias'
+p_partial_residual_blocks_9_4_weight: PARAMETER target='partial_residual_blocks.9.4.weight'
+p_partial_residual_blocks_9_4_bias: PARAMETER target='partial_residual_blocks.9.4.bias'
+p_partial_residual_blocks_10_0_weight: PARAMETER target='partial_residual_blocks.10.0.weight'
+p_partial_residual_blocks_10_0_bias: PARAMETER target='partial_residual_blocks.10.0.bias'
+p_partial_residual_blocks_10_1_weight: PARAMETER target='partial_residual_blocks.10.1.weight'
+p_partial_residual_blocks_10_1_bias: PARAMETER target='partial_residual_blocks.10.1.bias'
+p_partial_residual_blocks_10_3_weight: PARAMETER target='partial_residual_blocks.10.3.weight'
+p_partial_residual_blocks_10_3_bias: PARAMETER target='partial_residual_blocks.10.3.bias'
+p_partial_residual_blocks_10_4_weight: PARAMETER target='partial_residual_blocks.10.4.weight'
+p_partial_residual_blocks_10_4_bias: PARAMETER target='partial_residual_blocks.10.4.bias'
+p_partial_residual_blocks_11_0_weight: PARAMETER target='partial_residual_blocks.11.0.weight'
+p_partial_residual_blocks_11_0_bias: PARAMETER target='partial_residual_blocks.11.0.bias'
+p_partial_residual_blocks_11_1_weight: PARAMETER target='partial_residual_blocks.11.1.weight'
+p_partial_residual_blocks_11_1_bias: PARAMETER target='partial_residual_blocks.11.1.bias'
+p_partial_residual_blocks_11_3_weight: PARAMETER target='partial_residual_blocks.11.3.weight'
+p_partial_residual_blocks_11_3_bias: PARAMETER target='partial_residual_blocks.11.3.bias'
+p_partial_residual_blocks_11_4_weight: PARAMETER target='partial_residual_blocks.11.4.weight'
+p_partial_residual_blocks_11_4_bias: PARAMETER target='partial_residual_blocks.11.4.bias'
+p_partial_residual_blocks_12_0_weight: PARAMETER target='partial_residual_blocks.12.0.weight'
+p_partial_residual_blocks_12_0_bias: PARAMETER target='partial_residual_blocks.12.0.bias'
+p_partial_residual_blocks_12_1_weight: PARAMETER target='partial_residual_blocks.12.1.weight'
+p_partial_residual_blocks_12_1_bias: PARAMETER target='partial_residual_blocks.12.1.bias'
+p_partial_residual_blocks_12_3_weight: PARAMETER target='partial_residual_blocks.12.3.weight'
+p_partial_residual_blocks_12_3_bias: PARAMETER target='partial_residual_blocks.12.3.bias'
+p_partial_residual_blocks_12_4_weight: PARAMETER target='partial_residual_blocks.12.4.weight'
+p_partial_residual_blocks_12_4_bias: PARAMETER target='partial_residual_blocks.12.4.bias'
+p_partial_residual_blocks_13_0_weight: PARAMETER target='partial_residual_blocks.13.0.weight'
+p_partial_residual_blocks_13_0_bias: PARAMETER target='partial_residual_blocks.13.0.bias'
+p_partial_residual_blocks_13_1_weight: PARAMETER target='partial_residual_blocks.13.1.weight'
+p_partial_residual_blocks_13_1_bias: PARAMETER target='partial_residual_blocks.13.1.bias'
+p_partial_residual_blocks_13_3_weight: PARAMETER target='partial_residual_blocks.13.3.weight'
+p_partial_residual_blocks_13_3_bias: PARAMETER target='partial_residual_blocks.13.3.bias'
+p_partial_residual_blocks_13_4_weight: PARAMETER target='partial_residual_blocks.13.4.weight'
+p_partial_residual_blocks_13_4_bias: PARAMETER target='partial_residual_blocks.13.4.bias'
+p_partial_residual_blocks_14_0_weight: PARAMETER target='partial_residual_blocks.14.0.weight'
+p_partial_residual_blocks_14_0_bias: PARAMETER target='partial_residual_blocks.14.0.bias'
+p_partial_residual_blocks_14_1_weight: PARAMETER target='partial_residual_blocks.14.1.weight'
+p_partial_residual_blocks_14_1_bias: PARAMETER target='partial_residual_blocks.14.1.bias'
+p_partial_residual_blocks_14_3_weight: PARAMETER target='partial_residual_blocks.14.3.weight'
+p_partial_residual_blocks_14_3_bias: PARAMETER target='partial_residual_blocks.14.3.bias'
+p_partial_residual_blocks_14_4_weight: PARAMETER target='partial_residual_blocks.14.4.weight'
+p_partial_residual_blocks_14_4_bias: PARAMETER target='partial_residual_blocks.14.4.bias'
+p_partial_residual_blocks_15_0_weight: PARAMETER target='partial_residual_blocks.15.0.weight'
+p_partial_residual_blocks_15_0_bias: PARAMETER target='partial_residual_blocks.15.0.bias'
+p_partial_residual_blocks_15_1_weight: PARAMETER target='partial_residual_blocks.15.1.weight'
+p_partial_residual_blocks_15_1_bias: PARAMETER target='partial_residual_blocks.15.1.bias'
+p_partial_residual_blocks_15_3_weight: PARAMETER target='partial_residual_blocks.15.3.weight'
+p_partial_residual_blocks_15_3_bias: PARAMETER target='partial_residual_blocks.15.3.bias'
+p_partial_residual_blocks_15_4_weight: PARAMETER target='partial_residual_blocks.15.4.weight'
+p_partial_residual_blocks_15_4_bias: PARAMETER target='partial_residual_blocks.15.4.bias'
+p_partial_residual_blocks_16_0_weight: PARAMETER target='partial_residual_blocks.16.0.weight'
+p_partial_residual_blocks_16_0_bias: PARAMETER target='partial_residual_blocks.16.0.bias'
+p_partial_residual_blocks_16_1_weight: PARAMETER target='partial_residual_blocks.16.1.weight'
+p_partial_residual_blocks_16_1_bias: PARAMETER target='partial_residual_blocks.16.1.bias'
+p_partial_residual_blocks_16_3_weight: PARAMETER target='partial_residual_blocks.16.3.weight'
+p_partial_residual_blocks_16_3_bias: PARAMETER target='partial_residual_blocks.16.3.bias'
+p_partial_residual_blocks_16_4_weight: PARAMETER target='partial_residual_blocks.16.4.weight'
+p_partial_residual_blocks_16_4_bias: PARAMETER target='partial_residual_blocks.16.4.bias'
+p_partial_residual_blocks_17_0_weight: PARAMETER target='partial_residual_blocks.17.0.weight'
+p_partial_residual_blocks_17_0_bias: PARAMETER target='partial_residual_blocks.17.0.bias'
+p_partial_residual_blocks_17_1_weight: PARAMETER target='partial_residual_blocks.17.1.weight'
+p_partial_residual_blocks_17_1_bias: PARAMETER target='partial_residual_blocks.17.1.bias'
+p_partial_residual_blocks_17_3_weight: PARAMETER target='partial_residual_blocks.17.3.weight'
+p_partial_residual_blocks_17_3_bias: PARAMETER target='partial_residual_blocks.17.3.bias'
+p_partial_residual_blocks_17_4_weight: PARAMETER target='partial_residual_blocks.17.4.weight'
+p_partial_residual_blocks_17_4_bias: PARAMETER target='partial_residual_blocks.17.4.bias'
+p_partial_residual_blocks_18_0_weight: PARAMETER target='partial_residual_blocks.18.0.weight'
+p_partial_residual_blocks_18_0_bias: PARAMETER target='partial_residual_blocks.18.0.bias'
+p_partial_residual_blocks_18_1_weight: PARAMETER target='partial_residual_blocks.18.1.weight'
+p_partial_residual_blocks_18_1_bias: PARAMETER target='partial_residual_blocks.18.1.bias'
+p_partial_residual_blocks_18_3_weight: PARAMETER target='partial_residual_blocks.18.3.weight'
+p_partial_residual_blocks_18_3_bias: PARAMETER target='partial_residual_blocks.18.3.bias'
+p_partial_residual_blocks_18_4_weight: PARAMETER target='partial_residual_blocks.18.4.weight'
+p_partial_residual_blocks_18_4_bias: PARAMETER target='partial_residual_blocks.18.4.bias'
+p_policy_head_0_weight: PARAMETER target='policy_head.0.weight'
+p_policy_head_0_bias: PARAMETER target='policy_head.0.bias'
+p_policy_head_1_weight: PARAMETER target='policy_head.1.weight'
+p_policy_head_1_bias: PARAMETER target='policy_head.1.bias'
+p_policy_head_4_weight: PARAMETER target='policy_head.4.weight'
+p_policy_head_4_bias: PARAMETER target='policy_head.4.bias'
+p_value_head_0_weight: PARAMETER target='value_head.0.weight'
+p_value_head_0_bias: PARAMETER target='value_head.0.bias'
+p_value_head_1_weight: PARAMETER target='value_head.1.weight'
+p_value_head_1_bias: PARAMETER target='value_head.1.bias'
+p_value_head_4_weight: PARAMETER target='value_head.4.weight'
+p_value_head_4_bias: PARAMETER target='value_head.4.bias'
+p_value_head_6_weight: PARAMETER target='value_head.6.weight'
+p_value_head_6_bias: PARAMETER target='value_head.6.bias'
+b_conv_block_1_running_mean: BUFFER target='conv_block.1.running_mean' persistent=True
+b_conv_block_1_running_var: BUFFER target='conv_block.1.running_var' persistent=True
+b_conv_block_1_num_batches_tracked: BUFFER target='conv_block.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_0_1_running_mean: BUFFER target='partial_residual_blocks.0.1.running_mean' persistent=True
+b_partial_residual_blocks_0_1_running_var: BUFFER target='partial_residual_blocks.0.1.running_var' persistent=True
+b_partial_residual_blocks_0_1_num_batches_tracked: BUFFER target='partial_residual_blocks.0.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_0_4_running_mean: BUFFER target='partial_residual_blocks.0.4.running_mean' persistent=True
+b_partial_residual_blocks_0_4_running_var: BUFFER target='partial_residual_blocks.0.4.running_var' persistent=True
+b_partial_residual_blocks_0_4_num_batches_tracked: BUFFER target='partial_residual_blocks.0.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_1_1_running_mean: BUFFER target='partial_residual_blocks.1.1.running_mean' persistent=True
+b_partial_residual_blocks_1_1_running_var: BUFFER target='partial_residual_blocks.1.1.running_var' persistent=True
+b_partial_residual_blocks_1_1_num_batches_tracked: BUFFER target='partial_residual_blocks.1.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_1_4_running_mean: BUFFER target='partial_residual_blocks.1.4.running_mean' persistent=True
+b_partial_residual_blocks_1_4_running_var: BUFFER target='partial_residual_blocks.1.4.running_var' persistent=True
+b_partial_residual_blocks_1_4_num_batches_tracked: BUFFER target='partial_residual_blocks.1.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_2_1_running_mean: BUFFER target='partial_residual_blocks.2.1.running_mean' persistent=True
+b_partial_residual_blocks_2_1_running_var: BUFFER target='partial_residual_blocks.2.1.running_var' persistent=True
+b_partial_residual_blocks_2_1_num_batches_tracked: BUFFER target='partial_residual_blocks.2.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_2_4_running_mean: BUFFER target='partial_residual_blocks.2.4.running_mean' persistent=True
+b_partial_residual_blocks_2_4_running_var: BUFFER target='partial_residual_blocks.2.4.running_var' persistent=True
+b_partial_residual_blocks_2_4_num_batches_tracked: BUFFER target='partial_residual_blocks.2.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_3_1_running_mean: BUFFER target='partial_residual_blocks.3.1.running_mean' persistent=True
+b_partial_residual_blocks_3_1_running_var: BUFFER target='partial_residual_blocks.3.1.running_var' persistent=True
+b_partial_residual_blocks_3_1_num_batches_tracked: BUFFER target='partial_residual_blocks.3.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_3_4_running_mean: BUFFER target='partial_residual_blocks.3.4.running_mean' persistent=True
+b_partial_residual_blocks_3_4_running_var: BUFFER target='partial_residual_blocks.3.4.running_var' persistent=True
+b_partial_residual_blocks_3_4_num_batches_tracked: BUFFER target='partial_residual_blocks.3.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_4_1_running_mean: BUFFER target='partial_residual_blocks.4.1.running_mean' persistent=True
+b_partial_residual_blocks_4_1_running_var: BUFFER target='partial_residual_blocks.4.1.running_var' persistent=True
+b_partial_residual_blocks_4_1_num_batches_tracked: BUFFER target='partial_residual_blocks.4.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_4_4_running_mean: BUFFER target='partial_residual_blocks.4.4.running_mean' persistent=True
+b_partial_residual_blocks_4_4_running_var: BUFFER target='partial_residual_blocks.4.4.running_var' persistent=True
+b_partial_residual_blocks_4_4_num_batches_tracked: BUFFER target='partial_residual_blocks.4.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_5_1_running_mean: BUFFER target='partial_residual_blocks.5.1.running_mean' persistent=True
+b_partial_residual_blocks_5_1_running_var: BUFFER target='partial_residual_blocks.5.1.running_var' persistent=True
+b_partial_residual_blocks_5_1_num_batches_tracked: BUFFER target='partial_residual_blocks.5.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_5_4_running_mean: BUFFER target='partial_residual_blocks.5.4.running_mean' persistent=True
+b_partial_residual_blocks_5_4_running_var: BUFFER target='partial_residual_blocks.5.4.running_var' persistent=True
+b_partial_residual_blocks_5_4_num_batches_tracked: BUFFER target='partial_residual_blocks.5.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_6_1_running_mean: BUFFER target='partial_residual_blocks.6.1.running_mean' persistent=True
+b_partial_residual_blocks_6_1_running_var: BUFFER target='partial_residual_blocks.6.1.running_var' persistent=True
+b_partial_residual_blocks_6_1_num_batches_tracked: BUFFER target='partial_residual_blocks.6.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_6_4_running_mean: BUFFER target='partial_residual_blocks.6.4.running_mean' persistent=True
+b_partial_residual_blocks_6_4_running_var: BUFFER target='partial_residual_blocks.6.4.running_var' persistent=True
+b_partial_residual_blocks_6_4_num_batches_tracked: BUFFER target='partial_residual_blocks.6.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_7_1_running_mean: BUFFER target='partial_residual_blocks.7.1.running_mean' persistent=True
+b_partial_residual_blocks_7_1_running_var: BUFFER target='partial_residual_blocks.7.1.running_var' persistent=True
+b_partial_residual_blocks_7_1_num_batches_tracked: BUFFER target='partial_residual_blocks.7.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_7_4_running_mean: BUFFER target='partial_residual_blocks.7.4.running_mean' persistent=True
+b_partial_residual_blocks_7_4_running_var: BUFFER target='partial_residual_blocks.7.4.running_var' persistent=True
+b_partial_residual_blocks_7_4_num_batches_tracked: BUFFER target='partial_residual_blocks.7.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_8_1_running_mean: BUFFER target='partial_residual_blocks.8.1.running_mean' persistent=True
+b_partial_residual_blocks_8_1_running_var: BUFFER target='partial_residual_blocks.8.1.running_var' persistent=True
+b_partial_residual_blocks_8_1_num_batches_tracked: BUFFER target='partial_residual_blocks.8.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_8_4_running_mean: BUFFER target='partial_residual_blocks.8.4.running_mean' persistent=True
+b_partial_residual_blocks_8_4_running_var: BUFFER target='partial_residual_blocks.8.4.running_var' persistent=True
+b_partial_residual_blocks_8_4_num_batches_tracked: BUFFER target='partial_residual_blocks.8.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_9_1_running_mean: BUFFER target='partial_residual_blocks.9.1.running_mean' persistent=True
+b_partial_residual_blocks_9_1_running_var: BUFFER target='partial_residual_blocks.9.1.running_var' persistent=True
+b_partial_residual_blocks_9_1_num_batches_tracked: BUFFER target='partial_residual_blocks.9.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_9_4_running_mean: BUFFER target='partial_residual_blocks.9.4.running_mean' persistent=True
+b_partial_residual_blocks_9_4_running_var: BUFFER target='partial_residual_blocks.9.4.running_var' persistent=True
+b_partial_residual_blocks_9_4_num_batches_tracked: BUFFER target='partial_residual_blocks.9.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_10_1_running_mean: BUFFER target='partial_residual_blocks.10.1.running_mean' persistent=True
+b_partial_residual_blocks_10_1_running_var: BUFFER target='partial_residual_blocks.10.1.running_var' persistent=True
+b_partial_residual_blocks_10_1_num_batches_tracked: BUFFER target='partial_residual_blocks.10.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_10_4_running_mean: BUFFER target='partial_residual_blocks.10.4.running_mean' persistent=True
+b_partial_residual_blocks_10_4_running_var: BUFFER target='partial_residual_blocks.10.4.running_var' persistent=True
+b_partial_residual_blocks_10_4_num_batches_tracked: BUFFER target='partial_residual_blocks.10.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_11_1_running_mean: BUFFER target='partial_residual_blocks.11.1.running_mean' persistent=True
+b_partial_residual_blocks_11_1_running_var: BUFFER target='partial_residual_blocks.11.1.running_var' persistent=True
+b_partial_residual_blocks_11_1_num_batches_tracked: BUFFER target='partial_residual_blocks.11.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_11_4_running_mean: BUFFER target='partial_residual_blocks.11.4.running_mean' persistent=True
+b_partial_residual_blocks_11_4_running_var: BUFFER target='partial_residual_blocks.11.4.running_var' persistent=True
+b_partial_residual_blocks_11_4_num_batches_tracked: BUFFER target='partial_residual_blocks.11.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_12_1_running_mean: BUFFER target='partial_residual_blocks.12.1.running_mean' persistent=True
+b_partial_residual_blocks_12_1_running_var: BUFFER target='partial_residual_blocks.12.1.running_var' persistent=True
+b_partial_residual_blocks_12_1_num_batches_tracked: BUFFER target='partial_residual_blocks.12.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_12_4_running_mean: BUFFER target='partial_residual_blocks.12.4.running_mean' persistent=True
+b_partial_residual_blocks_12_4_running_var: BUFFER target='partial_residual_blocks.12.4.running_var' persistent=True
+b_partial_residual_blocks_12_4_num_batches_tracked: BUFFER target='partial_residual_blocks.12.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_13_1_running_mean: BUFFER target='partial_residual_blocks.13.1.running_mean' persistent=True
+b_partial_residual_blocks_13_1_running_var: BUFFER target='partial_residual_blocks.13.1.running_var' persistent=True
+b_partial_residual_blocks_13_1_num_batches_tracked: BUFFER target='partial_residual_blocks.13.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_13_4_running_mean: BUFFER target='partial_residual_blocks.13.4.running_mean' persistent=True
+b_partial_residual_blocks_13_4_running_var: BUFFER target='partial_residual_blocks.13.4.running_var' persistent=True
+b_partial_residual_blocks_13_4_num_batches_tracked: BUFFER target='partial_residual_blocks.13.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_14_1_running_mean: BUFFER target='partial_residual_blocks.14.1.running_mean' persistent=True
+b_partial_residual_blocks_14_1_running_var: BUFFER target='partial_residual_blocks.14.1.running_var' persistent=True
+b_partial_residual_blocks_14_1_num_batches_tracked: BUFFER target='partial_residual_blocks.14.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_14_4_running_mean: BUFFER target='partial_residual_blocks.14.4.running_mean' persistent=True
+b_partial_residual_blocks_14_4_running_var: BUFFER target='partial_residual_blocks.14.4.running_var' persistent=True
+b_partial_residual_blocks_14_4_num_batches_tracked: BUFFER target='partial_residual_blocks.14.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_15_1_running_mean: BUFFER target='partial_residual_blocks.15.1.running_mean' persistent=True
+b_partial_residual_blocks_15_1_running_var: BUFFER target='partial_residual_blocks.15.1.running_var' persistent=True
+b_partial_residual_blocks_15_1_num_batches_tracked: BUFFER target='partial_residual_blocks.15.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_15_4_running_mean: BUFFER target='partial_residual_blocks.15.4.running_mean' persistent=True
+b_partial_residual_blocks_15_4_running_var: BUFFER target='partial_residual_blocks.15.4.running_var' persistent=True
+b_partial_residual_blocks_15_4_num_batches_tracked: BUFFER target='partial_residual_blocks.15.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_16_1_running_mean: BUFFER target='partial_residual_blocks.16.1.running_mean' persistent=True
+b_partial_residual_blocks_16_1_running_var: BUFFER target='partial_residual_blocks.16.1.running_var' persistent=True
+b_partial_residual_blocks_16_1_num_batches_tracked: BUFFER target='partial_residual_blocks.16.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_16_4_running_mean: BUFFER target='partial_residual_blocks.16.4.running_mean' persistent=True
+b_partial_residual_blocks_16_4_running_var: BUFFER target='partial_residual_blocks.16.4.running_var' persistent=True
+b_partial_residual_blocks_16_4_num_batches_tracked: BUFFER target='partial_residual_blocks.16.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_17_1_running_mean: BUFFER target='partial_residual_blocks.17.1.running_mean' persistent=True
+b_partial_residual_blocks_17_1_running_var: BUFFER target='partial_residual_blocks.17.1.running_var' persistent=True
+b_partial_residual_blocks_17_1_num_batches_tracked: BUFFER target='partial_residual_blocks.17.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_17_4_running_mean: BUFFER target='partial_residual_blocks.17.4.running_mean' persistent=True
+b_partial_residual_blocks_17_4_running_var: BUFFER target='partial_residual_blocks.17.4.running_var' persistent=True
+b_partial_residual_blocks_17_4_num_batches_tracked: BUFFER target='partial_residual_blocks.17.4.num_batches_tracked' persistent=True
+b_partial_residual_blocks_18_1_running_mean: BUFFER target='partial_residual_blocks.18.1.running_mean' persistent=True
+b_partial_residual_blocks_18_1_running_var: BUFFER target='partial_residual_blocks.18.1.running_var' persistent=True
+b_partial_residual_blocks_18_1_num_batches_tracked: BUFFER target='partial_residual_blocks.18.1.num_batches_tracked' persistent=True
+b_partial_residual_blocks_18_4_running_mean: BUFFER target='partial_residual_blocks.18.4.running_mean' persistent=True
+b_partial_residual_blocks_18_4_running_var: BUFFER target='partial_residual_blocks.18.4.running_var' persistent=True
+b_partial_residual_blocks_18_4_num_batches_tracked: BUFFER target='partial_residual_blocks.18.4.num_batches_tracked' persistent=True
+b_policy_head_1_running_mean: BUFFER target='policy_head.1.running_mean' persistent=True
+b_policy_head_1_running_var: BUFFER target='policy_head.1.running_var' persistent=True
+b_policy_head_1_num_batches_tracked: BUFFER target='policy_head.1.num_batches_tracked' persistent=True
+b_value_head_1_running_mean: BUFFER target='value_head.1.running_mean' persistent=True
+b_value_head_1_running_var: BUFFER target='value_head.1.running_var' persistent=True
+b_value_head_1_num_batches_tracked: BUFFER target='value_head.1.num_batches_tracked' persistent=True
+x: USER_INPUT
+
+# outputs
+linear: USER_OUTPUT
+tanh: USER_OUTPUT
+‚8
+2pkg.torch.export.ExportedProgram.range_constraints{}B
+ 

@@ -116,12 +116,12 @@ def play_local():
     while(1):
         print(ascii_boards.render_board(BOARD))
         if color == 1:
-            print("Play AI 1:\n")
-            move_row, move_col, valid, puct_scores, captures = play_AI(color)
+            print("Play Human:\n")
+            move_row, move_col, valid, puct_scores, captures = play_human(color)
             color = 2
         else:
             print("Play AI 2:\n")
             move_row, move_col, valid, puct_scores, captures = play_AI(color)
             color = 1
 
-play_local()
+# play_local()

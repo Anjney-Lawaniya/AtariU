@@ -1,0 +1,1 @@
+pyinstaller --noconsole --onedir --name AtariU --add-data "dist;dist" --add-data "*.onnx;." engine_window.py

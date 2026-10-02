@@ -8,6 +8,12 @@ BRAIN/*.pt
 BRAIN/data_tensors_9x9/
 BRAIN/data_tensors_13x13/
 BRAIN/data_tensors_19x19/
+# Ignore Build Artifacts and Models
+AtariU_Release/build/
+AtariU_Release/dist/
+AtariU_Release/models/
+*.exe
+*.pkg
 BRAIN/__pycache__
 *.exp
 *.lib
