@@ -1,0 +1,8 @@
+torch
+sgfmill
+tqdm
+matplotlib
+pybind11
+onnx
+onnxscript
+setuptools

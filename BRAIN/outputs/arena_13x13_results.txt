@@ -1,0 +1,44 @@
+================ AtariU 13x13 ARENA RESULTS ================
+Models: 7 | Games per pair: 4 | Komi: 7.5 | Elapsed: 198.4 min
+
+--- MODEL LEGEND ---
+  M0   -> AtariU_13x13_V0_0.pt
+  M1   -> AtariU_13x13_V0_1_self_play.pt
+  M2   -> AtariU_13x13_V1_self_play_0.pt
+  M3   -> AtariU_13x13_V1_self_play_2.pt
+  M4   -> AtariU_13x13_V1_self_play_4.pt
+  M5   -> AtariU_13x13_V1_self_play_6.pt
+  M6   -> AtariU_13x13_V1_self_play_8.pt
+
+--- N x N HEAD-TO-HEAD MATRIX (Row Wins - Row Losses vs Column) ---
+                          M0     M1     M2     M3     M4     M5     M6
+----------------------------------------------------------------------
+M0 (V0_0)                ---    1-3    2-2    2-2    1-3    2-2    1-3
+M1 (V0_1_self_play)      3-1    ---    1-3    1-3    4-0    1-3    3-1
+M2 (V1_self_play_0)      2-2    3-1    ---    4-0    2-2    4-0    4-0
+M3 (V1_self_play_2)      2-2    3-1    0-4    ---    3-1    3-1    2-2
+M4 (V1_self_play_4)      3-1    0-4    2-2    1-3    ---    1-3    3-1
+M5 (V1_self_play_6)      2-2    3-1    0-4    1-3    3-1    ---    1-3
+M6 (V1_self_play_8)      3-1    1-3    0-4    2-2    1-3    3-1    ---
+
+--- N x N WIN RATE % MATRIX (Row Win % vs Column) ---
+                          M0     M1     M2     M3     M4     M5     M6
+----------------------------------------------------------------------
+M0 (V0_0)                ---  25.0%  50.0%  50.0%  25.0%  50.0%  25.0%
+M1 (V0_1_self_play)    75.0%    ---  25.0%  25.0% 100.0%  25.0%  75.0%
+M2 (V1_self_play_0)    50.0%  75.0%    --- 100.0%  50.0% 100.0% 100.0%
+M3 (V1_self_play_2)    50.0%  75.0%   0.0%    ---  75.0%  75.0%  50.0%
+M4 (V1_self_play_4)    75.0%   0.0%  50.0%  25.0%    ---  25.0%  75.0%
+M5 (V1_self_play_6)    50.0%  75.0%   0.0%  25.0%  75.0%    ---  25.0%
+M6 (V1_self_play_8)    75.0%  25.0%   0.0%  50.0%  25.0%  75.0%    ---
+
+--- LEADERBOARD (Ranked by Bradley-Terry Elo | M0 anchored at 1000.0) ---
+Rank  ID   Model File                      W / G      Win %    Black %   White %        Elo
+-------------------------------------------------------------------------------------------
+1     M2   AtariU_13x13_V1_self_play_0.pt  19/24      79.2     91.7      66.7        1277.0
+2     M1   AtariU_13x13_V0_1_self_play.pt  13/24      54.2     58.3      50.0        1104.1
+3     M3   AtariU_13x13_V1_self_play_2.pt  13/24      54.2     58.3      50.0        1104.1
+4     M4   AtariU_13x13_V1_self_play_4.pt  10/24      41.7     50.0      33.3        1026.4
+5     M5   AtariU_13x13_V1_self_play_6.pt  10/24      41.7     41.7      41.7        1026.4
+6     M6   AtariU_13x13_V1_self_play_8.pt  10/24      41.7     41.7      41.7        1026.4
+7     M0   AtariU_13x13_V0_0.pt            9/24       37.5     41.7      33.3        1000.0

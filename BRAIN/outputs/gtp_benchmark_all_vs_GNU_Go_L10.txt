@@ -1,0 +1,30 @@
+================ AtariU MULTI-BOARD GTP BENCHMARK vs GNU_Go_L10 ================
+Board Sizes: [9, 13, 19] | Allow Resign: False | Rescale Supervised: True | Elapsed: 35.6 min
+
+--- 9x9 LEADERBOARD (Komi 6.5) ---
+Rank  Model File                           Scale  W-L-D     Win %    Black    White      Sec/G  Results
+-------------------------------------------------------------------------------------------------------
+1     AtariU_9x9_V0_2_augmented_epochs.pt  2v-1   4-0-0     100.0    2/2      2/2         18.5  B:B+14.5 W:W+9.5 B:B+12.5 W:W+17.5
+2     AtariU_9x9_V1_self_play_0.pt         raw    4-0-0     100.0    2/2      2/2         21.4  B:B+34.5 W:W+17.5 B:B+6.5 W:W+35.5
+3     AtariU_9x9_V1_self_play_2.pt         raw    4-0-0     100.0    2/2      2/2         18.7  B:B+4.5 W:W+5.5 B:B+0.5 W:W+27.5
+4     AtariU_9x9_V1_self_play_4.pt         raw    4-0-0     100.0    2/2      2/2         16.7  B:B+2.5 W:W+29.5 B:B+14.5 W:W+3.5
+5     AtariU_9x9_V0_1_augmented.pt         2v-1   3-1-0     75.0     2/2      1/2         24.0  B:B+4.5 W:W+19.5 B:B+6.5 W:B+16.5
+6     AtariU_9x9_V1_self_play_6.pt         raw    3-1-0     75.0     1/2      2/2         14.6  B:W+1.5 W:W+21.5 B:B+16.5 W:W+11.5
+7     AtariU_9x9_V0_0.pt                   2v-1   1-3-0     25.0     1/2      0/2         15.2  B:B+10.5 W:B+4.5 B:W+63.5 W:B+74.5
+  [SKIPPED] AtariU_9x9_V0_3_self_play.pt: exact duplicate of AtariU_9x9_V0_2_augmented_epochs.pt
+
+--- 13x13 LEADERBOARD (Komi 7.5) ---
+Rank  Model File                      Scale  W-L-D     Win %    Black    White      Sec/G  Results
+--------------------------------------------------------------------------------------------------
+1     AtariU_13x13_V0_0.pt            2v-1   2-2-0     50.0     2/2      0/2         54.1  B:B+21.5 W:B+1.5 B:B+7.5 W:B+91.5
+2     AtariU_13x13_V1_self_play_0.pt  raw    2-2-0     50.0     1/2      1/2         67.8  B:W+6.5 W:W+6.5 B:B+39.5 W:B+119.5
+3     AtariU_13x13_V1_self_play_2.pt  raw    2-2-0     50.0     0/2      2/2         78.2  B:W+176.5 W:W+28.5 B:W+176.5 W:W+28.5
+4     AtariU_13x13_V1_self_play_6.pt  raw    1-3-0     25.0     0/2      1/2         48.5  B:W+176.5 W:W+22.5 B:W+12.5 W:B+43.5
+5     AtariU_13x13_V1_self_play_8.pt  raw    1-3-0     25.0     0/2      1/2         59.1  B:W+22.5 W:B+161.5 B:W+0.5 W:W+46.5
+6     AtariU_13x13_V1_self_play_4.pt  raw    0-4-0     0.0      0/2      0/2         58.3  B:W+72.5 W:B+9.5 B:W+176.5 W:B+33.5
+  [SKIPPED] AtariU_13x13_V0_1_self_play.pt: exact duplicate of AtariU_13x13_V0_0.pt
+
+--- 19x19 LEADERBOARD (Komi 7.5) ---
+Rank  Model File            Scale  W-L-D     Win %    Black    White      Sec/G  Results
+----------------------------------------------------------------------------------------
+1     AtariU_19x19_V0_0.pt  2v-1   1-1-0     50.0     1/1      0/1         77.6  B:B+R W:B+109.5

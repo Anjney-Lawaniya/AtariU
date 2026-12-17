@@ -10,6 +10,7 @@ import os
 import matplotlib.pyplot as plt
 from typing import Tuple
 from pathlib import Path
+import sys
 
 from atariU_architectures import AtariU_V0
 model_9x9 = AtariU_V0(input_shape=17, BOARD_SIZE=9)
@@ -516,27 +517,30 @@ def plot_loss_and_acc_curves(train_loss_list: list,
     plt.legend()
 
 
+# VERY IMPORTANT BLOCK. PICK THE MODEL TO BE TRAINED
 baseDir = os.path.dirname(os.path.abspath(__file__))
-model_9x9.load_state_dict(torch.load(f=os.path.join(baseDir, "models_9x9/AtariU_9x9_V0_1_augmented.pt"),
+model_9x9.load_state_dict(torch.load(f=os.path.join(baseDir, "models_9x9/AtariU_9x9_V1_self_play_0.pt"),
                             map_location=device))
-model_13x13.load_state_dict(torch.load(f=os.path.join(baseDir, "models_13x13/AtariU_V0_13x13_0.pt"),
+model_13x13.load_state_dict(torch.load(f=os.path.join(baseDir, "models_13x13/AtariU_13x13_V1_self_play_0.pt"),
                             map_location=device))
-model_19x19.load_state_dict(torch.load(f=os.path.join(baseDir, "models_19x19/AtariU_V0_19x19.pt"),
+model_19x19.load_state_dict(torch.load(f=os.path.join(baseDir, "models_19x19/AtariU_19x19_V0_0.pt"),
                             map_location=device))
 
 # Predictor function for passing to the CPP file
 def network_predictor(X_input: list,
-                    BOARD_SIZE: int) -> Tuple[list, float]:
+                    BOARD_SIZE: int,
+                    override_model=None) -> Tuple[list, float]:
 
     """
         Takes the historical flat list from CPP, converts it to the classic PyTorch tensor and passes through the model.
         Returns the policy vector and value head as a tuple.
     """
-    print("Inside Network Predictor\n")
     try:
         input_tensor = torch.tensor(X_input, dtype=torch.float32).reshape(1, 17, BOARD_SIZE, BOARD_SIZE)
         model = model_9x9
-        if BOARD_SIZE == 13:
+        if override_model is not None:
+            model = override_model
+        elif BOARD_SIZE == 13:
             model = model_13x13
         elif BOARD_SIZE == 19:
             model = model_19x19
@@ -556,5 +560,6 @@ def network_predictor(X_input: list,
         print(f"\n[PYTHON FATAL ERROR]: {e}")
         import traceback
         traceback.print_exc()
+        sys.exit(1)
         
         return ([0.0] * ((BOARD_SIZE * BOARD_SIZE) + 1), 0.0)
