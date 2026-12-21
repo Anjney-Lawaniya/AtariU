@@ -7,6 +7,8 @@ export default function App() {
   const [komiValue, setKomiValue] = useState(6.5);
   const [playerColor, setPlayerColor] = useState(1);
   const [useTimer, setUseTimer] = useState(false);
+  const [mainTime, setMainTime] = useState(90);
+  const [incrementTime, setIncrementTime] = useState(3);
 
   const [boardState, setBoardState] = useState([]);
   const [isAtariUThinking, setIsAtariUThinking] = useState(false);
@@ -73,12 +75,17 @@ export default function App() {
   };
 
   const initializeGame = async () => {
+    const safeMain = Math.max(1, Number(mainTime) || 90);
+    const safeInc = Math.max(0, Number(incrementTime) || 0);
+    setMainTime(safeMain);
+    setIncrementTime(safeInc);
+
     if (window.pywebview) {
       await window.pywebview.api.initGame(boardSize, komiValue);
     }
     setBoardState(Array(boardSize * boardSize).fill(null));
-    setUserTime(90);
-    setAtariUTime(90);
+    setUserTime(safeMain);
+    setAtariUTime(safeMain);
     setGameOver(false);
     setLastMoveIndex(-1);
     setNetScore(0);
@@ -131,7 +138,7 @@ export default function App() {
         if (r[0] === -1 && r[1] === -1) {
           triggerPassNotification("AtariU");
           fetchScore();
-          if (useTimer) setAtariUTime(p => p + 3);
+          if (useTimer) setAtariUTime(p => p + incrementTime);
 
           setConsecutivePasses(p => {
             const n = p + 1;
@@ -149,7 +156,7 @@ export default function App() {
           setLastMoveIndex(i);
           playStoneSound();
           fetchScore();
-          if (useTimer) setAtariUTime(p => p + 3);
+          if (useTimer) setAtariUTime(p => p + incrementTime);
         }
       }
     } catch (e) {
@@ -179,7 +186,7 @@ export default function App() {
           setLastMoveIndex(i);
           playStoneSound();
           fetchScore();
-          if (useTimer) setUserTime(p => p + 3);
+          if (useTimer) setUserTime(p => p + incrementTime);
 
           setTimeout(() => triggerAtariUTurn(), 50);
         }
@@ -208,7 +215,7 @@ export default function App() {
             return;
           }
 
-          if (useTimer) setUserTime(prev => prev + 3);
+          if (useTimer) setUserTime(prev => prev + incrementTime);
           setTimeout(() => triggerAtariUTurn(), 50);
         }
       }
@@ -258,7 +265,10 @@ export default function App() {
             </div>
             <div className="flex flex-col">
               <label className="font-semibold mb-2">Komi</label>
-              <input type="number" step="0.5" value={komiValue} onChange={(e) => setKomiValue(Number(e.target.value))} className="p-3 border rounded-lg outline-none" />
+              <select value={komiValue} onChange={(e) => setKomiValue(Number(e.target.value))} className="p-3 border rounded-lg outline-none">
+                <option value={6.5}>6.5</option>
+                <option value={7.5}>7.5</option>
+              </select>
             </div>
             <div className="flex flex-col">
               <label className="font-semibold mb-2">Your Color</label>
@@ -267,9 +277,37 @@ export default function App() {
                 <button onClick={() => setPlayerColor(2)} className={`flex-1 p-3 rounded-lg border font-bold ${playerColor === 2 ? 'bg-slate-200 text-slate-900' : 'bg-white text-slate-600'}`}>White</button>
               </div>
             </div>
-            <div className="flex items-center gap-3 mt-2">
-              <input type="checkbox" id="timer" checked={useTimer} onChange={(e) => setUseTimer(e.target.checked)} className="w-5 h-5 accent-stone-700" />
-              <label htmlFor="timer" className="font-semibold text-stone-700">Timer (90s + 3s)</label>
+            <div className="flex flex-col gap-3 mt-2">
+              <div className="flex items-center gap-3">
+                <input type="checkbox" id="timer" checked={useTimer} onChange={(e) => setUseTimer(e.target.checked)} className="w-5 h-5 accent-stone-700" />
+                <label htmlFor="timer" className="font-semibold text-stone-700">Timer ({mainTime || 0}s + {incrementTime || 0}s)</label>
+              </div>
+              {useTimer && (
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="flex flex-col flex-1">
+                    <label className="text-sm font-semibold mb-1 text-stone-700">Main (sec)</label>
+                    <input
+                      type="number"
+                      min="1"
+                      step="10"
+                      value={mainTime}
+                      onChange={(e) => setMainTime(e.target.value === '' ? '' : Math.max(0, Number(e.target.value)))}
+                      className="w-full p-2 border rounded-lg outline-none"
+                    />
+                  </div>
+                  <div className="flex flex-col flex-1">
+                    <label className="text-sm font-semibold mb-1 text-stone-700">Increment (sec)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={incrementTime}
+                      onChange={(e) => setIncrementTime(e.target.value === '' ? '' : Math.max(0, Number(e.target.value)))}
+                      className="w-full p-2 border rounded-lg outline-none"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
           <button onClick={initializeGame} className="w-full py-4 bg-stone-800 hover:bg-stone-700 transition-colors text-white font-bold text-lg rounded-xl shadow-md">Start Match</button>

@@ -5,7 +5,7 @@ a = Analysis(
     ['engine_window.py'],
     pathex=[],
     binaries=[],
-    datas=[('dist', 'dist'), ('models', 'models')],
+    datas=[('ui_dist', 'dist'), ('models', 'models')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

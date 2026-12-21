@@ -1,22 +1,76 @@
-a.exe
-mcts.h.gch
-BRAIN/datasets_9x9/
-BRAIN/datasets_13x13/
-BRAIN/datasets_19x19/
-BRAIN/.venv
-BRAIN/*.pt
-BRAIN/data_tensors_9x9/
-BRAIN/data_tensors_13x13/
-BRAIN/data_tensors_19x19/
-# Ignore Build Artifacts and Models
-AtariU_Release/build/
-AtariU_Release/dist/
-AtariU_Release/models/
+# Python & Virtual Environments
+.venv/
+.venv_tiny/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# C++ / Pybind11 / Compiled Binaries
+*.pyd
+*.so
+*.dll
+*.dylib
 *.exe
-*.pkg
-BRAIN/__pycache__
+*.obj
+*.o
 *.exp
 *.lib
-*.obj
-.vs
-.vscode
+*.pdb
+
+# Build & Bundler Artifacts (PyInstaller / Vite / Setuptools)
+build/
+dist/
+dist-ssr/
+ui_dist/
+
+# ML Datasets, Tensors, Replay Buffers & Weights
+BRAIN/datasets_*/
+BRAIN/data_tensors_*/
+BRAIN/self_play_data_*/
+BRAIN/models_*/
+BRAIN/outputs/gtp_sgf/
+BRAIN/self_play_data_9x9/
+BRAIN/self_play_data_13x13/
+AtariU_Release/models/
+
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.onnx.data
+*.tar.bz2
+*.tar.gz
+*.zip
+
+# Keep lightweight benchmark .txt/.csv leaderboards, ignore bulky SGF dumps
+# (Uncomment the next line if you want to ignore the entire outputs folder too)
+# BRAIN/outputs/
+BRAIN/outputs/gtp_sgf/
+*.sgf
+
+# Node / React / Vite Frontend
+node_modules/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.local
+.env
+.env.*
+
+# IDEs, Editors & OS Files
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.sln.docstates
+.DS_Store
+Thumbs.db
+desktop.ini

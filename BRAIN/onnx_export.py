@@ -5,9 +5,9 @@ model_9x9 = AtariU_V0(input_shape=17, BOARD_SIZE=9)
 model_13x13 = AtariU_V0(input_shape=17, BOARD_SIZE=13)
 model_19x19 = AtariU_V0(input_shape=17, BOARD_SIZE=19)
 
-model_9x9.load_state_dict(torch.load(f=f"models_9x9/AtariU_9x9_V0_1_augmented.pt"))
-model_13x13.load_state_dict(torch.load(f="models_13x13/AtariU_V0_13x13_0.pt"))
-model_19x19.load_state_dict(torch.load(f=f"models_19x19/AtariU_V0_19x19.pt"))
+model_9x9.load_state_dict(torch.load(f=f"models_9x9/AtariU_9x9_V1_self_play_0.pt"))
+model_13x13.load_state_dict(torch.load(f="models_13x13/AtariU_13x13_V1_self_play_0.pt"))
+model_19x19.load_state_dict(torch.load(f=f"models_19x19/AtariU_19x19_V0_0.pt"))
 
 model_9x9.eval()
 model_13x13.eval()
