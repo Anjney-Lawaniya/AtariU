@@ -135,7 +135,6 @@ AtariU/
 ├── mcts.cpp                # Root reference copy of the C++ MCTS source
 ├── old_mcts.h              # Earlier standalone C++ MCTS prototype header
 ├── playableBoard.cpp       # Early standalone C++ Go board rules prototype
-├── goals.txt               # Project roadmap and milestones
 ├── progress.md             # Chronological engineering log
 └── .gitignore              # Root ignore rules (excludes venvs, datasets, weights, build outputs)
 ```
