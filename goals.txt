@@ -1,5 +1,0 @@
-Setup benchmark
-Think about RL. How smaller models can be used as convolutional filters to train bigger models ? 9x9 can be trained on simple RL, then it can be harnessed to train bigger models fast.
-Wire AI vs AI to the interface
-There is a repo in your 'stars' at GitHub. It is the PyTorch implementation of AlphaZero. Just look into it.
-Try not to initialise weights randomly.
